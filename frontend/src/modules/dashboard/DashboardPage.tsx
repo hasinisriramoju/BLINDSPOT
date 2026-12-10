@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, History, RefreshCw, X } from 'lucide-react'
 import {
   Button,
   DataFreshnessIndicator,
@@ -61,6 +61,9 @@ export default function DashboardPage() {
     setDateRange,
     selectedFindingId,
     setSelectedFindingId,
+    savedInvestigation,
+    resumeSavedInvestigation,
+    dismissResume,
   } = useDashboardData()
 
   const [showGovernanceDetails, setShowGovernanceDetails] = useState(false)
@@ -189,23 +192,62 @@ export default function DashboardPage() {
               {data.university.name} · Director of Student Wellbeing
             </p>
             <p className="mt-1 text-sm text-foreground">
-              Welcome. {data.effort_summary.department_id} counselling demand is outpacing weekly appointment slots while fragmented administrative intake absorbs staff time. Select a priority area below to investigate.
+              Welcome. You have{' '}
+              <strong>
+                {data.priority_findings.length > 0
+                  ? `${data.priority_findings.length} evidence-supported findings`
+                  : 'no urgent findings'}
+              </strong>{' '}
+              for this period. Start with the priority issue below, or explore demand, coordination, and waiting times directly.
             </p>
           </div>
 
-          {/* 3 Interactive Institutional Problem Panels */}
-          <InstitutionalPulse
-            data={data}
-            activeView={view}
-            onOpenView={(nextView) => setView(nextView)}
-          />
+          {/* Resume Investigation (only when a valid scoped prior session exists) */}
+          {savedInvestigation && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-xs">
+              <div className="flex items-center gap-2.5">
+                <History className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <div>
+                  <span className="font-semibold text-foreground">
+                    Resume recent investigation:{' '}
+                  </span>
+                  <span className="text-foreground">
+                    {savedInvestigation.findingId} · {savedInvestigation.findingTitle}
+                  </span>
+                  <span className="ml-2 text-muted">
+                    (Last viewed: {savedInvestigation.stage} — optional exploration, not completed work)
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="secondary" onClick={resumeSavedInvestigation}>
+                  Continue investigation
+                </Button>
+                <button
+                  type="button"
+                  onClick={dismissResume}
+                  aria-label="Dismiss saved investigation"
+                  className="rounded p-1 text-muted hover:bg-surface hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
 
-          {/* 1 Primary Attention-Worthy Finding */}
+          {/* 1 Primary Attention-Worthy Finding ("Here's what needs your attention") */}
           <GuidedAttentionCard
             findings={data.priority_findings}
             onStartDecisionMode={(id) => openDecisionMode(id, 'discover')}
             onInspectFinding={(id) => setSelectedFindingId(id)}
             onViewAllFindings={() => setView('findings')}
+          />
+
+          {/* 3 Task-Oriented Institutional Problem Panels */}
+          <InstitutionalPulse
+            data={data}
+            activeView={view}
+            onOpenView={(nextView) => setView(nextView)}
           />
 
           {/* 1 Compact Action & Outcome Summary */}

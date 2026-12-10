@@ -53,10 +53,10 @@ export function CompactActionOutcomeStrip({
 
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="secondary" onClick={onOpenActions}>
-          Review interventions
+          Review pending decisions &amp; tasks
         </Button>
         <Button variant="secondary" onClick={onOpenOutcomes}>
-          View detailed outcomes
+          See what has improved
         </Button>
       </div>
     </Card>

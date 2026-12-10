@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   Activity,
   BarChart3,
   CheckSquare,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -21,34 +22,87 @@ import { cn } from '@/lib/utils'
 
 interface NavItem {
   name: string
+  subtitle: string
   path: string
   icon: typeof Compass
 }
 
 interface NavGroup {
+  id: string
   label: string
+  intention: string
   items: NavItem[]
 }
 
 const NAVIGATION_GROUPS: NavGroup[] = [
   {
-    label: 'Overview',
-    items: [{ name: 'Command Center', path: '/', icon: Compass }],
-  },
-  {
-    label: 'Intelligence',
+    id: 'today',
+    label: 'Today',
+    intention: 'What needs my attention right now?',
     items: [
-      { name: 'Anonymous Listening', path: '/listening', icon: MessageSquare },
-      { name: 'Invisible Demand', path: '/demand', icon: EyeOff },
-      { name: 'Human Effort', path: '/human-effort', icon: Activity },
+      {
+        name: "Today's Overview",
+        subtitle: 'Command Center',
+        path: '/',
+        icon: Compass,
+      },
     ],
   },
   {
-    label: 'Decisions & Actions',
+    id: 'explore',
+    label: 'Explore',
+    intention: 'What is happening, and why?',
     items: [
-      { name: 'Intervention Simulator', path: '/simulator', icon: Sliders },
-      { name: 'Reverse Ticketing', path: '/ticketing', icon: CheckSquare },
-      { name: 'Demand Recovery', path: '/recovery', icon: BarChart3 },
+      {
+        name: 'Student Feedback',
+        subtitle: 'Anonymous Listening',
+        path: '/listening',
+        icon: MessageSquare,
+      },
+      {
+        name: 'Overlooked Demand',
+        subtitle: 'Invisible Demand',
+        path: '/demand',
+        icon: EyeOff,
+      },
+      {
+        name: 'Department Workload',
+        subtitle: 'Human Effort',
+        path: '/human-effort',
+        icon: Activity,
+      },
+      {
+        name: 'Compare Solutions',
+        subtitle: 'Intervention Simulator',
+        path: '/simulator',
+        icon: Sliders,
+      },
+    ],
+  },
+  {
+    id: 'actions',
+    label: 'Actions',
+    intention: 'Pending decisions & tasks',
+    items: [
+      {
+        name: 'Institutional Actions',
+        subtitle: 'Reverse Ticketing',
+        path: '/ticketing',
+        icon: CheckSquare,
+      },
+    ],
+  },
+  {
+    id: 'outcomes',
+    label: 'Outcomes',
+    intention: 'Did access improve?',
+    items: [
+      {
+        name: 'Access Recovery',
+        subtitle: 'Demand Recovery',
+        path: '/recovery',
+        icon: BarChart3,
+      },
     ],
   },
 ]
@@ -68,6 +122,12 @@ export default function Sidebar({
 }: SidebarProps) {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
+    today: true,
+    explore: true,
+    actions: true,
+    outcomes: true,
+  })
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -82,6 +142,10 @@ export default function Sidebar({
     await signOut()
     onCloseMobile()
     navigate('/login')
+  }
+
+  function toggleGroup(id: string) {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }))
   }
 
   const sidebarContent = (isMobile: boolean) => {
@@ -99,7 +163,7 @@ export default function Sidebar({
                 </span>
               </div>
               <p className="mt-0.5 truncate text-xs text-white/60">
-                Wellbeing Intelligence
+                See beyond the visible
               </p>
             </div>
           )}
@@ -132,40 +196,65 @@ export default function Sidebar({
 
         <nav
           aria-label="Main navigation"
-          className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
+          className="flex-1 space-y-4 overflow-y-auto px-3 py-4"
         >
-          {NAVIGATION_GROUPS.map((group) => (
-            <div key={group.label}>
-              {!isCompact && (
-                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                  {group.label}
-                </p>
-              )}
-              <div className="space-y-1">
-                {group.items.map(({ name, path, icon: Icon }) => (
-                  <NavLink
-                    key={path}
-                    to={path}
-                    end={path === '/'}
-                    onClick={isMobile ? onCloseMobile : undefined}
-                    title={isCompact ? name : undefined}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                        isCompact && 'justify-center px-2',
-                        isActive
-                          ? 'bg-accent text-white'
-                          : 'text-white/75 hover:bg-white/10 hover:text-white'
-                      )
-                    }
+          {NAVIGATION_GROUPS.map((group) => {
+            const isExpanded = isCompact || openGroups[group.id]
+            return (
+              <div key={group.id}>
+                {!isCompact && (
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleGroup(group.id)}
+                    className="mb-1 flex w-full items-center justify-between px-3 py-1 text-left text-[11px] font-semibold uppercase tracking-wider text-white/55 hover:text-white/85"
                   >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {!isCompact && <span className="truncate">{name}</span>}
-                  </NavLink>
-                ))}
+                    <span>{group.label}</span>
+                    {isExpanded ? (
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
+
+                {isExpanded && (
+                  <div className="space-y-1">
+                    {group.items.map(({ name, subtitle, path, icon: Icon }) => (
+                      <NavLink
+                        key={path}
+                        to={path}
+                        end={path === '/'}
+                        onClick={isMobile ? onCloseMobile : undefined}
+                        title={isCompact ? `${name} (${subtitle})` : undefined}
+                        className={({ isActive }) =>
+                          cn(
+                            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors motion-reduce:transition-none',
+                            isCompact && 'justify-center px-2 py-2.5',
+                            isActive
+                              ? 'bg-accent text-white'
+                              : 'text-white/80 hover:bg-white/10 hover:text-white'
+                          )
+                        }
+                      >
+                        <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        {!isCompact && (
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-medium leading-tight">
+                              {name}
+                            </span>
+                            <span className="block truncate text-[11px] opacity-65">
+                              {subtitle}
+                            </span>
+                          </span>
+                        )}
+                      </NavLink>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            )
+          })}
         </nav>
 
         <div className="space-y-2 border-t border-white/10 p-3">
@@ -175,7 +264,7 @@ export default function Sidebar({
             title={isCompact ? 'Evidence & data governance' : undefined}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
+                'flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors motion-reduce:transition-none',
                 isCompact && 'justify-center px-2',
                 isActive
                   ? 'bg-accent text-white'
@@ -211,14 +300,14 @@ export default function Sidebar({
           <button
             type="button"
             onClick={handleLogout}
-            title={isCompact ? 'Logout' : undefined}
+            title={isCompact ? 'Sign out' : undefined}
             className={cn(
               'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white',
               isCompact && 'justify-center px-2'
             )}
           >
             <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {!isCompact && <span>Logout</span>}
+            {!isCompact && <span>Sign out</span>}
           </button>
         </div>
       </div>
@@ -229,7 +318,7 @@ export default function Sidebar({
     <>
       <aside
         className={cn(
-          'hidden shrink-0 transition-[width] duration-200 lg:block',
+          'hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block',
           collapsed ? 'w-20' : 'w-64'
         )}
       >
