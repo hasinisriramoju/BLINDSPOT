@@ -12,8 +12,16 @@ export function CompactActionOutcomeStrip({
   onOpenActions,
   onOpenOutcomes,
 }: CompactActionOutcomeStripProps) {
-  const { action_summaries, outcome_summaries } = data
+  const { simulations = [], action_summaries, outcome_summaries, module_availability } = data
   const latestOutcome = outcome_summaries.latest_outcomes[0] ?? null
+
+  // Only count unapproved persisted simulations as "awaiting approval" — never mislabel pending tasks
+  const approvedSimIds = new Set(
+    action_summaries.tasks.map((t) => t.simulation_id).filter(Boolean)
+  )
+  const awaitingApprovalCount = simulations.filter(
+    (s) => s.simulation_id && !approvedSimIds.has(s.simulation_id)
+  ).length
 
   const outcomeLabel = latestOutcome
     ? latestOutcome.verification_status.replace('_', ' ')
@@ -32,15 +40,19 @@ export function CompactActionOutcomeStrip({
     <Card className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
         <div>
-          <p className="text-xs text-muted">Actions awaiting approval</p>
-          <p className="mt-0.5 text-lg font-semibold text-foreground tabular-nums">
-            {action_summaries.pending_tasks}
+          <p className="text-xs text-muted">Decisions awaiting approval</p>
+          <p className="mt-0.5 text-sm font-semibold text-foreground tabular-nums">
+            {module_availability.simulator_module || awaitingApprovalCount > 0
+              ? awaitingApprovalCount
+              : 'None yet'}
           </p>
         </div>
         <div>
-          <p className="text-xs text-muted">Interventions in progress</p>
-          <p className="mt-0.5 text-lg font-semibold text-foreground tabular-nums">
-            {action_summaries.in_progress_tasks}
+          <p className="text-xs text-muted">Assigned tasks (open / active)</p>
+          <p className="mt-0.5 text-sm font-semibold text-foreground tabular-nums">
+            {action_summaries.total_tasks > 0
+              ? `${action_summaries.pending_tasks + action_summaries.in_progress_tasks} active`
+              : 'No assigned tasks yet'}
           </p>
         </div>
         <div>
@@ -51,13 +63,17 @@ export function CompactActionOutcomeStrip({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-3 text-xs">
         <Button variant="secondary" onClick={onOpenActions}>
-          Review pending decisions &amp; tasks
+          Review actions &amp; tasks
         </Button>
-        <Button variant="secondary" onClick={onOpenOutcomes}>
-          See what has improved
-        </Button>
+        <button
+          type="button"
+          onClick={onOpenOutcomes}
+          className="font-medium text-accent hover:underline"
+        >
+          See what has improved →
+        </button>
       </div>
     </Card>
   )

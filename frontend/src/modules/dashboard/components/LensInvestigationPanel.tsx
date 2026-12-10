@@ -219,7 +219,7 @@ export function LensInvestigationPanel({
             </div>
             <p className="mt-0.5 text-xs text-muted">
               Select any department to inspect capacity and administrative workload.
-              Cross-department referral edges require Module 04 integration.
+              Cross-department referral pathways become visible once Department Workload tracking is connected.
             </p>
           </div>
           <ActionLink
@@ -290,15 +290,15 @@ export function LensInvestigationPanel({
                   {selectedDept?.handoff_count !== null &&
                   selectedDept?.handoff_count !== undefined
                     ? selectedDept.handoff_count
-                    : 'Pending Module 04'}
+                    : 'Awaiting data'}
                 </strong>
               </div>
               <div>
-                <span className="text-muted">HEI score:</span>{' '}
+                <span className="text-muted">Process Friction Index:</span>{' '}
                 <strong>
                   {data.effort_summary.hei_score !== null
                     ? `${data.effort_summary.hei_score}/100`
-                    : 'Pending Module 04'}
+                    : 'Awaiting calculation'}
                 </strong>
               </div>
             </div>
@@ -307,8 +307,8 @@ export function LensInvestigationPanel({
           {!data.module_availability.effort_module && (
             <InsufficientEvidenceState
               compact
-              title="Cross-department referral pathways pending Module 04"
-              description="Human Effort Intelligence (Member 3) supplies HEI scores and cross-department handoff edges. Showing verified department capacity and administrative hours from shared seed inputs."
+              title="Cross-department referral pathways not yet connected"
+              description="Process Friction Index (HEI) and cross-department handoff counts will appear once Department Workload tracking is connected. Showing verified department capacity and administrative hours."
             />
           )}
         </div>
@@ -424,7 +424,7 @@ export function LensInvestigationPanel({
           Capacity pressure is an operational demand-to-slot ratio, not a clinical risk score.
           30-minute slot duration is a synthetic assumption (never shorten sessions merely for throughput).
           Potential admin recovery ({formatMetricValue(data.recoverable_staff_hours.value, ' hrs/wk')})
-          does not automatically become clinical capacity without human review in Module 05.
+          does not automatically become clinical capacity without leadership review in the Solution Simulator.
         </p>
       </div>
     </Card>

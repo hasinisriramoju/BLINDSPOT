@@ -38,8 +38,8 @@ export function DemandIceberg({ data }: DemandIcebergProps) {
       countText: `${data.demand_summary.abandoned_booking_attempts} attempts`,
       status: data.primary_metrics.abandoned_booking_attempts.evidence_status,
       source: 'booking_records.json (E001/E003 deduplicated)',
-      definition: 'Booking attempts exited before completion; possible access friction requiring Module 03 validation (not verified unmet demand).',
-      limitation: 'Never combined with anonymous feedback; repeat attempts or subsequent resolutions require Module 03.',
+      definition: 'Booking attempts exited before completion; possible access friction requiring further demand validation (not verified unmet demand).',
+      limitation: 'Never combined with anonymous feedback; repeat attempts or subsequent resolutions require deeper demand analysis.',
     },
     {
       id: 'friction',
@@ -74,7 +74,7 @@ export function DemandIceberg({ data }: DemandIcebergProps) {
             Conceptual illustration — not drawn to scale. Select a layer to inspect evidence rules.
           </p>
         </div>
-        <ActionLink to="/demand">Module 03</ActionLink>
+        <ActionLink to="/demand">Explore Overlooked Demand</ActionLink>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

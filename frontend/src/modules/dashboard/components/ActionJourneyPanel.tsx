@@ -72,15 +72,15 @@ export function ActionJourneyPanel({
   }[] = [
     {
       label: 'Detected',
-      owner: 'Module 01 & 03',
+      owner: 'Wellbeing Analytics',
       status: currentFinding ? 'completed' : 'pending_module',
       detail: currentFinding
-        ? `Finding ${currentFinding.id} detected from aggregated institutional records.`
-        : 'No matching finding detected in this reporting window.',
+        ? `Issue ${currentFinding.id} detected from aggregated institutional records.`
+        : 'No matching issue detected in this reporting window.',
     },
     {
       label: 'Evidence reviewed',
-      owner: 'Evidence Layer / M02',
+      owner: 'Evidence Validation',
       status:
         module_availability.demand_module && hasEvidence
           ? 'completed'
@@ -89,11 +89,11 @@ export function ActionJourneyPanel({
           : 'pending_module',
       detail: module_availability.demand_module
         ? `Validated evidence attached for ${targetId}.`
-        : 'Evidence summaries visible; full Module 02/03 validation pending teammate merge.',
+        : 'Evidence summaries visible; full demand validation service not yet connected.',
     },
     {
       label: 'Simulated',
-      owner: 'Module 05 (Member 3)',
+      owner: 'Solution Simulator',
       status: hasSimulation
         ? 'completed'
         : module_availability.simulator_module
@@ -102,8 +102,8 @@ export function ActionJourneyPanel({
       detail: hasSimulation
         ? `${linkedSimulations.length} persisted simulation(s) linked to ${targetId}.`
         : module_availability.simulator_module
-        ? `Module 05 ready; run and persist a simulation for ${targetId}.`
-        : `No persisted simulation for ${targetId}; Module 05 awaiting teammate merge.`,
+        ? `Solution Simulator ready; run and save a simulation for ${targetId}.`
+        : `No saved simulation for ${targetId}; Solution Simulator not yet connected.`,
     },
     {
       label: 'Awaiting approval',
@@ -114,12 +114,12 @@ export function ActionJourneyPanel({
         ? 'awaiting_approval'
         : 'pending_module',
       detail: hasTask
-        ? `Human approval recorded for ${targetId}.`
-        : 'Requires explicit human approval before any institutional action is created.',
+        ? `Leadership approval recorded for ${targetId}.`
+        : 'Requires explicit Director approval before any institutional task is created.',
     },
     {
       label: 'Assigned',
-      owner: 'Module 06 (Member 4)',
+      owner: 'Institutional Actions',
       status: hasTask
         ? 'completed'
         : module_availability.ticketing_module
@@ -127,7 +127,7 @@ export function ActionJourneyPanel({
         : 'pending_module',
       detail: hasTask
         ? `${linkedTasks.length} linked institutional task(s) assigned.`
-        : 'Pending approved simulation and Module 06 ticket creation.',
+        : 'Pending approved simulation and task assignment.',
     },
     {
       label: 'In progress',
@@ -139,7 +139,7 @@ export function ActionJourneyPanel({
     },
     {
       label: 'Implemented',
-      owner: 'Module 06 (Member 4)',
+      owner: 'Assigned Department',
       status: hasCompletedTask ? 'completed' : 'pending_module',
       detail: hasCompletedTask
         ? 'Task marked completed. Completion does not automatically establish student impact.'
@@ -147,7 +147,7 @@ export function ActionJourneyPanel({
     },
     {
       label: 'Under evaluation',
-      owner: 'Module 07 (Member 4)',
+      owner: 'Access Recovery',
       status: hasOutcomeRecord
         ? 'completed'
         : hasCompletedTask
@@ -155,11 +155,11 @@ export function ActionJourneyPanel({
         : 'pending_module',
       detail: hasOutcomeRecord
         ? 'Post-intervention window measurements linked for evaluation.'
-        : 'Awaiting post-intervention measurement period in Module 07.',
+        : 'Awaiting post-intervention measurement period.',
     },
     {
       label: needsReassessment ? 'Reassessment required' : 'Effective outcome',
-      owner: 'Module 07 → M01',
+      owner: 'Access Recovery',
       status: hasVerifiedOutcome
         ? 'completed'
         : hasOutcomeRecord
@@ -272,7 +272,7 @@ export function ActionJourneyPanel({
       {linkedTasks.length === 0 ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background/50 px-4 py-3 text-xs text-muted">
           <span>
-            No human-approved institutional tasks exist for <strong>{targetId}</strong> yet. Simulation and authorized approval in Modules 05–06 are required before ticket creation.
+            No approved institutional tasks exist for <strong>{targetId}</strong> yet. A saved simulation and leadership approval are required before task creation.
           </span>
           <StatusIndicator label="Awaiting approval" tone="neutral" />
         </div>

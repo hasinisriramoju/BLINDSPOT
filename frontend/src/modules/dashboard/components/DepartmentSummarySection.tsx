@@ -85,7 +85,7 @@ export function DepartmentSummarySection({
         <span className="text-xs text-muted tabular-nums">
           {row.handoff_count !== null && row.handoff_count !== undefined
             ? row.handoff_count
-            : 'Pending M04'}
+            : 'Awaiting data'}
         </span>
       ),
     },
@@ -218,7 +218,7 @@ export function DepartmentSummarySection({
                 Conceptual 12-Department Overview
               </h3>
               <span className="text-[11px] text-muted">
-                {effortModuleReady ? 'Observed handoffs' : 'Conceptual hub (handoffs pending M04)'}
+                {effortModuleReady ? 'Observed handoffs' : 'Conceptual hub (handoffs not yet connected)'}
               </span>
             </div>
 
@@ -307,8 +307,8 @@ export function DepartmentSummarySection({
                 </p>
                 <p className="text-[11px] text-muted">
                   {selectedDept.department_id === 'D001'
-                    ? 'Observed referral volume: 700 current / 500 previous. Cross-dept handoffs await Module 04.'
-                    : 'Capacity and survey context available; cross-dept handoffs await Module 04.'}
+                    ? 'Observed referral volume: 700 current / 500 previous. Cross-department handoffs await workload tracking.'
+                    : 'Capacity and survey context available; cross-department handoffs await workload tracking.'}
                 </p>
               </div>
             )}

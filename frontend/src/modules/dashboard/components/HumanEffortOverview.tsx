@@ -25,7 +25,7 @@ export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-foreground">
-              Human Effort Intelligence Overview
+              Department Workload &amp; Coordination Overview
             </h3>
             <EvidenceStatus status={effort_summary.evidence_status} />
             <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
@@ -33,19 +33,19 @@ export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
             </span>
           </div>
           <p className="mt-0.5 text-xs text-muted">
-            Operational process friction for {effort_summary.department_id} — never a clinical score.
+            Staff time consumed by administrative processes in {effort_summary.department_id} — never a student health score.
           </p>
         </div>
-        <ActionLink to="/human-effort">Module 04</ActionLink>
+        <ActionLink to="/human-effort">Explore Department Workload</ActionLink>
       </div>
 
       <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
         <div className="rounded-xl border border-border bg-background/60 p-3">
-          <p className="text-[11px] text-muted">HEI Score</p>
+          <p className="text-[11px] text-muted">Process Friction Index</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">
             {effort_summary.hei_score !== null
               ? `${effort_summary.hei_score}/100`
-              : 'Pending M04'}
+              : 'Awaiting calculation'}
           </p>
         </div>
         <div className="rounded-xl border border-border bg-background/60 p-3">
@@ -61,7 +61,7 @@ export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
           </p>
         </div>
         <div className="rounded-xl border border-border bg-background/60 p-3">
-          <p className="text-[11px] text-muted">Recoverable cap.</p>
+          <p className="text-[11px] text-muted">Potentially recoverable</p>
           <p className="mt-1 text-lg font-semibold text-success tabular-nums">
             {formatMetricValue(recoverable, 'h/wk')}
           </p>
@@ -92,8 +92,8 @@ export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
       {!module_availability.effort_module && (
         <InsufficientEvidenceState
           compact
-          title="HEI formula & handoff breakdown owned by Module 04"
-          description="Command Center consumes HEI from Human Effort Intelligence (Member 3) when integrated rather than recalculating an unvalidated index."
+          title="Detailed handoff and friction scoring not yet connected"
+          description="The Operational Friction Index (HEI) and cross-department handoff counts will appear once the Department Workload service is connected."
         />
       )}
     </Card>

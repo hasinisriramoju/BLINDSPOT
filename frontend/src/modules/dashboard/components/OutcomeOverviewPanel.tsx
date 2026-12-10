@@ -37,7 +37,7 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
       <SectionHeader
         title="Demand Recovery &amp; Outcome Overview"
         description="Strictly separates baseline measurements, simulated projections, and observed post-intervention outcomes."
-        action={<ActionLink to={recoveryUrl}>Module 07</ActionLink>}
+        action={<ActionLink to={recoveryUrl}>Open Access Recovery</ActionLink>}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background/60 px-4 py-3">
@@ -82,11 +82,11 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
           <p className="text-muted">
             Simulation status:{' '}
             <strong className="text-foreground">
-              {data.module_availability.simulator_module ? 'Available in M05' : 'Run in Module 05'}
+              {data.module_availability.simulator_module ? 'Available in Simulator' : 'Run in Solution Simulator'}
             </strong>
           </p>
           <p className="text-[11px] text-warning">
-            Projections depend on stated assumptions and are never claimed as measured outcomes.
+            Projected outcomes are estimates based on stated assumptions, never measured improvements.
           </p>
         </div>
 
@@ -109,7 +109,7 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
             </>
           ) : (
             <p className="text-muted">
-              Awaiting outcome measurement. Post-intervention records appear only after Module 06 tasks complete and Module 07 evaluates comparable periods.
+              Awaiting outcome measurement. Post-intervention records appear only after approved tasks complete and comparable post-action periods are evaluated.
             </p>
           )}
         </div>
