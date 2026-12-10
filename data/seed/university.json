@@ -1,0 +1,34 @@
+{
+  "university": {
+    "id": "UNI001",
+    "name": "Demo University",
+    "total_students": 10000,
+    "synthetic": true
+  },
+  "baseline": {
+    "reporting_period_days": 30,
+    "previous_referrals": 500,
+    "current_referrals": 700,
+    "referral_increase_percent": 40,
+    "department_count": 12,
+    "typical_wait_days": 21,
+    "abandoned_booking_attempts": 240,
+    "anonymous_unmet_need_reports": 180,
+    "unknown_demand": null,
+    "weekly_appointment_capacity": 100
+  },
+  "departments": [
+    {"id": "D001", "name": "Counselling Services"},
+    {"id": "D002", "name": "Academic Support"},
+    {"id": "D003", "name": "Student Affairs"},
+    {"id": "D004", "name": "Disability Support"},
+    {"id": "D005", "name": "Financial Aid"},
+    {"id": "D006", "name": "Campus Health"},
+    {"id": "D007", "name": "Career Services"},
+    {"id": "D008", "name": "Residential Services"},
+    {"id": "D009", "name": "International Student Support"},
+    {"id": "D010", "name": "Student Welfare"},
+    {"id": "D011", "name": "Accessibility Services"},
+    {"id": "D012", "name": "Peer Support Services"}
+  ]
+}
