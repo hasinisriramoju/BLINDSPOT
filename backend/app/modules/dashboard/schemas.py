@@ -118,6 +118,7 @@ class FindingSchema(BaseModel):
     target_route: str
     created_at: str
     synthetic: bool
+    why_attention_needed: str | None = None
     investigation: FindingInvestigationDetail | None = None
 
 
@@ -193,6 +194,7 @@ class DashboardResponseSchema(BaseModel):
     priority_findings: list[FindingSchema]
     evidence_metadata: list[EvidenceDetailSchema]
     department_summaries: list[DepartmentSummarySchema]
+    simulations: list[dict[str, Any]] = []
     action_summaries: ActionSummariesSchema
     outcome_summaries: OutcomeSummariesSchema
     warnings: list[str]

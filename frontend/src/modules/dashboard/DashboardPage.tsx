@@ -26,8 +26,10 @@ import { PriorityFindingsPanel } from '@/modules/dashboard/components/PriorityFi
 import { ActionJourneyPanel } from '@/modules/dashboard/components/ActionJourneyPanel'
 import { OutcomeOverviewPanel } from '@/modules/dashboard/components/OutcomeOverviewPanel'
 import { FindingEvidenceDrawer } from '@/modules/dashboard/components/FindingEvidenceDrawer'
+import { DecisionModeWorkspace } from '@/modules/dashboard/components/DecisionModeWorkspace'
 
 const WORKSPACE_NAV: { id: Exclude<DashboardView, 'overview'>; label: string }[] = [
+  { id: 'decision', label: 'Decision Mode' },
   { id: 'demand', label: 'Demand' },
   { id: 'coordination', label: 'Coordination' },
   { id: 'access', label: 'Access Delay' },
@@ -44,6 +46,10 @@ export default function DashboardPage() {
     reload,
     view,
     setView,
+    decisionStage,
+    decisionFindingId,
+    openDecisionMode,
+    setDecisionStage,
     demandTab,
     setDemandTab,
     coordinationTab,
@@ -197,6 +203,7 @@ export default function DashboardPage() {
           {/* 1 Primary Attention-Worthy Finding */}
           <GuidedAttentionCard
             findings={data.priority_findings}
+            onStartDecisionMode={(id) => openDecisionMode(id, 'discover')}
             onInspectFinding={(id) => setSelectedFindingId(id)}
             onViewAllFindings={() => setView('findings')}
           />
@@ -245,6 +252,26 @@ export default function DashboardPage() {
               })}
             </nav>
           </div>
+
+          {view === 'decision' && (
+            <DecisionModeWorkspace
+              data={data}
+              finding={
+                data.priority_findings.find((f) => f.id === decisionFindingId) ??
+                data.priority_findings[0] ??
+                null
+              }
+              stage={decisionStage}
+              departmentId={departmentId}
+              onSelectDepartment={setDepartmentId}
+              onSelectStage={(nextStage) => setDecisionStage(nextStage)}
+              onSelectFinding={(nextFindingId) =>
+                setDecisionStage(decisionStage, nextFindingId)
+              }
+              onInspectEvidence={(id) => setSelectedFindingId(id)}
+              onExit={() => setView('overview')}
+            />
+          )}
 
           {view === 'demand' && (
             <DemandWorkspace

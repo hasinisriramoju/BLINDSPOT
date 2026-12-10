@@ -25,6 +25,7 @@ import {
   formatMetricValue,
   type InstitutionalLens,
 } from '@/modules/dashboard/utils/formatters'
+import { buildModuleContextLink } from '@/modules/dashboard/utils/contextLinks'
 
 interface LensInvestigationPanelProps {
   data: DashboardResponse
@@ -67,7 +68,15 @@ export function LensInvestigationPanel({
               {data.effort_summary.department_id} slots. Click a weekly bar to inspect details.
             </p>
           </div>
-          <ActionLink to="/demand" variant="button">
+          <ActionLink
+            to={buildModuleContextLink('/demand', {
+              finding_id: 'F003',
+              department_id: selectedDepartmentId,
+              start_date: data.reporting_period.start_date,
+              end_date: data.reporting_period.end_date,
+            })}
+            variant="button"
+          >
             Open Invisible Demand
           </ActionLink>
         </div>
@@ -213,7 +222,15 @@ export function LensInvestigationPanel({
               Cross-department referral edges require Module 04 integration.
             </p>
           </div>
-          <ActionLink to="/human-effort" variant="button">
+          <ActionLink
+            to={buildModuleContextLink('/human-effort', {
+              finding_id: 'F002',
+              department_id: selectedDepartmentId,
+              start_date: data.reporting_period.start_date,
+              end_date: data.reporting_period.end_date,
+            })}
+            variant="button"
+          >
             Open Human Effort
           </ActionLink>
         </div>
@@ -333,7 +350,15 @@ export function LensInvestigationPanel({
             Compares available clinical appointment slots against active queue and incoming booking pressure.
           </p>
         </div>
-        <ActionLink to="/simulator" variant="button">
+        <ActionLink
+          to={buildModuleContextLink('/simulator', {
+            finding_id: 'F001',
+            department_id: selectedDepartmentId,
+            start_date: data.reporting_period.start_date,
+            end_date: data.reporting_period.end_date,
+          })}
+          variant="button"
+        >
           Simulate Capacity Interventions
         </ActionLink>
       </div>

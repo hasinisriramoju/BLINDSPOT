@@ -1,14 +1,23 @@
 import { ActionLink, Card, DataModeLabel, SectionHeader, StatusIndicator } from '@/components/ui'
 import type { DashboardResponse } from '@/types'
 import { formatMetricValue } from '@/modules/dashboard/utils/formatters'
+import { buildModuleContextLink } from '@/modules/dashboard/utils/contextLinks'
 
 interface OutcomeOverviewPanelProps {
   data: DashboardResponse
 }
 
 export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
-  const { primary_metrics, outcome_summaries, recoverable_staff_hours } = data
+  const { primary_metrics, outcome_summaries, recoverable_staff_hours, reporting_period } = data
   const latestOutcome = outcome_summaries.latest_outcomes[0] ?? null
+  const recoveryUrl = buildModuleContextLink('/recovery', {
+    finding_id: latestOutcome?.finding_id ?? data.priority_findings[0]?.id ?? 'F001',
+    department_id: data.effort_summary.department_id,
+    intervention_id: latestOutcome?.intervention_id ?? null,
+    outcome_id: latestOutcome?.outcome_id ?? null,
+    start_date: reporting_period.start_date,
+    end_date: reporting_period.end_date,
+  })
 
   const outcomeTone =
     latestOutcome?.verification_status === 'improved'
@@ -28,7 +37,7 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
       <SectionHeader
         title="Demand Recovery &amp; Outcome Overview"
         description="Strictly separates baseline measurements, simulated projections, and observed post-intervention outcomes."
-        action={<ActionLink to="/recovery">Module 07</ActionLink>}
+        action={<ActionLink to={recoveryUrl}>Module 07</ActionLink>}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background/60 px-4 py-3">

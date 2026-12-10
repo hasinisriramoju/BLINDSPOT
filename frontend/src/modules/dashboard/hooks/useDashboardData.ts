@@ -7,12 +7,21 @@ import type { InstitutionalLens } from '@/modules/dashboard/utils/formatters'
 
 export type DashboardView =
   | 'overview'
+  | 'decision'
   | 'demand'
   | 'coordination'
   | 'access'
   | 'findings'
   | 'actions'
   | 'outcomes'
+
+export type DecisionStage =
+  | 'discover'
+  | 'validate'
+  | 'understand'
+  | 'simulate'
+  | 'approve'
+  | 'verify'
 
 export type DemandSubTab = 'trend' | 'iceberg' | 'coverage' | 'metrics'
 export type CoordinationSubTab = 'network' | 'table'
@@ -23,6 +32,7 @@ const DEFAULT_DEPT = 'D001'
 
 function parseView(value: string | null): DashboardView {
   if (
+    value === 'decision' ||
     value === 'demand' ||
     value === 'coordination' ||
     value === 'access' ||
@@ -32,8 +42,20 @@ function parseView(value: string | null): DashboardView {
   ) {
     return value
   }
-  // Support legacy ?lens= links cleanly
   return 'overview'
+}
+
+function parseDecisionStage(value: string | null): DecisionStage {
+  if (
+    value === 'validate' ||
+    value === 'understand' ||
+    value === 'simulate' ||
+    value === 'approve' ||
+    value === 'verify'
+  ) {
+    return value
+  }
+  return 'discover'
 }
 
 function parseDemandTab(value: string | null): DemandSubTab {
@@ -66,6 +88,8 @@ export function useDashboardData() {
     ? 'access'
     : 'overview'
 
+  const decisionStage = parseDecisionStage(searchParams.get('stage'))
+  const decisionFindingId = searchParams.get('df')
   const demandTab = parseDemandTab(searchParams.get('tab'))
   const coordinationTab = parseCoordinationTab(searchParams.get('ctab'))
   const departmentId = searchParams.get('dept') || DEFAULT_DEPT
@@ -145,7 +169,33 @@ export function useDashboardData() {
     reload,
     view,
     setView: (next: DashboardView) =>
-      updateParams({ view: next === 'overview' ? null : next }, true),
+      updateParams(
+        {
+          view: next === 'overview' ? null : next,
+          stage: next === 'decision' ? decisionStage : null,
+        },
+        true
+      ),
+    decisionStage,
+    decisionFindingId,
+    openDecisionMode: (findingId: string, stage: DecisionStage = 'discover') =>
+      updateParams(
+        {
+          view: 'decision',
+          df: findingId,
+          stage,
+        },
+        true
+      ),
+    setDecisionStage: (stage: DecisionStage, findingId?: string) =>
+      updateParams(
+        {
+          view: 'decision',
+          stage,
+          ...(findingId ? { df: findingId } : {}),
+        },
+        true
+      ),
     demandTab,
     setDemandTab: (next: DemandSubTab) =>
       updateParams({ view: 'demand', tab: next === 'trend' ? null : next }),
