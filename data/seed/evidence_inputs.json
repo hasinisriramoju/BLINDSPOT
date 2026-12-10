@@ -1,0 +1,62 @@
+[
+  {
+    "evidence_id": "E001",
+    "department_id": "D001",
+    "source": "booking_records",
+    "metric": "abandoned_attempts",
+    "value": 240,
+    "unit": "attempts",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "source_record_key": "booking-current",
+    "synthetic": true
+  },
+  {
+    "evidence_id": "E002",
+    "department_id": "D001",
+    "source": "student_feedback",
+    "metric": "anonymous_reports",
+    "value": 180,
+    "unit": "reports",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "source_record_key": "feedback-current",
+    "synthetic": true
+  },
+  {
+    "evidence_id": "E003",
+    "department_id": "D001",
+    "source": "booking_export_copy",
+    "metric": "abandoned_attempts",
+    "value": 240,
+    "unit": "attempts",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "source_record_key": "booking-current",
+    "synthetic": true
+  },
+  {
+    "evidence_id": "E004",
+    "department_id": "D001",
+    "source": "manual_summary",
+    "metric": "abandoned_attempts",
+    "value": 190,
+    "unit": "attempts",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "source_record_key": "manual-current",
+    "synthetic": true
+  },
+  {
+    "evidence_id": "E005",
+    "department_id": "D009",
+    "source": "survey_aggregates",
+    "metric": "reported_unmet_need",
+    "value": 1,
+    "unit": "responses",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "source_record_key": "survey-D009",
+    "synthetic": true
+  }
+]

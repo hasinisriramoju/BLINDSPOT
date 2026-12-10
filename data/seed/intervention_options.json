@@ -1,0 +1,32 @@
+[
+  {
+    "strategy": "redistribute_workload",
+    "department_id": "D001",
+    "recover_admin_hours": 20,
+    "extra_staff_hours": 0,
+    "weekly_cost_inr": 0,
+    "budget_inr": 10000,
+    "max_recoverable_admin_hours": 20,
+    "synthetic": true
+  },
+  {
+    "strategy": "hire_additional_staff",
+    "department_id": "D001",
+    "recover_admin_hours": 0,
+    "extra_staff_hours": 30,
+    "weekly_cost_inr": 18000,
+    "budget_inr": 10000,
+    "max_recoverable_admin_hours": 20,
+    "synthetic": true
+  },
+  {
+    "strategy": "reduce_paperwork",
+    "department_id": "D001",
+    "recover_admin_hours": 10,
+    "extra_staff_hours": 0,
+    "weekly_cost_inr": 3000,
+    "budget_inr": 10000,
+    "max_recoverable_admin_hours": 20,
+    "synthetic": true
+  }
+]
