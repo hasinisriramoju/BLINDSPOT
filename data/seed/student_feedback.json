@@ -1,0 +1,1802 @@
+[
+  {
+    "feedback_id": "FB0001",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0002",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0003",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0004",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0005",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0006",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0007",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0008",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0009",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0010",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0011",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0012",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0013",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0014",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0015",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0016",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0017",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0018",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0019",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0020",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0021",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0022",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0023",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0024",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0025",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0026",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0027",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0028",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0029",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0030",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0031",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0032",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0033",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0034",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0035",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0036",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0037",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0038",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0039",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0040",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0041",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0042",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0043",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0044",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0045",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0046",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0047",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0048",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0049",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0050",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0051",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0052",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0053",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0054",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0055",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0056",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0057",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0058",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0059",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0060",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0061",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0062",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0063",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0064",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0065",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0066",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0067",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0068",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0069",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0070",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0071",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0072",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0073",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0074",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0075",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0076",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0077",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0078",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0079",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0080",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0081",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0082",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0083",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0084",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0085",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0086",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0087",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0088",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0089",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0090",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0091",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0092",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0093",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0094",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0095",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0096",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0097",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0098",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0099",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0100",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0101",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0102",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0103",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0104",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0105",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0106",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0107",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0108",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0109",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0110",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0111",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0112",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0113",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0114",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0115",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0116",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0117",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0118",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0119",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0120",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0121",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0122",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0123",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0124",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0125",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0126",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0127",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0128",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0129",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0130",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0131",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0132",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0133",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0134",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0135",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0136",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0137",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0138",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0139",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0140",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0141",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0142",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0143",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0144",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0145",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0146",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0147",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0148",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0149",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0150",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0151",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0152",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0153",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0154",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0155",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0156",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0157",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0158",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0159",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0160",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0161",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0162",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0163",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0164",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0165",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0166",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0167",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0168",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "category": "access_barrier",
+    "message": "The wait was too long.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0169",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0170",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0171",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0172",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0173",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "privacy",
+    "message": "I was unsure who could see my request.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0174",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0175",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0176",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "schedule",
+    "message": "I could not attend during opening hours.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0177",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "category": "access_barrier",
+    "message": "I could not find the right service.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0178",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "category": "schedule",
+    "message": "Available sessions clashed with classes.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0179",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "category": "privacy",
+    "message": "I preferred not to share my details.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  },
+  {
+    "feedback_id": "FB0180",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "category": "access_barrier",
+    "message": "No appointment slots were available.",
+    "unmet_need": true,
+    "source": "anonymous_voluntary",
+    "synthetic": true
+  }
+]
