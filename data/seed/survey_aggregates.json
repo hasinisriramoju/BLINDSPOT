@@ -1,0 +1,122 @@
+[
+  {
+    "survey_id": "SV001",
+    "department_id": "D001",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 400,
+    "responses": 72,
+    "reported_unmet_need": 49,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV002",
+    "department_id": "D002",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 55,
+    "reported_unmet_need": 2,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV003",
+    "department_id": "D003",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 80,
+    "reported_unmet_need": 25,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV004",
+    "department_id": "D004",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 91,
+    "reported_unmet_need": 21,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV005",
+    "department_id": "D005",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 80,
+    "reported_unmet_need": 33,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV006",
+    "department_id": "D006",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 84,
+    "reported_unmet_need": 5,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV007",
+    "department_id": "D007",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 39,
+    "reported_unmet_need": 0,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV008",
+    "department_id": "D008",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 38,
+    "reported_unmet_need": 4,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV009",
+    "department_id": "D009",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 10,
+    "reported_unmet_need": 1,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV010",
+    "department_id": "D010",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 40,
+    "reported_unmet_need": 19,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV011",
+    "department_id": "D011",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 44,
+    "reported_unmet_need": 17,
+    "synthetic": true
+  },
+  {
+    "survey_id": "SV012",
+    "department_id": "D012",
+    "period_start": "2026-11-10",
+    "period_end": "2026-12-09",
+    "invited": 200,
+    "responses": 46,
+    "reported_unmet_need": 19,
+    "synthetic": true
+  }
+]

@@ -1,0 +1,8402 @@
+[
+  {
+    "referral_id": "R-previous-0001",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0002",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0003",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0004",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0005",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0006",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0007",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0008",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0009",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0010",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0011",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0012",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0013",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0014",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0015",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0016",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0017",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0018",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0019",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0020",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0021",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0022",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0023",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0024",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0025",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0026",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0027",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0028",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0029",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0030",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0031",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0032",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0033",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0034",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0035",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0036",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0037",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0038",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0039",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0040",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0041",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0042",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0043",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0044",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0045",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0046",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0047",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0048",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0049",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0050",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0051",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0052",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0053",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0054",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0055",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0056",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0057",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0058",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0059",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0060",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0061",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0062",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0063",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0064",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0065",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0066",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0067",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0068",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0069",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0070",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0071",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0072",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0073",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0074",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0075",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0076",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0077",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0078",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0079",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0080",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0081",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0082",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0083",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0084",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0085",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0086",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0087",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0088",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0089",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0090",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0091",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0092",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0093",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0094",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0095",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0096",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0097",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0098",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0099",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0100",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0101",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0102",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0103",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0104",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0105",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0106",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0107",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0108",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0109",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0110",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0111",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0112",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0113",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0114",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0115",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0116",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0117",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0118",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0119",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0120",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0121",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0122",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0123",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0124",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0125",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0126",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0127",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0128",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0129",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0130",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0131",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0132",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0133",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0134",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0135",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0136",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0137",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0138",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0139",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0140",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0141",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0142",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0143",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0144",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0145",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0146",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0147",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0148",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0149",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0150",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0151",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0152",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0153",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0154",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0155",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0156",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0157",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0158",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0159",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0160",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0161",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0162",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0163",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0164",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0165",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0166",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0167",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0168",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0169",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0170",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0171",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0172",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0173",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0174",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0175",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0176",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0177",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0178",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0179",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0180",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0181",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0182",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0183",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0184",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0185",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0186",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0187",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0188",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0189",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0190",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0191",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0192",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0193",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0194",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0195",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0196",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0197",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0198",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0199",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0200",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0201",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0202",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0203",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0204",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0205",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0206",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0207",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0208",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0209",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0210",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0211",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0212",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0213",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0214",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0215",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0216",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0217",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0218",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0219",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0220",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0221",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0222",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0223",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0224",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0225",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0226",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0227",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0228",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0229",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0230",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0231",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0232",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0233",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0234",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0235",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0236",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0237",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0238",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0239",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0240",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0241",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0242",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0243",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0244",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0245",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0246",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0247",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0248",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0249",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0250",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0251",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0252",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0253",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0254",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0255",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0256",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0257",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0258",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0259",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0260",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0261",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0262",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0263",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0264",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0265",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0266",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0267",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0268",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0269",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0270",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0271",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0272",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0273",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0274",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0275",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0276",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0277",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0278",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0279",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0280",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0281",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0282",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0283",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0284",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0285",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0286",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0287",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0288",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0289",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0290",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0291",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0292",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0293",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0294",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0295",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0296",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0297",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0298",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0299",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0300",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0301",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0302",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0303",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0304",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0305",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0306",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0307",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0308",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0309",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0310",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0311",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0312",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0313",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0314",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0315",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0316",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0317",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0318",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0319",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0320",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0321",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0322",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0323",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0324",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0325",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0326",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0327",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0328",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0329",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0330",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0331",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0332",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0333",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0334",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0335",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0336",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0337",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0338",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0339",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0340",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0341",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0342",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0343",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0344",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0345",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0346",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0347",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0348",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0349",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0350",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0351",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0352",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0353",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0354",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0355",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0356",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0357",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0358",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0359",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0360",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0361",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0362",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0363",
+    "department_id": "D001",
+    "date": "2026-11-06",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0364",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0365",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0366",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0367",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0368",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0369",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0370",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0371",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0372",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0373",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0374",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0375",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0376",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0377",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0378",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0379",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0380",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0381",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0382",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0383",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0384",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0385",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0386",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0387",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0388",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0389",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0390",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0391",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0392",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0393",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0394",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0395",
+    "department_id": "D001",
+    "date": "2026-11-05",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0396",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0397",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0398",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0399",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0400",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0401",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0402",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0403",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0404",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0405",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0406",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0407",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0408",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0409",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0410",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0411",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0412",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0413",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0414",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0415",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0416",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0417",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0418",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0419",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0420",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0421",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0422",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0423",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0424",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0425",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0426",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0427",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0428",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0429",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0430",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0431",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0432",
+    "department_id": "D001",
+    "date": "2026-10-15",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0433",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0434",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0435",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0436",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0437",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0438",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0439",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0440",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0441",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0442",
+    "department_id": "D001",
+    "date": "2026-10-14",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0443",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0444",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0445",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0446",
+    "department_id": "D001",
+    "date": "2026-11-08",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0447",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0448",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0449",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0450",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0451",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0452",
+    "department_id": "D001",
+    "date": "2026-10-26",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0453",
+    "department_id": "D001",
+    "date": "2026-11-01",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0454",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0455",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0456",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0457",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0458",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0459",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0460",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0461",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0462",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0463",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0464",
+    "department_id": "D001",
+    "date": "2026-10-20",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0465",
+    "department_id": "D001",
+    "date": "2026-11-03",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0466",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0467",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0468",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0469",
+    "department_id": "D001",
+    "date": "2026-10-30",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0470",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0471",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0472",
+    "department_id": "D001",
+    "date": "2026-10-22",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0473",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0474",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0475",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0476",
+    "department_id": "D001",
+    "date": "2026-10-19",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0477",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0478",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0479",
+    "department_id": "D001",
+    "date": "2026-10-13",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0480",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0481",
+    "department_id": "D001",
+    "date": "2026-10-21",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0482",
+    "department_id": "D001",
+    "date": "2026-11-04",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0483",
+    "department_id": "D001",
+    "date": "2026-10-12",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0484",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0485",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0486",
+    "department_id": "D001",
+    "date": "2026-10-23",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0487",
+    "department_id": "D001",
+    "date": "2026-11-07",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0488",
+    "department_id": "D001",
+    "date": "2026-11-09",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0489",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0490",
+    "department_id": "D001",
+    "date": "2026-10-31",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0491",
+    "department_id": "D001",
+    "date": "2026-10-11",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0492",
+    "department_id": "D001",
+    "date": "2026-11-02",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0493",
+    "department_id": "D001",
+    "date": "2026-10-27",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0494",
+    "department_id": "D001",
+    "date": "2026-10-17",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0495",
+    "department_id": "D001",
+    "date": "2026-10-18",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0496",
+    "department_id": "D001",
+    "date": "2026-10-25",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0497",
+    "department_id": "D001",
+    "date": "2026-10-16",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0498",
+    "department_id": "D001",
+    "date": "2026-10-24",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0499",
+    "department_id": "D001",
+    "date": "2026-10-29",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-previous-0500",
+    "department_id": "D001",
+    "date": "2026-10-28",
+    "period": "previous",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0001",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0002",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0003",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0004",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0005",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0006",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0007",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0008",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0009",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0010",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0011",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0012",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0013",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0014",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0015",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0016",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0017",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0018",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0019",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0020",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0021",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0022",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0023",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0024",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0025",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0026",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0027",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0028",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0029",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0030",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0031",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0032",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0033",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0034",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0035",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0036",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0037",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0038",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0039",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0040",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0041",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0042",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0043",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0044",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0045",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0046",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0047",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0048",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0049",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0050",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0051",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0052",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0053",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0054",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0055",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0056",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0057",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0058",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0059",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0060",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0061",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0062",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0063",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0064",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0065",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0066",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0067",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0068",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0069",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0070",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0071",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0072",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0073",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0074",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0075",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0076",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0077",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0078",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0079",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0080",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0081",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0082",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0083",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0084",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0085",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0086",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0087",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0088",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0089",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0090",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0091",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0092",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0093",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0094",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0095",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0096",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0097",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0098",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0099",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0100",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0101",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0102",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0103",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0104",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0105",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0106",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0107",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0108",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0109",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0110",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0111",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0112",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0113",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0114",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0115",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0116",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0117",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0118",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0119",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0120",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0121",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0122",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0123",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0124",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0125",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0126",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0127",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0128",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0129",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0130",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0131",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0132",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0133",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0134",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0135",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0136",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0137",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0138",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0139",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0140",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0141",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0142",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0143",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0144",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0145",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0146",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0147",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0148",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0149",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0150",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0151",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0152",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0153",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0154",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0155",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0156",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0157",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0158",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0159",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0160",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0161",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0162",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0163",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0164",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0165",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0166",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0167",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0168",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0169",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0170",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0171",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0172",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0173",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0174",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0175",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0176",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0177",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0178",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0179",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0180",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0181",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0182",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0183",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0184",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0185",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0186",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0187",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0188",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0189",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0190",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0191",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0192",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0193",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0194",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0195",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0196",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0197",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0198",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0199",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0200",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0201",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0202",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0203",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0204",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0205",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0206",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0207",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0208",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0209",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0210",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0211",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0212",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0213",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0214",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0215",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0216",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0217",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0218",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0219",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0220",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0221",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0222",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0223",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0224",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0225",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0226",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0227",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0228",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0229",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0230",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0231",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0232",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0233",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0234",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0235",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0236",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0237",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0238",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0239",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0240",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0241",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0242",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0243",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0244",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0245",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0246",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0247",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0248",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0249",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0250",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0251",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0252",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0253",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0254",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0255",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0256",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0257",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0258",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0259",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0260",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0261",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0262",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0263",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0264",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0265",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0266",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0267",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0268",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0269",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0270",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0271",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0272",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0273",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0274",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0275",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0276",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0277",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0278",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0279",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0280",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0281",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0282",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0283",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0284",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0285",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0286",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0287",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0288",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0289",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0290",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0291",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0292",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0293",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0294",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0295",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0296",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0297",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0298",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0299",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0300",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0301",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0302",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0303",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0304",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0305",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0306",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0307",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0308",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0309",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0310",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0311",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0312",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0313",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0314",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0315",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0316",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0317",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0318",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0319",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0320",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0321",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0322",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0323",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0324",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0325",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0326",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0327",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0328",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0329",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0330",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0331",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0332",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0333",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0334",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0335",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0336",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0337",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0338",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0339",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0340",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0341",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0342",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0343",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0344",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0345",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0346",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0347",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0348",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0349",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0350",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0351",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0352",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0353",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0354",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0355",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0356",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0357",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0358",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0359",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0360",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0361",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0362",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0363",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0364",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0365",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0366",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0367",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0368",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0369",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0370",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0371",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0372",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0373",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0374",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0375",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0376",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0377",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0378",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0379",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0380",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0381",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0382",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0383",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0384",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0385",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0386",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0387",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0388",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0389",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0390",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0391",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0392",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0393",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0394",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0395",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0396",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0397",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0398",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0399",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0400",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0401",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0402",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0403",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0404",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0405",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0406",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0407",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0408",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0409",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0410",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0411",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0412",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0413",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0414",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0415",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0416",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0417",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0418",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0419",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0420",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0421",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0422",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0423",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0424",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0425",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0426",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0427",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0428",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0429",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0430",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0431",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0432",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0433",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0434",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0435",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0436",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0437",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0438",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0439",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0440",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0441",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0442",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0443",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0444",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0445",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0446",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0447",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0448",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0449",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0450",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0451",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0452",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0453",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0454",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0455",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0456",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0457",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0458",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0459",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0460",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0461",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0462",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0463",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0464",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0465",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0466",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0467",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0468",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0469",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0470",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0471",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0472",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0473",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0474",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0475",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0476",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0477",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0478",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0479",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0480",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0481",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0482",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0483",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0484",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0485",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0486",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0487",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0488",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0489",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0490",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0491",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0492",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0493",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0494",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0495",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0496",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0497",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0498",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0499",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0500",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0501",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0502",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0503",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0504",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0505",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0506",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0507",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0508",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0509",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0510",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0511",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0512",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0513",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0514",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0515",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0516",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0517",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0518",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0519",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0520",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0521",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0522",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0523",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0524",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0525",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0526",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0527",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0528",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0529",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0530",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0531",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0532",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0533",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0534",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0535",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0536",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0537",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0538",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0539",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0540",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0541",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0542",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0543",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0544",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0545",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0546",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0547",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0548",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0549",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0550",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0551",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0552",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0553",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0554",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0555",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0556",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0557",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0558",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0559",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0560",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0561",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0562",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0563",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0564",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0565",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0566",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0567",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0568",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0569",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0570",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0571",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0572",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0573",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0574",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0575",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0576",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0577",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0578",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0579",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0580",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0581",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0582",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0583",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0584",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0585",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0586",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0587",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0588",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0589",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0590",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0591",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0592",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0593",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0594",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0595",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0596",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0597",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0598",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0599",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0600",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0601",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0602",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0603",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0604",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0605",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0606",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0607",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0608",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0609",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0610",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0611",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0612",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0613",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0614",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0615",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0616",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0617",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0618",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0619",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0620",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0621",
+    "department_id": "D001",
+    "date": "2026-12-02",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0622",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0623",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0624",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0625",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0626",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0627",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0628",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0629",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0630",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0631",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0632",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0633",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0634",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0635",
+    "department_id": "D001",
+    "date": "2026-12-09",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0636",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0637",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0638",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0639",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0640",
+    "department_id": "D001",
+    "date": "2026-11-30",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0641",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0642",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0643",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0644",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0645",
+    "department_id": "D001",
+    "date": "2026-11-10",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0646",
+    "department_id": "D001",
+    "date": "2026-11-24",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0647",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0648",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0649",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0650",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0651",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0652",
+    "department_id": "D001",
+    "date": "2026-12-01",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0653",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0654",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0655",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0656",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0657",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0658",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0659",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0660",
+    "department_id": "D001",
+    "date": "2026-12-04",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0661",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0662",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0663",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0664",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0665",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0666",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0667",
+    "department_id": "D001",
+    "date": "2026-11-11",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0668",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0669",
+    "department_id": "D001",
+    "date": "2026-11-15",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0670",
+    "department_id": "D001",
+    "date": "2026-12-03",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0671",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0672",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0673",
+    "department_id": "D001",
+    "date": "2026-11-20",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0674",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0675",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0676",
+    "department_id": "D001",
+    "date": "2026-11-19",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0677",
+    "department_id": "D001",
+    "date": "2026-12-05",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0678",
+    "department_id": "D001",
+    "date": "2026-11-17",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0679",
+    "department_id": "D001",
+    "date": "2026-11-28",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0680",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0681",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0682",
+    "department_id": "D001",
+    "date": "2026-12-08",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0683",
+    "department_id": "D001",
+    "date": "2026-11-16",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0684",
+    "department_id": "D001",
+    "date": "2026-11-23",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0685",
+    "department_id": "D001",
+    "date": "2026-12-06",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0686",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0687",
+    "department_id": "D001",
+    "date": "2026-11-29",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0688",
+    "department_id": "D001",
+    "date": "2026-11-14",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0689",
+    "department_id": "D001",
+    "date": "2026-12-07",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0690",
+    "department_id": "D001",
+    "date": "2026-11-12",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0691",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0692",
+    "department_id": "D001",
+    "date": "2026-11-27",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0693",
+    "department_id": "D001",
+    "date": "2026-11-22",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0694",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0695",
+    "department_id": "D001",
+    "date": "2026-11-13",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0696",
+    "department_id": "D001",
+    "date": "2026-11-25",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0697",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0698",
+    "department_id": "D001",
+    "date": "2026-11-21",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0699",
+    "department_id": "D001",
+    "date": "2026-11-26",
+    "period": "current",
+    "synthetic": true
+  },
+  {
+    "referral_id": "R-current-0700",
+    "department_id": "D001",
+    "date": "2026-11-18",
+    "period": "current",
+    "synthetic": true
+  }
+]

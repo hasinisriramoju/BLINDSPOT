@@ -1,0 +1,98 @@
+[
+  {
+    "event_id": "EV001",
+    "department_id": "D001",
+    "date": "2026-12-14",
+    "event_type": "exam_period",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV002",
+    "department_id": "D002",
+    "date": "2026-12-14",
+    "event_type": "exam_period",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV003",
+    "department_id": "D003",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV004",
+    "department_id": "D004",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV005",
+    "department_id": "D005",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV006",
+    "department_id": "D006",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV007",
+    "department_id": "D007",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV008",
+    "department_id": "D008",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV009",
+    "department_id": "D009",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV010",
+    "department_id": "D010",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV011",
+    "department_id": "D011",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  },
+  {
+    "event_id": "EV012",
+    "department_id": "D012",
+    "date": "2026-12-14",
+    "event_type": "routine_deadline",
+    "description": "Academic pressure context; not evidence of individual mental health.",
+    "synthetic": true
+  }
+]

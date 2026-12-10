@@ -1,0 +1,274 @@
+[
+  {
+    "scenario_id": "CASE01",
+    "synthetic": true,
+    "finding": {
+      "finding_id": "F001",
+      "department_id": "D001",
+      "title": "Counselling access gap",
+      "visible_referrals": 700,
+      "abandoned_attempts": 240,
+      "anonymous_reports": 180,
+      "unknown_demand": null,
+      "confidence": "moderate",
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "synthetic": true
+    },
+    "simulation": {
+      "simulation_id": "S001",
+      "finding_id": "F001",
+      "department_id": "D001",
+      "strategy": "redistribute_workload",
+      "projected_weekly_capacity": 140,
+      "projected_wait_days": 15,
+      "estimated_cost": "low",
+      "feasible": true,
+      "assumptions": [
+        "20 admin hours recovered",
+        "30-minute slots",
+        "backlog/capacity proxy; not a validated forecast"
+      ],
+      "synthetic": true
+    },
+    "intervention": {
+      "intervention_id": "I001",
+      "simulation_id": "S001",
+      "finding_id": "F001",
+      "department_id": "D001",
+      "task_id": "T001",
+      "status": "approved"
+    },
+    "task": {
+      "task_id": "T001",
+      "intervention_id": "I001",
+      "department_id": "D001",
+      "title": "Redistribute counselling workload",
+      "status": "completed",
+      "due_date": "2026-12-17"
+    },
+    "recovery_measurement": {
+      "outcome_id": "O001",
+      "intervention_id": "I001",
+      "finding_id": "F001",
+      "before_wait_days": 21,
+      "after_wait_days": 12,
+      "before_abandoned_attempts": 240,
+      "after_abandoned_attempts": 100,
+      "before_period_start": "2026-11-10",
+      "before_period_end": "2026-12-09",
+      "after_period_start": "2026-12-18",
+      "after_period_end": "2027-01-16",
+      "before_booking_attempts": 700,
+      "after_booking_attempts": 700,
+      "synthetic": true
+    },
+    "expected_verification_status": "improved"
+  },
+  {
+    "scenario_id": "CASE02",
+    "synthetic": true,
+    "finding": {
+      "finding_id": "F002",
+      "department_id": "D001",
+      "title": "Counselling access gap",
+      "visible_referrals": 700,
+      "abandoned_attempts": 240,
+      "anonymous_reports": 180,
+      "unknown_demand": null,
+      "confidence": "moderate",
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "synthetic": true
+    },
+    "simulation": {
+      "simulation_id": "S002",
+      "finding_id": "F002",
+      "department_id": "D001",
+      "strategy": "redistribute_workload",
+      "projected_weekly_capacity": 140,
+      "projected_wait_days": 15,
+      "estimated_cost": "low",
+      "feasible": true,
+      "assumptions": [
+        "20 admin hours recovered",
+        "30-minute slots",
+        "backlog/capacity proxy; not a validated forecast"
+      ],
+      "synthetic": true
+    },
+    "intervention": {
+      "intervention_id": "I002",
+      "simulation_id": "S002",
+      "finding_id": "F002",
+      "department_id": "D001",
+      "task_id": "T002",
+      "status": "approved"
+    },
+    "task": {
+      "task_id": "T002",
+      "intervention_id": "I002",
+      "department_id": "D001",
+      "title": "Redistribute counselling workload",
+      "status": "completed",
+      "due_date": "2026-12-17"
+    },
+    "recovery_measurement": {
+      "outcome_id": "O002",
+      "intervention_id": "I002",
+      "finding_id": "F002",
+      "before_wait_days": 21,
+      "after_wait_days": 21,
+      "before_abandoned_attempts": 240,
+      "after_abandoned_attempts": 240,
+      "before_period_start": "2026-11-10",
+      "before_period_end": "2026-12-09",
+      "after_period_start": "2026-12-18",
+      "after_period_end": "2027-01-16",
+      "before_booking_attempts": 700,
+      "after_booking_attempts": 700,
+      "synthetic": true
+    },
+    "expected_verification_status": "no_improvement"
+  },
+  {
+    "scenario_id": "CASE03",
+    "synthetic": true,
+    "finding": {
+      "finding_id": "F003",
+      "department_id": "D001",
+      "title": "Counselling access gap",
+      "visible_referrals": 700,
+      "abandoned_attempts": 240,
+      "anonymous_reports": 180,
+      "unknown_demand": null,
+      "confidence": "moderate",
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "synthetic": true
+    },
+    "simulation": {
+      "simulation_id": "S003",
+      "finding_id": "F003",
+      "department_id": "D001",
+      "strategy": "redistribute_workload",
+      "projected_weekly_capacity": 140,
+      "projected_wait_days": 15,
+      "estimated_cost": "low",
+      "feasible": true,
+      "assumptions": [
+        "20 admin hours recovered",
+        "30-minute slots",
+        "backlog/capacity proxy; not a validated forecast"
+      ],
+      "synthetic": true
+    },
+    "intervention": {
+      "intervention_id": "I003",
+      "simulation_id": "S003",
+      "finding_id": "F003",
+      "department_id": "D001",
+      "task_id": "T003",
+      "status": "approved"
+    },
+    "task": {
+      "task_id": "T003",
+      "intervention_id": "I003",
+      "department_id": "D001",
+      "title": "Redistribute counselling workload",
+      "status": "completed",
+      "due_date": "2026-12-17"
+    },
+    "recovery_measurement": {
+      "outcome_id": "O003",
+      "intervention_id": "I003",
+      "finding_id": "F003",
+      "before_wait_days": 21,
+      "after_wait_days": 28,
+      "before_abandoned_attempts": 240,
+      "after_abandoned_attempts": 300,
+      "before_period_start": "2026-11-10",
+      "before_period_end": "2026-12-09",
+      "after_period_start": "2026-12-18",
+      "after_period_end": "2027-01-16",
+      "before_booking_attempts": 700,
+      "after_booking_attempts": 700,
+      "synthetic": true
+    },
+    "expected_verification_status": "worsened"
+  },
+  {
+    "scenario_id": "CASE04",
+    "synthetic": true,
+    "finding": {
+      "finding_id": "F004",
+      "department_id": "D001",
+      "title": "Counselling access gap",
+      "visible_referrals": 700,
+      "abandoned_attempts": 240,
+      "anonymous_reports": 180,
+      "unknown_demand": null,
+      "confidence": "moderate",
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "synthetic": true
+    },
+    "simulation": {
+      "simulation_id": "S004",
+      "finding_id": "F004",
+      "department_id": "D001",
+      "strategy": "redistribute_workload",
+      "projected_weekly_capacity": 140,
+      "projected_wait_days": 15,
+      "estimated_cost": "low",
+      "feasible": true,
+      "assumptions": [
+        "20 admin hours recovered",
+        "30-minute slots",
+        "backlog/capacity proxy; not a validated forecast"
+      ],
+      "synthetic": true
+    },
+    "intervention": {
+      "intervention_id": "I004",
+      "simulation_id": "S004",
+      "finding_id": "F004",
+      "department_id": "D001",
+      "task_id": "T004",
+      "status": "approved"
+    },
+    "task": {
+      "task_id": "T004",
+      "intervention_id": "I004",
+      "department_id": "D001",
+      "title": "Redistribute counselling workload",
+      "status": "pending",
+      "due_date": "2026-12-17"
+    },
+    "recovery_measurement": {
+      "outcome_id": "O004",
+      "intervention_id": "I004",
+      "finding_id": "F004",
+      "before_wait_days": 21,
+      "after_wait_days": null,
+      "before_abandoned_attempts": 240,
+      "after_abandoned_attempts": null,
+      "before_period_start": "2026-11-10",
+      "before_period_end": "2026-12-09",
+      "after_period_start": "2026-12-18",
+      "after_period_end": "2027-01-16",
+      "before_booking_attempts": 700,
+      "after_booking_attempts": null,
+      "synthetic": true
+    },
+    "expected_verification_status": "pending"
+  }
+]
