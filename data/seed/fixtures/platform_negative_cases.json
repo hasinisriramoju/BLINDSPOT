@@ -1,0 +1,126 @@
+{
+  "fixture_suite": "platform_negative_cases",
+  "synthetic": true,
+  "isolated_from_live_runtime": true,
+  "cases": [
+    {
+      "case_id": "NEG-01",
+      "name": "duplicate_operational_request_events",
+      "description": "Same source_record_key submitted twice across booking_records and booking_export_copy.",
+      "inputs": [
+        {"evidence_id": "E001", "source_record_key": "booking-current", "value": 240},
+        {"evidence_id": "E003", "source_record_key": "booking-current", "value": 240}
+      ],
+      "expected_deduplicated_value": 240
+    },
+    {
+      "case_id": "NEG-02",
+      "name": "repeated_booking_attempts",
+      "description": "Multiple abandoned attempts tied to one pseudonymous journey must not be counted as separate students.",
+      "journey_id": "J-TEST-001",
+      "attempt_count": 3,
+      "expected_unique_request_count": 1
+    },
+    {
+      "case_id": "NEG-03",
+      "name": "previously_unfulfilled_request_resolved",
+      "description": "Earlier abandoned attempt followed by a completed booking is excluded from active unfulfilled unmet demand.",
+      "initial_status": "abandoned",
+      "subsequent_status": "booked",
+      "expected_unmet_demand_count": 0
+    },
+    {
+      "case_id": "NEG-04",
+      "name": "abandoned_form_without_sufficient_evidence",
+      "description": "Incomplete form with no barrier context must be classified as possible friction, never clinical distress.",
+      "status": "abandoned",
+      "barrier": null,
+      "expected_classification": "possible",
+      "expected_clinical_inference": false
+    },
+    {
+      "case_id": "NEG-05",
+      "name": "legitimate_departmental_handoff",
+      "description": "Required clinical safety escalation between Academic Support and Counselling is not flagged as avoidable duplication.",
+      "origin_department": "D002",
+      "destination_department": "D001",
+      "clinical_safety_required": true,
+      "expected_avoidable_duplication": false
+    },
+    {
+      "case_id": "NEG-06",
+      "name": "missing_staff_capacity",
+      "description": "Missing staff workload/capacity records must yield null and insufficient_evidence rather than zero.",
+      "department_id": "D010",
+      "weekly_capacity": null,
+      "productive_hours": null,
+      "expected_evidence_status": "unknown",
+      "expected_capacity_pressure": null
+    },
+    {
+      "case_id": "NEG-07",
+      "name": "missing_appointment_timestamps",
+      "description": "Completed booking missing wait_days/attended timestamp is excluded from median wait and flagged.",
+      "booking_id": "B-TEST-007",
+      "status": "booked",
+      "wait_days": null,
+      "expected_included_in_median": false
+    },
+    {
+      "case_id": "NEG-08",
+      "name": "reporting_period_zero_referrals",
+      "description": "Zero previous referrals prevents division-by-zero when computing referral growth percent.",
+      "previous_referrals": 0,
+      "current_referrals": 25,
+      "expected_referral_growth_percent": null
+    },
+    {
+      "case_id": "NEG-09",
+      "name": "zero_anonymous_responses",
+      "description": "Platform remains operational with zero anonymous feedback; survey metrics stay null (unavailable).",
+      "anonymous_responses": 0,
+      "survey_respondents_reporting_need": 0,
+      "expected_tsc": null,
+      "expected_udr": null,
+      "expected_udm": null,
+      "expected_platform_operational": true
+    },
+    {
+      "case_id": "NEG-10",
+      "name": "incomplete_anonymous_responses",
+      "description": "Respondent skipped received_support field; must not be counted as adequately supported or unmet by default.",
+      "needed_support": "yes",
+      "requested_support": "yes",
+      "received_support": null,
+      "expected_status": "unknown"
+    },
+    {
+      "case_id": "NEG-11",
+      "name": "small_cohort_privacy_suppression",
+      "description": "Subgroup breakdown with fewer than 10 responses must be suppressed to reduce re-identification risk.",
+      "department_id": "D009",
+      "cohort_responses": 6,
+      "suppression_threshold": 10,
+      "expected_suppressed": true
+    },
+    {
+      "case_id": "NEG-12",
+      "name": "failed_intervention_worsened",
+      "description": "Wait time increased from 21 to 28 days and abandoned attempts rose from 240 to 300.",
+      "before_wait_days": 21,
+      "after_wait_days": 28,
+      "before_abandoned_attempts": 240,
+      "after_abandoned_attempts": 300,
+      "expected_verification_status": "worsened"
+    },
+    {
+      "case_id": "NEG-13",
+      "name": "insufficient_post_intervention_evidence",
+      "description": "Task still pending and after_wait_days is null; verification must remain pending/insufficient.",
+      "task_status": "pending",
+      "after_wait_days": null,
+      "after_abandoned_attempts": null,
+      "expected_verification_status": "pending"
+    }
+  ]
+}
