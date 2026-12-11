@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -31,12 +32,25 @@ def get_findings():
 
 # Extra endpoint (not in API_CONTRACTS.md yet): the four demand categories
 @router.get("/demand/categories")
-def get_categories():
+def get_categories(db: Session = Depends(get_db)):
     finding, demand, reasons = build_finding("D001")
+
+    # Live submissions from the feedback form (kept separate from seeded data)
+    rows = db.execute(
+        select(SubmittedFeedback.category, func.count())
+        .where(SubmittedFeedback.department_id == finding["department_id"])
+        .group_by(SubmittedFeedback.category)
+    ).all()
+    by_category = {category: count for category, count in rows}
+
     return {
         "finding_id": finding["finding_id"],
         "department_id": finding["department_id"],
         "categories": demand,
+        "live_submissions": {
+            "total": sum(by_category.values()),
+            "by_category": by_category,
+        },
         "confidence": finding["confidence"],
         "confidence_reasons": reasons,
         "synthetic": True,

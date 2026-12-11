@@ -12,6 +12,10 @@ export interface CategoriesResponse {
     unknown_demand: null
     report_count: number
   }
+  live_submissions: {
+    total: number
+    by_category: Record<string, number>
+  }
   confidence: 'low' | 'moderate' | 'high'
   confidence_reasons: string[]
   synthetic: boolean

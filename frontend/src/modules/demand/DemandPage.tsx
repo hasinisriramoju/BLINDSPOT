@@ -174,6 +174,27 @@ export default function DemandPage() {
           and are never added to the booking counts.
         </p>
       </section>
+            <Card className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="neutral">Self-reported</Badge>
+          <Badge variant="neutral">Live from the feedback form</Badge>
+        </div>
+        <h3 className="text-sm font-medium">
+          New responses since the reporting window
+        </h3>
+        <p className="text-3xl font-semibold tracking-tight">
+          {cats.live_submissions.total}
+        </p>
+        <p className="text-xs text-muted">
+          {cats.live_submissions.total === 0
+            ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
+            : Object.entries(cats.live_submissions.by_category)
+                .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
+                .join(' · ')}
+          {' '}These are voluntary, are not included in the figures above, and
+          are never added to the booking counts.
+        </p>
+      </Card>
 
       <section>
         <h2 className="mb-1 text-sm font-semibold">Evidence behind this finding</h2>
