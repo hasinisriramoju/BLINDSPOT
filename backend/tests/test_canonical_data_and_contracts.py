@@ -78,9 +78,24 @@ class CanonicalDataAndContractsTests(unittest.TestCase):
 
         # Anonymous feedback & survey cohort kept strictly separate
         self.assertEqual(len(feedback), 180)
+        self.assertEqual(len(surveys), 12)
+        for row in surveys:
+            self.assertLessEqual(0, row["received_support"])
+            self.assertLessEqual(row["received_support"], row["requested_support"])
+            self.assertLessEqual(row["requested_support"], row["needed_support"])
+            self.assertLessEqual(row["needed_support"], row["responses"])
+            self.assertLessEqual(row["responses"], row["invited"])
+            self.assertEqual(
+                row["reported_unmet_need"],
+                row["needed_support"] - row["received_support"],
+            )
+
         d001_survey = next(s for s in surveys if s["department_id"] == "D001")
         self.assertEqual(d001_survey["invited"], 400)
         self.assertEqual(d001_survey["responses"], 72)
+        self.assertEqual(d001_survey["needed_support"], 60)
+        self.assertEqual(d001_survey["requested_support"], 20)
+        self.assertEqual(d001_survey["received_support"], 11)
         self.assertEqual(d001_survey["reported_unmet_need"], 49)
         self.assertNotIn("student_id", feedback[0])
         self.assertIsNone(uni["baseline"]["unknown_demand"])
