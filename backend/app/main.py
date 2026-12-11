@@ -16,7 +16,11 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+from app.modules.demand.router import router as demand_router
+from app.modules.evidence.router import router as evidence_router
 
+app.include_router(demand_router)
+app.include_router(evidence_router)
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
