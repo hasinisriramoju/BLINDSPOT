@@ -6,6 +6,7 @@ from app.database import get_db
 from app.modules.demand.models import SubmittedFeedback
 from app.modules.demand.schemas import FeedbackIn
 from app.modules.demand.service import build_finding
+from app.modules.demand.metrics import access_metrics
 
 router = APIRouter(prefix="/api", tags=["demand"])
 
@@ -55,3 +56,8 @@ def get_categories(db: Session = Depends(get_db)):
         "confidence_reasons": reasons,
         "synthetic": True,
     }
+    
+
+@router.get("/demand/access-metrics")
+def get_access_metrics():
+    return access_metrics("D001")

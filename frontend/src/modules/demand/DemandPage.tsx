@@ -5,6 +5,7 @@ import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
 import { PageHeader } from '../../components/ui/PageHeader'
 import type { CategoriesResponse, EvidenceItem } from './types'
+import AccessMetricsSection from './AccessMetricsSection'
 
 const STATUS_LABEL: Record<EvidenceItem['status'], string> = {
   ok: 'Usable',
@@ -195,7 +196,7 @@ export default function DemandPage() {
           are never added to the booking counts.
         </p>
       </Card>
-
+      <AccessMetricsSection />
       <section>
         <h2 className="mb-1 text-sm font-semibold">Evidence behind this finding</h2>
         <p className="mb-3 text-xs text-muted">
