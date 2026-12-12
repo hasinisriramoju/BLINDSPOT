@@ -3,6 +3,18 @@ import api from '../../services/api'
 import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
 
+interface Coverage {
+  cohort_reporting_need: number
+  requested_support: number
+  received_support: number
+  reported_unmet_need: number
+  did_not_request: number
+  tsc_pct: number | null
+  udr_pct: number | null
+  udm_pct: number | null
+  cohort_note: string
+}
+
 interface AccessMetrics {
   department_id: string
   period_start: string
@@ -21,6 +33,7 @@ interface AccessMetrics {
     reported_unmet_need: number
     unmet_share_of_respondents_pct: number | null
   } | null
+  coverage: Coverage | null
   not_available: { metric: string; reason: string }[]
   synthetic: boolean
 }
@@ -60,6 +73,8 @@ export default function AccessMetricsSection() {
   if (!data) {
     return <p className="text-sm text-muted">Loading access metrics…</p>
   }
+
+  const cov = data.coverage
 
   return (
     <section className="space-y-4">
@@ -108,11 +123,8 @@ export default function AccessMetricsSection() {
               </p>
               <p className="text-xs text-muted">
                 {data.survey.responses} of {data.survey.invited} invited students
-                responded. Among respondents,{' '}
-                {fmt(data.survey.unmet_share_of_respondents_pct)} (
-                {data.survey.reported_unmet_need}) reported an unmet need. The{' '}
-                {data.survey.invited - data.survey.responses} who did not respond
-                are unknown, not assumed to need help.
+                responded. The {data.survey.invited - data.survey.responses} who
+                did not respond are unknown, not assumed to need help.
               </p>
             </>
           ) : (
@@ -139,15 +151,67 @@ export default function AccessMetricsSection() {
         </p>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        {data.not_available.map((item) => (
-          <Card key={item.metric} className="space-y-2">
-            <Badge variant="neutral">Not available</Badge>
-            <h3 className="text-sm font-medium">{item.metric}</h3>
-            <p className="text-xs text-muted">{item.reason}</p>
-          </Card>
-        ))}
+      <div>
+        <h3 className="text-sm font-semibold">Service coverage (survey cohort)</h3>
+        {cov && (
+          <p className="text-xs text-muted">
+            Among the {cov.cohort_reporting_need} survey respondents who
+            reported needing support. {cov.cohort_note}
+          </p>
+        )}
       </div>
+
+      {cov ? (
+        <div className="grid gap-4 md:grid-cols-3">
+          <Card className="space-y-2">
+            <Badge variant="neutral">Self-reported</Badge>
+            <h3 className="text-sm font-medium">True Service Coverage</h3>
+            <p className="text-3xl font-semibold tracking-tight">
+              {fmt(cov.tsc_pct)}
+            </p>
+            <p className="text-xs text-muted">
+              {cov.received_support} of {cov.cohort_reporting_need} who needed
+              support say they received it. Support received divided by support
+              needed.
+            </p>
+          </Card>
+
+          <Card className="space-y-2">
+            <Badge variant="neutral">Self-reported</Badge>
+            <h3 className="text-sm font-medium">Unreported Demand Rate</h3>
+            <p className="text-3xl font-semibold tracking-tight">
+              {fmt(cov.udr_pct)}
+            </p>
+            <p className="text-xs text-muted">
+              {cov.did_not_request} of {cov.cohort_reporting_need} who needed
+              support did not request it ({cov.requested_support} did).
+            </p>
+          </Card>
+
+          <Card className="space-y-2">
+            <Badge variant="neutral">Self-reported</Badge>
+            <h3 className="text-sm font-medium">Unmet Demand Metric</h3>
+            <p className="text-3xl font-semibold tracking-tight">
+              {fmt(cov.udm_pct)}
+            </p>
+            <p className="text-xs text-muted">
+              {cov.reported_unmet_need} of {cov.cohort_reporting_need} report
+              their need was not adequately met. Not requesting help alone does
+              not prove a need is unmet.
+            </p>
+          </Card>
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-3">
+          {data.not_available.map((item) => (
+            <Card key={item.metric} className="space-y-2">
+              <Badge variant="neutral">Not available</Badge>
+              <h3 className="text-sm font-medium">{item.metric}</h3>
+              <p className="text-xs text-muted">{item.reason}</p>
+            </Card>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

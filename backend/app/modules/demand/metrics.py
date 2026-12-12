@@ -7,6 +7,51 @@ def pct(part, whole):
     return round(part / whole * 100, 1) if whole else None
 
 
+def coverage_metrics(survey):
+    """TSC, UDR and UDM for the surveyed cohort of respondents who reported
+    needing support. Returns (metrics, not_available_list)."""
+    names = ["True Service Coverage", "Unreported Demand Rate", "Unmet Demand Metric"]
+
+    if survey is None:
+        reason = "No survey data for this department."
+        return None, [{"metric": n, "reason": reason} for n in names]
+
+    needed = survey.get("needed_support")
+    requested = survey.get("requested_support")
+    received = survey.get("received_support")
+    unmet = survey.get("reported_unmet_need")
+
+    if None in (needed, requested, received, unmet):
+        reason = "The survey data is missing needed, requested, received or unmet counts."
+        return None, [{"metric": n, "reason": reason} for n in names]
+
+    if needed == 0:
+        reason = "No respondents reported needing support, so the rates are N/A (not 0%)."
+        return None, [{"metric": n, "reason": reason} for n in names]
+
+    if requested > needed or received > requested or unmet > needed:
+        reason = "The survey counts are inconsistent, so no rate is reported."
+        return None, [{"metric": n, "reason": reason} for n in names]
+
+    metrics = {
+        "cohort_reporting_need": needed,
+        "requested_support": requested,
+        "received_support": received,
+        "reported_unmet_need": unmet,
+        "did_not_request": needed - requested,
+        # TSC = received / needed. UDR = (needed - requested) / needed.
+        # UDM = reported unmet / needed.
+        "tsc_pct": pct(received, needed),
+        "udr_pct": pct(needed - requested, needed),
+        "udm_pct": pct(unmet, needed),
+        "cohort_note": (
+            "Respondents who reported needing support. This is a voluntary "
+            "survey sample, not the whole student population."
+        ),
+    }
+    return metrics, []
+
+
 def access_metrics(department_id="D001"):
     bookings = [
         b for b in load_seed("booking_records")
@@ -37,10 +82,8 @@ def access_metrics(department_id="D001"):
             ),
         }
 
-    reason = (
-        "Requires survey counts for 'requested support' and 'received "
-        "support', which are not in the current dataset."
-    )
+    coverage, not_available = coverage_metrics(survey)
+
     return {
         "department_id": department_id,
         "period_start": WINDOW_START,
@@ -53,10 +96,7 @@ def access_metrics(department_id="D001"):
         "abandonment_rate_pct": pct(status.get("abandoned", 0), total),
         "abandoned_by_barrier": dict(by_barrier),
         "survey": survey_out,
-        "not_available": [
-            {"metric": "True Service Coverage", "reason": reason},
-            {"metric": "Unreported Demand Rate", "reason": reason},
-            {"metric": "Unmet Demand Metric", "reason": reason},
-        ],
+        "coverage": coverage,
+        "not_available": not_available,
         "synthetic": True,
     }
