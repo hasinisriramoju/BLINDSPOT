@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import {
@@ -23,6 +24,8 @@ import type {
 } from "./types";
 
 export default function HumanEffortPage() {
+
+  const navigate = useNavigate();
 
   const [departments, setDepartments] =
     useState<Department[]>([]);
@@ -242,9 +245,7 @@ export default function HumanEffortPage() {
                   key={selectedEffort.department_id}
                   effort={selectedEffort}
                   onOpenSimulator={() =>
-                    window.alert(
-                      "Open Intervention Simulator from the navigation menu."
-                    )
+                    navigate("/simulator")
                   }
                 />
 
