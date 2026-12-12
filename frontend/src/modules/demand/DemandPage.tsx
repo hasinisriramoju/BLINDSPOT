@@ -7,6 +7,7 @@ import { Badge } from '../../components/ui/Badge'
 import { PageHeader } from '../../components/ui/PageHeader'
 import type { CategoriesResponse, EvidenceItem } from './types'
 import AccessMetricsSection from './AccessMetricsSection'
+import FeedbackSummarySection from './FeedbackSummarySection'
 
 const STATUS_LABEL: Record<EvidenceItem['status'], string> = {
   ok: 'Usable',
@@ -230,14 +231,12 @@ export default function DemandPage() {
                 <p className="text-xs text-muted">
           {cats.live_submissions.total === 0
             ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
-            : Object.entries(cats.live_submissions.by_category)
-                .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
-                .join(' · ')}
+            : 'The category breakdown is hidden until a group has at least 10 responses.'}
           {' '}These are voluntary, are not included in the figures above, and
           are never added to the booking counts.
         </p>
       </Card>
-
+      <FeedbackSummarySection />
       <AccessMetricsSection />
 
       <section>

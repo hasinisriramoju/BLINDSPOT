@@ -7,6 +7,7 @@ from app.modules.demand.models import SubmittedFeedback
 from app.modules.demand.schemas import FeedbackIn
 from app.modules.demand.service import build_finding
 from app.modules.demand.metrics import access_metrics
+from app.modules.demand.feedback_summary import feedback_summary
 
 router = APIRouter(prefix="/api", tags=["demand"])
 
@@ -61,3 +62,8 @@ def get_categories(db: Session = Depends(get_db)):
 @router.get("/demand/access-metrics")
 def get_access_metrics():
     return access_metrics("D001")
+
+
+@router.get("/demand/feedback-summary")
+def get_feedback_summary(db: Session = Depends(get_db)):
+    return feedback_summary(db, "D001")
