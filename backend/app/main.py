@@ -19,6 +19,8 @@ from app.database import Base, engine, get_db
 import app.models
 from app.models.department import Department
 from app.modules.dashboard.router import router as dashboard_router
+from app.modules.demand.router import router as demand_router
+from app.modules.evidence.router import router as evidence_router
 
 
 @asynccontextmanager
@@ -44,6 +46,8 @@ app.add_middleware(
 register_exception_handlers(app)
 app.include_router(auth_router)
 app.include_router(dashboard_router)
+app.include_router(demand_router)
+app.include_router(evidence_router)
 
 
 @app.get("/api/health")

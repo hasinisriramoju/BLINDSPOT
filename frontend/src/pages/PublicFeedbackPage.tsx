@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { MessageSquareHeart, ShieldAlert } from 'lucide-react'
-import { Badge, Card, SyntheticDataBanner } from '@/components/ui'
+import { ShieldAlert } from 'lucide-react'
+import { Badge, SyntheticDataBanner } from '@/components/ui'
+import FeedbackForm from '@/modules/listening/FeedbackForm'
 
 export default function PublicFeedbackPage() {
   return (
@@ -31,18 +32,7 @@ export default function PublicFeedbackPage() {
           </p>
         </div>
 
-        <Card className="space-y-4 text-center py-10">
-          <MessageSquareHeart className="mx-auto h-8 w-8 text-accent" aria-hidden="true" />
-          <Badge variant="neutral">Integration placeholder · Module 02 (Member 2)</Badge>
-          <h2 className="text-lg font-semibold text-foreground">
-            Anonymous Listening Form Ready for Integration
-          </h2>
-          <p className="mx-auto max-w-md text-sm text-muted">
-            This public route is intentionally isolated from the authenticated
-            leadership dashboard shell. Member 2 (<code>feature/demand</code>) owns
-            the anonymous submission form and <code>POST /api/feedback</code> integration.
-          </p>
-        </Card>
+        <FeedbackForm showEmergencyNote={false} />
 
         <SyntheticDataBanner />
 

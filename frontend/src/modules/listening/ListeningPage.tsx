@@ -1,11 +1,14 @@
-import ModulePlaceholder from '../../components/ModulePlaceholder'
+import { PageHeader } from '../../components/ui/PageHeader'
+import FeedbackForm from './FeedbackForm'
 
 export default function ListeningPage() {
   return (
-    <ModulePlaceholder
-      title="Anonymous Listening"
-      description="Understand student needs and barriers."
-      owner="Member 2"
-    />
+    <div>
+      <PageHeader
+        title="Anonymous Listening"
+        description="An optional, anonymous way to tell the university about barriers to support."
+      />
+      <FeedbackForm />
+    </div>
   )
 }
