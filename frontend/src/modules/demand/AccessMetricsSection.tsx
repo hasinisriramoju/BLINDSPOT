@@ -156,7 +156,8 @@ export default function AccessMetricsSection() {
         {cov && (
           <p className="text-xs text-muted">
             Among the {cov.cohort_reporting_need} survey respondents who
-            reported needing support. {cov.cohort_note}
+            reported needing support. This is a voluntary survey sample, not
+            the whole student population.
           </p>
         )}
       </div>

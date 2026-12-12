@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import api from '../../services/api'
 import type { DemandFinding } from '../../types'
 import { Card } from '../../components/ui/Card'
@@ -48,12 +49,17 @@ function CategoryCard(props: {
 }
 
 export default function DemandPage() {
+  const [params] = useSearchParams()
+  const requestedFinding = params.get('finding')
+  const requestedDept = params.get('dept')
+  const evidenceParam = params.get('evidence')
+
   const [finding, setFinding] = useState<DemandFinding | null>(null)
   const [cats, setCats] = useState<CategoriesResponse | null>(null)
   const [evidence, setEvidence] = useState<EvidenceItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [openId, setOpenId] = useState<string | null>(evidenceParam)
 
   useEffect(() => {
     Promise.all([
@@ -71,6 +77,20 @@ export default function DemandPage() {
       )
       .finally(() => setLoading(false))
   }, [])
+
+  // Keep the open evidence row in sync if the address changes
+  useEffect(() => {
+    if (evidenceParam) setOpenId(evidenceParam)
+  }, [evidenceParam])
+
+  // Scroll to the requested evidence row once the data has loaded
+  useEffect(() => {
+    if (!loading && evidenceParam) {
+      document
+        .getElementById(`evidence-${evidenceParam}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [loading, evidenceParam])
 
   if (loading) {
     return (
@@ -93,7 +113,8 @@ export default function DemandPage() {
         />
         <Card>
           <p role="alert" className="text-sm text-danger">
-            {error ?? 'No findings are available yet. There is not enough evidence to report.'}
+            {error ??
+              'No findings are available yet. There is not enough evidence to report.'}
           </p>
         </Card>
       </div>
@@ -102,6 +123,10 @@ export default function DemandPage() {
 
   const c = cats.categories
   const self = c.self_reported_needs
+  const findingMismatch =
+    requestedFinding !== null && requestedFinding !== finding.finding_id
+  const deptMismatch =
+    requestedDept !== null && requestedDept !== finding.department_id
 
   return (
     <div className="space-y-6">
@@ -110,7 +135,22 @@ export default function DemandPage() {
         description="Separating what is confirmed, what is possible, what students told us, and what we cannot know."
       />
 
-      <Card className="space-y-3">
+      {(findingMismatch || deptMismatch) && (
+        <Card role="status" className="border-amber-300 bg-amber-50 text-sm">
+          {findingMismatch &&
+            `No finding with ID ${requestedFinding} exists yet. `}
+          {deptMismatch &&
+            `There is no demand analysis for ${requestedDept} yet. `}
+          Showing the available finding {finding.finding_id} for{' '}
+          {finding.department_id} instead.
+        </Card>
+      )}
+
+      <Card
+        className={`space-y-3 ${
+          requestedFinding === finding.finding_id ? 'ring-2 ring-accent' : ''
+        }`}
+      >
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="neutral">{finding.finding_id}</Badge>
           <Badge variant="neutral">{finding.department_id}</Badge>
@@ -175,7 +215,8 @@ export default function DemandPage() {
           and are never added to the booking counts.
         </p>
       </section>
-            <Card className="space-y-2">
+
+      <Card className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="neutral">Self-reported</Badge>
           <Badge variant="neutral">Live from the feedback form</Badge>
@@ -186,7 +227,7 @@ export default function DemandPage() {
         <p className="text-3xl font-semibold tracking-tight">
           {cats.live_submissions.total}
         </p>
-        <p className="text-xs text-muted">
+                <p className="text-xs text-muted">
           {cats.live_submissions.total === 0
             ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
             : Object.entries(cats.live_submissions.by_category)
@@ -196,7 +237,9 @@ export default function DemandPage() {
           are never added to the booking counts.
         </p>
       </Card>
+
       <AccessMetricsSection />
+
       <section>
         <h2 className="mb-1 text-sm font-semibold">Evidence behind this finding</h2>
         <p className="mb-3 text-xs text-muted">
@@ -207,7 +250,11 @@ export default function DemandPage() {
             const open = openId === item.evidence_id
             const used = finding.evidence_ids.includes(item.evidence_id)
             return (
-              <Card key={item.evidence_id} className="p-0">
+              <Card
+                key={item.evidence_id}
+                id={`evidence-${item.evidence_id}`}
+                className="p-0"
+              >
                 <button
                   type="button"
                   aria-expanded={open}
@@ -221,7 +268,9 @@ export default function DemandPage() {
                   <Badge variant={STATUS_VARIANT[item.status]}>
                     {STATUS_LABEL[item.status]}
                   </Badge>
-                  {used && <Badge variant="neutral">Used in {finding.finding_id}</Badge>}
+                  {used && (
+                    <Badge variant="neutral">Used in {finding.finding_id}</Badge>
+                  )}
                   <span className="ml-auto text-xs text-muted">
                     {open ? 'Hide' : 'Details'}
                   </span>
@@ -237,15 +286,21 @@ export default function DemandPage() {
                     </div>
                     <div>
                       <dt className="font-medium">Reliability</dt>
-                      <dd className="text-muted">{item.reliability ?? 'Not assessed'}</dd>
+                      <dd className="text-muted">
+                        {item.reliability ?? 'Not assessed'}
+                      </dd>
                     </div>
                     <div>
                       <dt className="font-medium">Assumptions</dt>
-                      <dd className="text-muted">{item.assumptions ?? 'None stated'}</dd>
+                      <dd className="text-muted">
+                        {item.assumptions ?? 'None stated'}
+                      </dd>
                     </div>
                     <div>
                       <dt className="font-medium">Limitations</dt>
-                      <dd className="text-muted">{item.limitations ?? 'None stated'}</dd>
+                      <dd className="text-muted">
+                        {item.limitations ?? 'None stated'}
+                      </dd>
                     </div>
                   </dl>
                 )}
