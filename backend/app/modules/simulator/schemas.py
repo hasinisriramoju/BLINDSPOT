@@ -1,0 +1,61 @@
+from typing import Literal
+from pydantic import BaseModel, Field
+
+
+class SimulationRequest(BaseModel):
+    finding_id: str = Field(min_length=1)
+    department_id: str = Field(pattern=r"^D00[1-9]$|^D01[0-2]$")
+
+    strategy: Literal[
+        "redistribute_workload",
+        "hire_additional_staff",
+        "reduce_paperwork"
+    ]
+
+
+class SimulationResponse(BaseModel):
+    simulation_id: str
+    finding_id: str
+    department_id: str
+    strategy: str
+    projected_weekly_capacity: int
+    projected_wait_days: int | None
+    estimated_cost: Literal["low", "medium", "high"]
+    feasible: bool
+    assumptions: list[str]
+    synthetic: bool = True
+
+
+class ScenarioComparisonRequest(BaseModel):
+    department_id: str = Field(pattern=r"^D00[1-9]$|^D01[0-2]$")
+
+    strategy: Literal[
+        "redistribute_workload",
+        "hire_additional_staff",
+        "reduce_paperwork"
+    ] = "redistribute_workload"
+
+    weekly_demand: int = Field(ge=0)
+    recovered_demand: int = Field(ge=0)
+    weeks: int = Field(default=4, ge=1, le=12)
+
+
+class ScenarioResult(BaseModel):
+    scenario: str
+    initial_backlog: int
+    projected_backlog: int
+    weekly_capacity: int
+    recovered_demand: int
+    backlog_history: list[int]
+
+
+class ScenarioComparisonResponse(BaseModel):
+    department_id: str
+    strategy: str
+    simulation_weeks: int
+    assumed_weekly_demand: int
+    assumed_recovered_demand: int
+    intervention_within_budget: bool
+    scenarios: list[ScenarioResult]
+    assumptions: list[str]
+    synthetic: bool = True
