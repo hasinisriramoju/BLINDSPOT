@@ -59,8 +59,18 @@ const VERIFICATION_META: Record<
   },
 }
 
+const SCENARIO_FILTERS = [
+  { id: 'all', label: 'All Scenarios' },
+  { id: 'CASE01', label: 'CASE01 · Improved' },
+  { id: 'CASE02', label: 'CASE02 · No Improvement' },
+  { id: 'CASE03', label: 'CASE03 · Worsened' },
+  { id: 'CASE04', label: 'CASE04 · Pending' },
+  { id: 'live', label: 'Live Approved' },
+] as const
+
 export default function RecoveryPage() {
   const [outcomes, setOutcomes] = useState<RecoveryOutcomeItem[]>([])
+  const [scenarioFilter, setScenarioFilter] = useState<string>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -90,8 +100,16 @@ export default function RecoveryPage() {
     void loadOutcomes()
   }, [])
 
+  const visibleOutcomes = outcomes.filter((o) => {
+    if (scenarioFilter === 'all') return true
+    if (scenarioFilter === 'live') return !o.scenario_id
+    return o.scenario_id === scenarioFilter
+  })
+
   const activeOutcome =
-    outcomes.find((o) => o.outcome_id === selectedId) || outcomes[0] || null
+    visibleOutcomes.find((o) => o.outcome_id === selectedId) ||
+    visibleOutcomes[0] ||
+    null
 
   function openReassessmentForm(item: RecoveryOutcomeItem) {
     setSelectedId(item.outcome_id)
@@ -197,7 +215,7 @@ export default function RecoveryPage() {
             Outcome Verification & Institutional Reassessment
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Compare pre-intervention baselines, simulator projections, and post-intervention observations across equal booking denominators.
+            Compare pre-intervention baselines, simulator projections, and post-intervention observations across equal reporting windows and booking denominators.
           </p>
         </div>
 
@@ -217,20 +235,43 @@ export default function RecoveryPage() {
       )}
 
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-800">
-            Tracked Interventions (Evaluated Independently — Never Pooled)
-          </h2>
-          <span className="text-xs text-slate-500">
-            Select an outcome record to inspect Baseline vs. Projected vs. Observed
-          </span>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-slate-800">
+              Tracked Interventions (Isolated Scenarios — Never Pooled)
+            </h2>
+            <p className="text-xs text-slate-500">
+              CASE01–CASE04 remain isolated synthetic test scenarios; live approved interventions appear separately.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            {SCENARIO_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setScenarioFilter(f.id)}
+                className={`rounded-md px-2.5 py-1 font-medium ${
+                  scenarioFilter === f.id
+                    ? 'bg-teal-700 text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {loading ? (
           <p className="py-6 text-sm text-slate-500">Loading recovery assessments...</p>
+        ) : visibleOutcomes.length === 0 ? (
+          <p className="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600">
+            No recovery outcomes in this filter yet.
+          </p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {outcomes.map((item) => {
+            {visibleOutcomes.map((item) => {
               const meta = VERIFICATION_META[item.verification_status]
               const isSelected = activeOutcome?.outcome_id === item.outcome_id
               return (
@@ -249,6 +290,7 @@ export default function RecoveryPage() {
                       {item.outcome_id}
                     </span>
                     <span className="font-mono text-[11px] text-slate-500">
+                      {item.scenario_id ? `${item.scenario_id} · ` : 'Live · '}
                       {item.finding_id} → {item.task_id}
                     </span>
                   </div>
@@ -338,6 +380,17 @@ export default function RecoveryPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
                 Observed ({activeOutcome.after_period})
               </span>
+              {activeOutcome.period_comparison_note && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-medium ${
+                    activeOutcome.period_comparable === false
+                      ? 'border-rose-200 bg-rose-50 text-rose-800'
+                      : 'border-teal-200 bg-teal-50 text-teal-800'
+                  }`}
+                >
+                  {activeOutcome.period_comparison_note}
+                </span>
+              )}
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">

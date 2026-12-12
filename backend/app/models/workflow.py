@@ -1,32 +1,11 @@
 from datetime import datetime, timezone
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
 
 def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
-
-
-class SimulationRecord(Base):
-    """Persisted simulation snapshot (consumed from Member 3 or scenario fixture)."""
-
-    __tablename__ = "simulations"
-
-    simulation_id: Mapped[str] = mapped_column(String(30), primary_key=True)
-    finding_id: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
-    department_id: Mapped[str] = mapped_column(
-        String(20), ForeignKey("departments.id"), nullable=False, index=True
-    )
-    strategy: Mapped[str] = mapped_column(String(100), nullable=False)
-    projected_weekly_capacity: Mapped[int] = mapped_column(Integer, nullable=False)
-    projected_wait_days: Mapped[int] = mapped_column(Integer, nullable=False)
-    estimated_cost: Mapped[str] = mapped_column(String(30), default="low")
-    feasible: Mapped[bool] = mapped_column(Boolean, default=True)
-    assumptions: Mapped[list] = mapped_column(JSON, default=list)
-    scenario_id: Mapped[str | None] = mapped_column(String(30), nullable=True)
-    synthetic: Mapped[bool] = mapped_column(Boolean, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
 class Intervention(Base):

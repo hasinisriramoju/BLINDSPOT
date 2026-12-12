@@ -11,14 +11,17 @@ from app.models.workflow import (
     InstitutionalTask,
     Intervention,
     RecoveryOutcome,
-    SimulationRecord,
 )
+from app.modules.simulator.models import Simulation
 from app.modules.workflow.engine import (
+    FIXTURE_SIMULATION_IDS,
     STRATEGY_TITLES,
+    are_reporting_periods_comparable,
     build_default_due_date,
     calculate_verification_status,
     dispatch_institutional_ticket,
     next_sequence_id,
+    validate_simulation_for_approval,
 )
 
 router = APIRouter(prefix="/api", tags=["Reverse Ticketing & Demand Recovery"])
@@ -48,34 +51,42 @@ class ReassessOutcomeRequest(BaseModel):
 @router.get("/simulations")
 def list_simulations(
     department_id: str | None = Query(default=None),
+    include_fixtures: bool = Query(default=False),
     db: Session = Depends(get_db),
     user: LeadershipUser = Depends(get_leadership_user),
 ):
     enforce_university_scope(user, None)
-    stmt = select(SimulationRecord).order_by(SimulationRecord.simulation_id)
+    stmt = select(Simulation).order_by(Simulation.simulation_id)
     if department_id:
-        stmt = stmt.where(SimulationRecord.department_id == department_id)
+        stmt = stmt.where(Simulation.department_id == department_id)
     sims = db.scalars(stmt).all()
 
     approved_sim_ids = set(db.scalars(select(Intervention.simulation_id)).all())
 
-    return [
-        {
-            "simulation_id": s.simulation_id,
-            "finding_id": s.finding_id,
-            "department_id": s.department_id,
-            "strategy": s.strategy,
-            "projected_weekly_capacity": s.projected_weekly_capacity,
-            "projected_wait_days": s.projected_wait_days,
-            "estimated_cost": s.estimated_cost,
-            "feasible": s.feasible,
-            "assumptions": s.assumptions,
-            "already_approved": s.simulation_id in approved_sim_ids,
-            "scenario_id": s.scenario_id,
-            "synthetic": s.synthetic,
-        }
-        for s in sims
-    ]
+    results = []
+    for s in sims:
+        is_fixture = s.simulation_id in FIXTURE_SIMULATION_IDS
+        if is_fixture and not include_fixtures:
+            continue
+        results.append(
+            {
+                "simulation_id": s.simulation_id,
+                "finding_id": s.finding_id,
+                "department_id": s.department_id,
+                "strategy": s.strategy,
+                "projected_weekly_capacity": s.projected_weekly_capacity,
+                "projected_wait_days": s.projected_wait_days,
+                "estimated_cost": s.estimated_cost,
+                "feasible": s.feasible,
+                "assumptions": s.assumptions,
+                "inputs": getattr(s, "inputs", None),
+                "outputs": getattr(s, "outputs", None),
+                "already_approved": s.simulation_id in approved_sim_ids,
+                "is_fixture": is_fixture,
+                "synthetic": s.synthetic,
+            }
+        )
+    return results
 
 
 @router.post("/interventions/approve")
@@ -86,12 +97,17 @@ def approve_intervention(
 ):
     enforce_university_scope(user, None)
 
-    sim = db.get(SimulationRecord, payload.simulation_id)
+    sim = db.get(Simulation, payload.simulation_id)
     if not sim:
         raise HTTPException(
             status_code=404,
             detail=f"Persisted simulation '{payload.simulation_id}' not found. Run a simulation before approving.",
         )
+
+    try:
+        validate_simulation_for_approval(sim)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     existing = db.scalar(
         select(Intervention).where(Intervention.simulation_id == payload.simulation_id)
@@ -133,7 +149,7 @@ def approve_intervention(
         status="approved",
         approved_by=approver_name,
         approval_notes=payload.approval_notes,
-        scenario_id=sim.scenario_id,
+        scenario_id=None,
         synthetic=sim.synthetic,
     )
 
@@ -148,7 +164,7 @@ def approve_intervention(
         due_date=due_date,
         external_ticket_number=ext_ticket,
         integration_mode=integration_mode,
-        scenario_id=sim.scenario_id,
+        scenario_id=None,
         synthetic=sim.synthetic,
     )
 
@@ -171,7 +187,7 @@ def approve_intervention(
         after_booking_attempts=None,
         after_period_start="2026-12-18",
         after_period_end="2027-01-16",
-        scenario_id=sim.scenario_id,
+        scenario_id=None,
         synthetic=sim.synthetic,
     )
 
@@ -195,6 +211,7 @@ def list_tasks(
     department_id: str | None = Query(default=None),
     status: str | None = Query(default=None),
     scenario_id: str | None = Query(default=None),
+    include_fixtures: bool = Query(default=True),
     db: Session = Depends(get_db),
     user: LeadershipUser = Depends(get_leadership_user),
 ):
@@ -206,6 +223,8 @@ def list_tasks(
         stmt = stmt.where(InstitutionalTask.status == status)
     if scenario_id:
         stmt = stmt.where(InstitutionalTask.scenario_id == scenario_id)
+    elif not include_fixtures:
+        stmt = stmt.where(InstitutionalTask.scenario_id.is_(None))
 
     tasks = db.scalars(stmt).all()
     dept_map = {d.id: d.name for d in db.scalars(select(Department)).all()}
@@ -293,7 +312,7 @@ def list_recovery_outcomes(
 
     outcomes = db.scalars(stmt).all()
     tasks = {t.task_id: t for t in db.scalars(select(InstitutionalTask)).all()}
-    sims = {s.simulation_id: s for s in db.scalars(select(SimulationRecord)).all()}
+    sims = {s.simulation_id: s for s in db.scalars(select(Simulation)).all()}
     dept_map = {d.id: d.name for d in db.scalars(select(Department)).all()}
 
     results = []
@@ -302,6 +321,7 @@ def list_recovery_outcomes(
         sim = sims.get(o.simulation_id)
         task_status = task.status if task else "pending"
         verification_status = calculate_verification_status(o, task_status)
+        period_comparable, period_note = are_reporting_periods_comparable(o)
 
         results.append(
             {
@@ -335,6 +355,9 @@ def list_recovery_outcomes(
                 "after_period": f"{o.after_period_start} to {o.after_period_end}"
                 if o.after_period_start
                 else "2026-12-18 to 2027-01-16",
+                "period_comparable": period_comparable,
+                "period_comparison_note": period_note,
+                "scenario_id": o.scenario_id,
                 "reassessment_required": o.reassessment_required
                 or verification_status in {"no_improvement", "worsened", "review_required"},
                 "review_notes": o.review_notes,

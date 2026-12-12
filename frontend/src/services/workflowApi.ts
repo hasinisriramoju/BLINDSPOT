@@ -10,8 +10,10 @@ export interface SimulationCandidate {
   estimated_cost: string
   feasible: boolean
   assumptions: string[]
+  inputs?: Record<string, unknown> | null
+  outputs?: Record<string, unknown> | null
   already_approved: boolean
-  scenario_id?: string | null
+  is_fixture?: boolean
   synthetic: boolean
 }
 
@@ -63,6 +65,9 @@ export interface RecoveryOutcomeItem {
   projected_weekly_capacity?: number | null
   before_period: string
   after_period: string
+  period_comparable?: boolean
+  period_comparison_note?: string
+  scenario_id?: string | null
   verification_status: VerificationStatus
   reassessment_required: boolean
   review_notes?: string | null
@@ -89,6 +94,7 @@ export async function approveIntervention(payload: {
 export async function fetchTasks(params?: {
   department_id?: string
   status?: string
+  scenario_id?: string
 }): Promise<InstitutionalTaskItem[]> {
   const { data } = await api.get<InstitutionalTaskItem[]>('/tasks', { params })
   return data
@@ -106,12 +112,11 @@ export async function updateTaskStatus(
   return data
 }
 
-export async function fetchRecoveryOutcomes(
-  departmentId?: string
-): Promise<RecoveryOutcomeItem[]> {
-  const { data } = await api.get<RecoveryOutcomeItem[]>('/recovery', {
-    params: departmentId ? { department_id: departmentId } : undefined,
-  })
+export async function fetchRecoveryOutcomes(params?: {
+  department_id?: string
+  scenario_id?: string
+}): Promise<RecoveryOutcomeItem[]> {
+  const { data } = await api.get<RecoveryOutcomeItem[]>('/recovery', { params })
   return data
 }
 

@@ -5,8 +5,8 @@ from app.models.workflow import (
     InstitutionalTask,
     Intervention,
     RecoveryOutcome,
-    SimulationRecord,
 )
+from app.modules.simulator.models import Simulation
 from app.seed import seed_database
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -30,7 +30,7 @@ def seed_workflow_scenarios(session_factory=SessionLocal, db_engine=engine) -> d
             is_synthetic = bool(item.get("synthetic", True))
 
             db.merge(
-                SimulationRecord(
+                Simulation(
                     simulation_id=sim["simulation_id"],
                     finding_id=sim["finding_id"],
                     department_id=sim["department_id"],
@@ -40,7 +40,11 @@ def seed_workflow_scenarios(session_factory=SessionLocal, db_engine=engine) -> d
                     estimated_cost=sim.get("estimated_cost", "low"),
                     feasible=bool(sim.get("feasible", True)),
                     assumptions=sim.get("assumptions", []),
-                    scenario_id=scenario_id,
+                    inputs={"strategy": sim["strategy"], "scenario_fixture": scenario_id},
+                    outputs={
+                        "projected_weekly_capacity": sim["projected_weekly_capacity"],
+                        "projected_wait_days": sim["projected_wait_days"],
+                    },
                     synthetic=is_synthetic,
                 )
             )
@@ -104,7 +108,7 @@ def seed_workflow_scenarios(session_factory=SessionLocal, db_engine=engine) -> d
             )
 
         db.merge(
-            SimulationRecord(
+            Simulation(
                 simulation_id="S005",
                 finding_id="F001",
                 department_id="D001",
@@ -117,7 +121,27 @@ def seed_workflow_scenarios(session_factory=SessionLocal, db_engine=engine) -> d
                     "Automated intake routing saves 15 admin hours/week",
                     "Pending human approval before ServiceNow task dispatch",
                 ],
-                scenario_id=None,
+                inputs={"strategy": "triage_automation", "recover_admin_hours": 15},
+                outputs={"projected_weekly_capacity": 130, "projected_wait_days": 16},
+                synthetic=True,
+            )
+        )
+        db.merge(
+            Simulation(
+                simulation_id="S006",
+                finding_id="F001",
+                department_id="D001",
+                strategy="hire_clinical_staff",
+                projected_weekly_capacity=180,
+                projected_wait_days=11,
+                estimated_cost="high",
+                feasible=False,
+                assumptions=[
+                    "Requires budget exceeding approved institutional cap",
+                    "Blocked from approval until budget variance is resolved",
+                ],
+                inputs={"strategy": "hire_clinical_staff", "extra_staff_hours": 40},
+                outputs={"projected_weekly_capacity": 180, "projected_wait_days": 11},
                 synthetic=True,
             )
         )
@@ -125,7 +149,7 @@ def seed_workflow_scenarios(session_factory=SessionLocal, db_engine=engine) -> d
         db.commit()
 
         return {
-            "simulations": db.query(SimulationRecord).count(),
+            "simulations": db.query(Simulation).count(),
             "interventions": db.query(Intervention).count(),
             "tasks": db.query(InstitutionalTask).count(),
             "outcomes": db.query(RecoveryOutcome).count(),

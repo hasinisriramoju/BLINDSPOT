@@ -21,10 +21,12 @@ from app.models.department import Department
 from app.modules.dashboard.router import router as dashboard_router
 from app.modules.workflow.router import router as workflow_router
 
+from app.seed_workflow import seed_workflow_scenarios
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    seed_workflow_scenarios()
     yield
 
 

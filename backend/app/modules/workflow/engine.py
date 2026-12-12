@@ -5,10 +5,8 @@ import random
 import urllib.request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.models.workflow import (
-    InstitutionalTask,
-    RecoveryOutcome,
-)
+from app.models.workflow import RecoveryOutcome
+from app.modules.simulator.models import Simulation
 
 STRATEGY_TITLES: dict[str, str] = {
     "redistribute_workload": "Redistribute counselling administrative workload",
@@ -17,14 +15,80 @@ STRATEGY_TITLES: dict[str, str] = {
     "temporary_staffing": "Onboard temporary clinical counselling capacity",
 }
 
+FIXTURE_SIMULATION_IDS = {"S001", "S002", "S003", "S004"}
+
+
+def parse_iso_date(value: str | None) -> date | None:
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def get_period_days(start_str: str | None, end_str: str | None) -> int | None:
+    start_d = parse_iso_date(start_str)
+    end_d = parse_iso_date(end_str)
+    if not start_d or not end_d or end_d < start_d:
+        return None
+    return (end_d - start_d).days + 1
+
+
+def are_reporting_periods_comparable(outcome: RecoveryOutcome) -> tuple[bool, str]:
+    """
+    Verify that before and after reporting windows are valid, non-overlapping,
+    and equal in duration (e.g., 30 days vs 30 days).
+    """
+    before_days = get_period_days(outcome.before_period_start, outcome.before_period_end)
+    after_days = get_period_days(outcome.after_period_start, outcome.after_period_end)
+
+    if before_days is None or after_days is None:
+        return False, "Missing or invalid reporting period dates"
+
+    if before_days != after_days:
+        return False, f"Unequal reporting windows ({before_days}d before vs {after_days}d after)"
+
+    before_end = parse_iso_date(outcome.before_period_end)
+    after_start = parse_iso_date(outcome.after_period_start)
+    if before_end and after_start and after_start <= before_end:
+        return False, "Post-intervention period overlaps baseline window"
+
+    return True, f"Comparable {before_days}-day windows"
+
+
+def validate_simulation_for_approval(sim: Simulation) -> None:
+    """
+    Ensure infeasible, unverified, or isolated fixture simulations cannot be approved
+    in live institutional workflows.
+    """
+    if sim.simulation_id in FIXTURE_SIMULATION_IDS:
+        raise ValueError(
+            f"Simulation '{sim.simulation_id}' belongs to an isolated test scenario fixture (CASE01-CASE04) "
+            "and cannot be approved as a live intervention."
+        )
+    if not sim.feasible:
+        raise ValueError(
+            f"Simulation '{sim.simulation_id}' is marked infeasible and cannot be approved."
+        )
+    if (
+        sim.projected_weekly_capacity is None
+        or sim.projected_weekly_capacity <= 0
+        or sim.projected_wait_days is None
+        or sim.projected_wait_days < 0
+    ):
+        raise ValueError(
+            f"Simulation '{sim.simulation_id}' has incomplete or unverified projections."
+        )
+
 
 def calculate_verification_status(
     outcome: RecoveryOutcome,
     task_status: str | None,
 ) -> str:
     """
-    Calculate recovery verification status strictly from observed measurements and task completion.
-    Never trusts fixture expected labels.
+    Calculate recovery verification status strictly from completed tasks,
+    comparable reporting windows, and observed measurements.
     """
     if task_status != "completed":
         return "pending"
@@ -34,6 +98,10 @@ def calculate_verification_status(
 
     if outcome.before_wait_days is None or outcome.before_abandoned_attempts is None:
         return "pending"
+
+    comparable, _ = are_reporting_periods_comparable(outcome)
+    if not comparable:
+        return "review_required"
 
     if (
         outcome.before_booking_attempts

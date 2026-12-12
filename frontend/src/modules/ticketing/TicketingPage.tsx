@@ -61,7 +61,7 @@ export default function TicketingPage() {
   }, [])
 
   async function handleApprove() {
-    if (!selectedSim) return
+    if (!selectedSim || !selectedSim.feasible) return
     setSubmitting(true)
     setError(null)
     try {
@@ -138,7 +138,7 @@ export default function TicketingPage() {
               Simulations Awaiting Human Approval ({pendingApprovals.length})
             </h2>
             <p className="text-xs text-slate-500">
-              No automated institutional ticket is dispatched until leadership reviews assumptions and approves responsibility.
+              No automated institutional ticket is dispatched until leadership reviews assumptions and approves responsibility. Infeasible simulations are blocked.
             </p>
           </div>
         </div>
@@ -156,7 +156,11 @@ export default function TicketingPage() {
             {pendingApprovals.map((sim) => (
               <div
                 key={sim.simulation_id}
-                className="flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/60 p-4"
+                className={`flex flex-col justify-between rounded-lg border p-4 ${
+                  sim.feasible
+                    ? 'border-slate-200 bg-slate-50/60'
+                    : 'border-rose-200 bg-rose-50/30'
+                }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -169,6 +173,11 @@ export default function TicketingPage() {
                     <span className="rounded bg-slate-200 px-2 py-0.5 font-mono text-slate-700">
                       Dept {sim.department_id}
                     </span>
+                    {!sim.feasible && (
+                      <span className="rounded bg-rose-100 px-2 py-0.5 font-semibold text-rose-800">
+                        Infeasible
+                      </span>
+                    )}
                   </div>
                   <h3 className="mt-2 text-sm font-semibold capitalize text-slate-900">
                     {sim.strategy.replace(/_/g, ' ')}
@@ -188,14 +197,20 @@ export default function TicketingPage() {
                 </div>
 
                 <div className="mt-4 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSim(sim)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-teal-800"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    <span>Review & Approve Task</span>
-                  </button>
+                  {sim.feasible ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSim(sim)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-teal-800"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      <span>Review & Approve Task</span>
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700">
+                      Infeasible · Cannot Approve
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
