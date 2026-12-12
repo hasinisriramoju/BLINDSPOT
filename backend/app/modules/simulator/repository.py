@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.models.department import Department
 
 from .models import Simulation
-from .service import calculate_capacity
+from .service import calculate_capacity, compare_scenarios
 
 
 def save_simulation(
@@ -14,7 +14,11 @@ def save_simulation(
     department_id: str,
     strategy: str,
     validated_finding: dict,
-    operationally_verified: bool = False
+    operationally_verified: bool = False,
+    scenario: str = "increase_capacity_only",
+    weekly_demand: int = 0,
+    recovered_demand: int = 0,
+    weeks: int = 4
 ):
 
     # Validate the finding supplied by the demand module.
@@ -42,6 +46,29 @@ def save_simulation(
         strategy
     )
 
+    comparison = compare_scenarios(department_id, strategy, weekly_demand, recovered_demand, weeks)
+    selected = next((row for row in comparison["scenarios"] if row["scenario"] == scenario), None)
+    if selected is None:
+        raise ValueError("Invalid scenario")
+    capacity_change = scenario in {"increase_capacity_only", "combined"}
+    from math import ceil
+    result = {**result,
+        "projected_weekly_capacity": selected["weekly_capacity"],
+        "projected_wait_days": ceil(selected["initial_backlog"] / selected["weekly_capacity"] * 7) if selected["weekly_capacity"] else None,
+        "weekly_cost_inr": result["weekly_cost_inr"] if capacity_change else 0,
+        "within_budget": result["within_budget"] if capacity_change else True,
+        "scenario": scenario,
+        "selected_scenario": selected,
+        "comparison": comparison,
+        "operationally_verified": operationally_verified,
+    }
+    if not capacity_change:
+        result["additional_slots"] = 0
+        result["recoverable_hours"] = 0
+    # Recovery-only costs are unknown, not assumed to be zero overall.
+    if scenario in {"recover_demand_only", "combined"}:
+        result["recovery_cost_unknown"] = True
+
     # Proposed cost classification based on budget usage.
 
     cost = result["weekly_cost_inr"]
@@ -64,9 +91,12 @@ def save_simulation(
     feasible = (
         result["within_budget"]
         and operationally_verified
+        and not result.get("recovery_cost_unknown", False)
     )
 
-    assumptions = result["assumptions"] + [
+    assumptions = comparison["assumptions"] + [
+        "Cost covers the modeled capacity intervention only; recovery costs are not available.",
+        "Saving a scenario is not operational approval.",
         "Feasibility requires budget compliance and operational verification.",
         "Cost classification uses proposed budget-relative thresholds."
     ]
@@ -99,7 +129,11 @@ def save_simulation(
             "finding_id": finding_id,
             "department_id": department_id,
             "strategy": strategy,
-            "operationally_verified": operationally_verified
+            "operationally_verified": operationally_verified,
+            "scenario": scenario,
+            "weekly_demand": weekly_demand,
+            "recovered_demand": recovered_demand,
+            "weeks": weeks
         },
 
         outputs=result,
@@ -151,5 +185,8 @@ def simulation_to_response(
         "estimated_cost": simulation.estimated_cost,
         "feasible": simulation.feasible,
         "assumptions": simulation.assumptions,
+        "scenario": (simulation.outputs or {}).get("scenario"),
+        "projected_backlog": (simulation.outputs or {}).get("selected_scenario", {}).get("projected_backlog"),
+        "operationally_verified": (simulation.inputs or {}).get("operationally_verified", False),
         "synthetic": simulation.synthetic
     }

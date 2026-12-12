@@ -1,3 +1,11 @@
+from app.core.auth import get_leadership_user, enforce_university_scope, LeadershipUser
+from fastapi import Depends as AuthDepends
+
+
+def require_simulator_leadership(user: LeadershipUser = AuthDepends(get_leadership_user)):
+    enforce_university_scope(user, "UNI001")
+    return user
+
 from fastapi import APIRouter, HTTPException
 
 from .schemas import (
@@ -14,6 +22,7 @@ from .service import (
 
 router = APIRouter(
     prefix="/api",
+    dependencies=[AuthDepends(require_simulator_leadership)],
     tags=["Human Effort Intelligence"]
 )
 

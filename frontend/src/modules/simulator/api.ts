@@ -1,22 +1,13 @@
-import axios from "axios";
+﻿import api from "../../services/api";
+import type { SimulationInput, SimulationResult } from "./types";
 
-import type {
-  SimulationInput,
-  SimulationResult
-} from "./types";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:8000";
-
-export async function compareScenarios(
-  input: SimulationInput
-): Promise<SimulationResult> {
-
-  const response = await axios.post<SimulationResult>(
-    `${API_BASE_URL}/api/simulator/compare`,
-    input
-  );
-
-  return response.data;
+export async function compareScenarios(input: SimulationInput): Promise<SimulationResult> {
+  return (await api.post<SimulationResult>("/simulator/compare", input)).data;
 }
+export async function fetchSimulatorFindings(): Promise<{finding_id: string; department_id: string; title: string}[]> {
+  return (await api.get("/simulator/findings")).data;
+}
+export async function saveScenario(input: SimulationInput, findingId: string, scenario: string): Promise<{simulation_id: string; feasible: boolean}> {
+  return (await api.post("/simulate", {...input, finding_id: findingId, scenario})).data;
+}
+

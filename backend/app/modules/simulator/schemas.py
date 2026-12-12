@@ -13,6 +13,12 @@ class SimulationRequest(BaseModel):
     ]
 
 
+    scenario: Literal["do_nothing", "recover_demand_only", "increase_capacity_only", "combined"] = "increase_capacity_only"
+    weekly_demand: int = Field(default=0, ge=0)
+    recovered_demand: int = Field(default=0, ge=0)
+    weeks: int = Field(default=4, ge=1, le=12)
+
+
 class SimulationResponse(BaseModel):
     simulation_id: str
     finding_id: str
@@ -23,6 +29,9 @@ class SimulationResponse(BaseModel):
     estimated_cost: Literal["low", "medium", "high"]
     feasible: bool
     assumptions: list[str]
+    scenario: str | None = None
+    projected_backlog: int | None = None
+    operationally_verified: bool = False
     synthetic: bool = True
 
 

@@ -1,3 +1,11 @@
+from app.core.auth import get_leadership_user, enforce_university_scope, LeadershipUser
+from fastapi import Depends as AuthDepends
+
+
+def require_simulator_leadership(user: LeadershipUser = AuthDepends(get_leadership_user)):
+    enforce_university_scope(user, "UNI001")
+    return user
+
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 
@@ -23,6 +31,7 @@ from .finding_provider import get_validated_finding
 
 router = APIRouter(
     prefix="/api",
+    dependencies=[AuthDepends(require_simulator_leadership)],
     tags=["Intervention Simulator"]
 )
 
@@ -74,7 +83,11 @@ def simulate_intervention(
             finding_id=request.finding_id,
             department_id=request.department_id,
             strategy=request.strategy,
-            validated_finding=finding
+            validated_finding=finding,
+            scenario=request.scenario,
+            weekly_demand=request.weekly_demand,
+            recovered_demand=request.recovered_demand,
+            weeks=request.weeks
         )
 
         return simulation_to_response(simulation)
@@ -109,3 +122,7 @@ def retrieve_simulation(
         )
 
     return simulation_to_response(simulation)
+
+@router.get("/simulator/findings")
+def simulator_findings(db: Session = Depends(get_db)):
+    return [get_validated_finding(db, "F001")]

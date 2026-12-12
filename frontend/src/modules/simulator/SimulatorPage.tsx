@@ -7,7 +7,7 @@ import BacklogChart from "./BacklogChart";
 import FeasibilityPanel from "./FeasibilityPanel";
 import AssumptionsPanel from "./AssumptionsPanel";
 
-import { compareScenarios } from "./api";
+import { compareScenarios, fetchSimulatorFindings, saveScenario } from "./api";
 
 import type {
   SimulationInput,
@@ -28,6 +28,9 @@ export default function SimulatorPage() {
     useState<SimulationResult | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [scenario, setScenario] = useState("combined");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
 
   const [error, setError] = useState("");
 
@@ -38,7 +41,26 @@ export default function SimulatorPage() {
     lastInput !== null &&
     JSON.stringify(lastInput) !== JSON.stringify(input);
 
+  async function persistScenario() {
+    if (!lastInput || !result || resultsStale || saving || loading) return;
+    setSaving(true);
+    setSaveMessage("");
+    try {
+      const findings = await fetchSimulatorFindings();
+      const finding = findings.find(f => f.department_id === lastInput.department_id);
+      if (!finding) throw new Error("No validated finding for this department.");
+      const saved = await saveScenario(lastInput, finding.finding_id, scenario);
+      setSaveMessage(`Saved ${saved.simulation_id}. ${saved.feasible ? "Feasible" : "Not cleared for approval"}.`);
+    } catch (error) {
+      const detail = (error as {response?: {data?: {detail?: unknown}}})?.response?.data?.detail;
+      setSaveMessage(typeof detail === "string" ? detail : error instanceof Error ? error.message : "Unable to save scenario.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function runSimulation() {
+    setSaveMessage("");
 
     setLoading(true);
     setError("");
@@ -180,6 +202,15 @@ export default function SimulatorPage() {
               />
 
               <FeasibilityPanel result={result} />
+              <div className="rounded-xl border bg-white p-4 space-y-3">
+                <label htmlFor="selected-scenario" className="block font-semibold">Select scenario to save</label>
+                <select id="selected-scenario" value={scenario} disabled={saving} onChange={e => {setScenario(e.target.value); setSaveMessage("");}} className="w-full rounded border p-2">
+                  {result.scenarios.map(s => <option key={s.scenario} value={s.scenario}>{s.scenario.replace(/_/g, " ")}</option>)}
+                </select>
+                <p className="text-sm text-slate-600">Saved scenarios require operational verification before approval. Recovery costs are not established.</p>
+                <button type="button" disabled={resultsStale || loading || saving} onClick={persistScenario} className="rounded bg-teal-700 px-4 py-2 text-white disabled:opacity-50">{saving ? "Saving..." : "Save simulation"}</button>
+                {saveMessage && <p role="status" className="break-all text-sm">{saveMessage}</p>}
+              </div>
 
               <AssumptionsPanel
                 assumptions={result.assumptions}
