@@ -19,6 +19,7 @@ from app.database import Base, engine, get_db
 import app.models
 from app.models.department import Department
 from app.modules.dashboard.router import router as dashboard_router
+from app.modules.workflow.router import router as workflow_router
 
 
 @asynccontextmanager
@@ -44,7 +45,7 @@ app.add_middleware(
 register_exception_handlers(app)
 app.include_router(auth_router)
 app.include_router(dashboard_router)
-
+app.include_router(workflow_router)
 
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)):
