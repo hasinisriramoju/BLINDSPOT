@@ -12,12 +12,41 @@
 - Modules must not expose student identities.
 - Changes to API contracts require team agreement.
 
+## Error Response Convention
+
+All 4xx/5xx API errors return a consistent JSON shape:
+```json
+{
+  "detail": "Human-readable explanation",
+  "code": "http_400",
+  "status": 400
+}
+```
+
+## Platform Authentication (Toggleable Demo Auth)
+
+- `GET /api/auth/status` -> `{ "auth_required": false, "allow_demo_login": true }`
+- `POST /api/auth/login` -> `{ "email": "...", "password": "..." }` -> `{ "access_token": "...", "token_type": "bearer", "expires_in": 28800, "user": {...} }`
+- `POST /api/auth/demo` -> issues demo director bearer token when `ALLOW_DEMO_LOGIN=true`
+- `POST /api/auth/refresh` -> refreshes valid Bearer token (`401` if expired/invalid)
+- `POST /api/auth/logout` -> `{ "status": "signed_out" }`
+- `GET /api/auth/me` -> active `LeadershipUser` profile (`401` when `AUTH_REQUIRED=true` and unauthenticated; `403` for non-leadership roles or cross-university mismatch)
+
+When `AUTH_REQUIRED=false` (default for local parallel development), leadership endpoints remain accessible without a Bearer token. Public `POST /api/feedback` never requires leadership authentication.
+
 ## Member 1 - Platform
 
 GET /api/health
 GET /api/departments
 GET /api/dashboard
 GET /api/baseline
+
+DashboardResponse contract (implemented by Member 1 in `app/modules/dashboard/`):
+- Preserves `/api/health`, `/api/departments`, `/api/baseline` unchanged.
+- `GET /api/dashboard` accepts optional `?department_id=D001&start_date=2026-11-10&end_date=2026-12-09` (also supports `from`/`to` aliases and verifies optional `university_id` matches server-authorized scope).
+- `GET /api/findings` and `GET /api/findings/{finding_id}` return aggregated Command Center priority findings and supporting evidence summaries for the Evidence Drawer (distinct from Member 2's `GET /api/demand/findings` & `GET /api/evidence`).
+- Returns `university`, `data_mode`, `reporting_period`, `last_data_update`, `official_scenario`, `primary_metrics` (`Metric` objects with `value: number | null`, `unit`, `source`, `evidence_status`, `period_start`, `period_end`, `sample_size`, `updated_at`), `demand_summary`, `effort_summary`, `weekly_capacity_shortage`, `recoverable_staff_hours`, `historical_trend`, `priority_findings`, `evidence_metadata`, `department_summaries`, `action_summaries`, `outcome_summaries`, `warnings`, and `module_availability`.
+- Consumes Member 2–4 outputs when their modules/tables are populated; never duplicates their core business logic.
 
 Department:
 {

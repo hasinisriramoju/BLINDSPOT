@@ -1,0 +1,3078 @@
+TEAM 78           /   S E RV I C E N O W V I R T U A L C O - I N N OVAT I O N DAY 2 0 2 6
+
+
+
+
+◉
+BLINDSPOT
+Master project specification
+Making invisible student needs visible.
+Turning institutional intelligence into measurable action.
+
+
+
+
++40%                                     12                                    21 days
+Referral growth                          Fragmented departments                First-appointment wait
+
+
+
+
+TRACK 05 · WELLBEING INTELLIGENCE DASHBOARD
+Seven modules · One primary user · One end-to-end journey
+Development deadline: 13 December 2026 | Pitch: 14–15 December 2026
+
+
+10 December 2026 · Final planning edition
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                                                                  TEAM 78
+
+
+
+
+Contents
+This is the team's complete planning blueprint: architecture, modules, data, technical contracts,
+testing, development and pitch. All 18 parts and 49 numbered sections are included.
+
+PART 1 — PROJECT FOUNDATION .............................................................................................................................................. 3
+
+PART 2 — COMPLETE PRODUCT ARCHITECTURE ................................................................................................................. 5
+
+PART 3 — DATA COLLECTION AND TRUST............................................................................................................................... 6
+
+PART 4 — ALL SEVEN MODULES IN DETAIL ............................................................................................................................. 8
+
+PART 5 — OUR ORIGINAL INNOVATIONS ...............................................................................................................................24
+
+PART 6 — FINAL TECHNICAL ARCHITECTURE .......................................................................................................................25
+
+PART 7 — FINAL DEMO DATASET ..............................................................................................................................................32
+
+PART 8 — USER INTERFACE AND EXPERIENCE.....................................................................................................................34
+
+PART 9 — PRIVACY, SAFETY AND RESPONSIBLE INTELLIGENCE ....................................................................................35
+
+PART 10 — COMMERCIAL VALUE AND SERVICENOW ALIGNMENT..............................................................................36
+
+PART 11 — DEVELOPMENT SCOPE ...........................................................................................................................................38
+
+PART 12 — TEAM DEVELOPMENT ORGANIZATION ............................................................................................................39
+
+PART 13 — TESTING AND ACCEPTANCE CRITERIA..............................................................................................................41
+
+PART 14 — FINAL SERVICENOW PRESENTATION ................................................................................................................42
+
+PART 15 — JUDGE QUESTIONS AND ANSWERS ..................................................................................................................44
+
+PART 16 — OFFICIAL JUDGING CRITERIA ...............................................................................................................................46
+
+PART 17 — FINAL PROJECT CONSTITUTION .........................................................................................................................48
+
+PART 18 — STARTING THE NEXT CHAT ...................................................................................................................................49
+
+
+
+   Source: the prior BLINDSPOT project specification and the user-provided ServiceNow kick-off deck. This is a formatted,
+   content-preserving edition rather than a verbatim chat transcript. Interactive controls are represented by static examples,
+   input ranges, formulas and outputs. Proposed technical details and synthetic data are not official ServiceNow
+   specifications.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                                                           2 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                         TEAM 78
+
+
+
+
+PART 1 — PROJECT FOUNDATION
+
+1. Official hackathon requirements
+ Parameter                                       Details
+
+ Event                                           ServiceNow Virtual Co-Innovation Day 2026
+
+ Team                                            Team 78
+
+ Kick-off                                        December 9, 2026
+
+ Development period                              December 9–13, 2026
+
+ Pitch                                           December 14–15, 2026
+
+ Pitch duration                                  10 minutes
+
+ Official chosen track                           Track 05 — Wellbeing Intelligence Dashboard
+
+ Complementary capability                        Institutional early warning
+
+ Product name                                    BLINDSPOT
+
+ Primary user                                    Director / Head of Student Wellbeing
+
+ Customer                                        University management
+
+ Beneficiaries                                   Students, counsellors and support staff
+
+
+The official brief requires a problem statement, a focused user journey, a prototype and a 10-minute
+presentation. It explicitly prioritizes impact over complexity and asks teams to focus on one user and one
+journey. A simple prototype explained well beats a complex, unfinished build. Source: official kick-off deck,
+pages 4, 6–7.
+
+
+2. The three official problems
+
+  +40%                                       12                                         21 days
+  Rise in mental-health referrals            Departments — support is                   Typical wait for a first appointment
+                                             fragmented
+
+
+The university is experiencing a student-wellbeing crisis that it cannot fully see. Our mission is to help it see
+the crisis and act earlier. These three facts come directly from page 5 of the official ServiceNow challenge
+deck. Every feature, screen, algorithm and demonstration must contribute directly or indirectly to these
+requirements.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                 3 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                             TEAM 78
+
+
+
+3. The deeper problem
+The university knows that referrals have increased, departments are fragmented and students are waiting
+three weeks. But it does not necessarily know:
+
+  • How many students have tried to get help but were unsuccessful.
+  • Which barriers prevent students from accessing support.
+  • Which departments contribute to unnecessary delays.
+  • How much student and staff effort is being wasted.
+  • Whether existing resources are being used effectively.
+  • Which intervention would produce the greatest improvement.
+  • Whether previous institutional actions actually helped.
+
+This is the institutional blind spot. The university has information but lacks a complete, reliable and actionable
+understanding of its wellbeing operations.
+
+
+4. What exactly are we building?
+BLINDSPOT is an intelligent university wellbeing dashboard that uncovers overlooked student needs,
+identifies institutional inefficiencies, and helps university leaders take evidence-based actions to improve
+student support and reduce waiting times.
+
+In simple words: BLINDSPOT tells university management what is going wrong, why it may be happening,
+what they can realistically do about it, and whether their solution worked.
+
+
+5. Our product identity
+ Question                                         Answer
+
+ Student counselling application?                 No
+
+ Mental-health diagnosis platform?                No
+
+ Chatbot?                                         No
+
+ Student complaint portal?                        No
+
+ Individual student monitoring system?            No
+
+ Traditional analytics dashboard?                 More than that
+
+ What is it?                                      Institutional wellbeing decision-intelligence platform
+
+
+BLINDSPOT focuses on problems within the support system, rather than treating students themselves as
+problems to be detected. This distinction is central to our product.
+
+
+6. Official track selection
+Track 05 — Wellbeing Intelligence Dashboard: surface patterns so university leaders can act earlier. We
+incorporate institutional early-warning capabilities, but we are not submitting under two challenge tracks. Our
+early warning detects emerging service bottlenecks and unmet support demand, not individual mental-health
+crises. Do not pitch this as a separate Track 02 submission.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                   4 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+7. Primary user
+The Director of Student Wellbeing oversees university student support services. Imagine the director arriving
+on Monday morning: referrals have increased, students are complaining about waiting, departments have
+disconnected records and resources are limited. Their question is not just “How many students requested
+help?” but “What should I do today to improve the situation?” BLINDSPOT is built to answer that question.
+
+
+PART 2 — COMPLETE PRODUCT ARCHITECTURE
+
+8. The seven finalized modules
+These original seven modules must not be renamed, removed or merged without an explicit team decision.
+The shared Evidence Validation Layer is infrastructure, not an eighth module. The Command Center is the
+central interface through which leadership accesses insights, interventions and outcomes.
+
+
+                                         01 · Leadership Command Center
+                                              Central decision-making interface
+
+                                                               ↓
+
+       Evidence sources: voluntary feedback · service friction · university records · institutional pressures
+
+                                                               ↓
+
+                                         02 · Anonymous Listening Engine
+                         Optional student perspectives; other sources are independent of feedback
+
+                                                               ↓
+
+                                          Shared Evidence Validation Layer
+                                              Privacy · Bias · Reliability · Overlap
+
+                                                               ↓
+
+            03 · Invisible Demand Intelligence                                   04 · Human Effort Intelligence
+                 What needs are overlooked?                                            Where is effort wasted?
+
+                                                               ↓
+
+                                    05 · Capacity-Aware Intervention Simulator
+                                      Compare feasible solutions and consequences
+
+                                                               ↓
+
+                                              06 · Reverse Ticketing Engine
+                                         Human approval and accountable action
+
+                                                               ↓
+
+                                              07 · Demand Recovery Engine
+                                         Measure outcomes and reassess failures
+
+                                  ↻ Results feed back into the Command Center
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                          5 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                              TEAM 78
+
+
+
+9. How the modules address the official problems
+D = direct contribution; S = supporting contribution. These are connected stages of one journey, not
+independent products.
+
+ Module                                              40% rise          12 departments             21-day wait
+
+ Leadership Command Center                           D                 D                          D
+
+ Anonymous Listening Engine                          D                 S                          S
+
+ Invisible Demand Intelligence                       D                 S                          S
+
+ Human Effort Intelligence                           S                 D                          D
+
+ Capacity-Aware Intervention Simulator               D                 S                          D
+
+ Reverse Ticketing Engine                            S                 D                          D
+
+ Demand Recovery Engine                              D                 D                          D
+
+
+
+
+PART 3 — DATA COLLECTION AND TRUST
+
+10. Where does BLINDSPOT get its data?
+What if students do not fill out anything? BLINDSPOT has four sources of evidence. Voluntary feedback is
+supplementary, not the foundation.
+
+Source A — Existing university records (primary)
+
+ Data                                                    What BLINDSPOT learns
+
+ Appointment booking records                             How long students are waiting
+
+ Appointment availability                                Whether enough slots are available
+
+ Counsellor schedules                                    Available staff capacity
+
+ Departmental referrals                                  How students are transferred between departments
+
+ Existing support tickets                                Unresolved requests and recurring difficulties
+
+ Appointment cancellations                               Potentially unused capacity
+
+ Administrative task records                             Repeated processes and workload
+
+
+Source B — Service friction
+Difficulties encountered when trying to access existing services: failed appointment bookings, repeated
+transfers, duplicate forms, long response times, unanswered requests and unavailable slots. These signals
+reveal possible barriers without requiring a separate survey. A failed booking or incomplete form alone does
+not prove a student requires counselling.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                      6 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                             TEAM 78
+
+
+
+Source C — Voluntary anonymous feedback
+Students can optionally tell the university about difficulties not visible in operational records. For example,
+records may show abandoned requests; feedback may explain that students are uncomfortable disclosing
+personal information unnecessarily. Feedback is not mandatory and other modules must work with zero
+submissions.
+
+Source D — Institutional pressures
+Examination periods, assignment deadlines, counsellor leave, staff shortages, budget limitations, departmental
+workload and the beginning/end of academic semesters can provide context for demand or capacity. These
+are not evidence that a particular student has a mental-health condition.
+
+
+11. How would a university connect its data?
+
+            Booking system                         Support records                        Departments
+
+                                                           ↓
+
+                                         Authorized API / CSV integration
+
+                                                           ↓
+
+                                             BLINDSPOT data processing
+                                        Normalize · validate · aggregate · analyze
+
+                                                           ↓
+
+                                             Leadership Command Center
+
+
+
+ Component                                              Hackathon implementation
+
+ University appointment records                         Synthetic dataset
+
+ Departmental referral journeys                         Synthetic dataset
+
+ Institutional calendar                                 Synthetic dataset
+
+ Staff schedules                                        Synthetic dataset
+
+ Anonymous feedback                                     Working submission form
+
+ Data ingestion                                         Seeded database; optional CSV import
+
+ ServiceNow integration                                 Clearly labelled mock connector
+
+
+An actual university would authorize access to existing systems. The official brief does not provide detailed
+operational records; the remaining data must be realistic, clearly labelled fictional assumptions. Never claim it
+came from a real university.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                    7 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+12. Evidence Validation Layer
+ Validation              What it checks
+
+ Privacy                 Unnecessary identifying details
+
+ Bias                    Underrepresented departments or student groups
+
+ Reliability             Completeness, recency and support for findings
+
+ Overlap                 Multiple sources describing the same request or problem
+
+ Context                 Alternative reasonable explanations
+
+ Confidence              Strength of evidence supporting the finding
+
+
+Evidence classification
+
+ Status                                   Meaning                                  Example
+
+ Observed                                 Directly supported by records            40 requests failed because slots were
+                                                                                   unavailable
+
+ Estimated                                Calculated using stated assumptions      15 potentially recoverable staff hours
+
+ Possible                                 Pattern requiring investigation          Abandoned bookings may indicate an
+                                                                                   accessibility barrier
+
+ Unknown                                  Insufficient information                 No conclusion
+
+
+Every finding should show its evidence source and status. Absence of evidence is not evidence of a mental-
+health problem. If a student never accesses services or provides feedback, BLINDSPOT cannot determine
+whether that student needs support. We detect institutional patterns and documented needs, not students’
+thoughts.
+
+
+PART 4 — ALL SEVEN MODULES IN DETAIL
+
+MODULE 01 — Leadership Command Center
+Route: /dashboard
+Primary purpose: Give the Director of Student Wellbeing a single place to understand the crisis and decide
+what requires attention. It directly addresses all three problems.
+
+Why it exists
+The 12 departments may maintain separate reports, while appointment data, referral records and feedback
+remain disconnected. Leadership needs a single operational overview.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                            8 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                               TEAM 78
+
+
+
+Dashboard structure — static prototype example
+
+
+  +40%                                         21d                                           12
+  Referral growth                              First appointment                             Departments
+
+
+
+
+  150                                          40                                            60
+  Waiting list                                 Verified unmet requests outside               Weekly slots
+                                               queue
+
+
+
+
+                    Incoming first-appointment requests                           Appointment capacity
+
+        80
+
+        70
+
+        60
+
+        50
+
+        40
+             W1                  W2                    W3                    W4                  W5                   W6
+
+ Illustrative demand versus available first-appointment capacity; only the three official scenario facts are supplied by ServiceNow.
+
+
+
+ Priority finding                                                   Detail
+
+ Demand exceeds capacity                                            10 additional requests per week beyond slots
+
+ Repeated administrative intake                                     Potentially recoverable counsellor time
+
+ Unfulfilled support requests                                       40 verified requests outside active queue
+
+
+Required features and behavior
+Three official scenario metrics; demand vs. capacity trends; waiting-list statistics; True Service Coverage;
+Human Effort Index; verified unmet demand; department-level summary; priority findings; active
+interventions; outcome summaries; date-range filter; evidence-status indicators; dataset freshness; navigation
+to relevant modules.
+
+A finding opens its supporting evidence. Example: Demand exceeds capacity → Invisible Demand
+Intelligence → Evidence details → Intervention Simulator . The Command Center is the beginning of the
+decision journey, not merely a collection of charts.
+
+ Inputs                                                       Outputs
+
+ Validated university records                                 Institutional overview
+
+ Demand analysis                                              Priority demand findings
+
+ Department analysis                                          Bottleneck alerts
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                       9 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                           TEAM 78
+
+
+
+ Inputs                                             Outputs
+
+ Intervention records                               Pending and active actions
+
+ Outcome measurements                               Institutional improvement reports
+
+
+MVP: Working dashboard, shared database-driven metrics, charts, three priority findings and links into
+corresponding modules. No need for customizable enterprise reporting.
+
+
+MODULE 02 — Anonymous Listening Engine
+Route: /feedback
+Primary purpose: Let students voluntarily communicate barriers not visible in institutional records.
+
+Why it exists
+Records can tell the university what happened but may not explain why. For instance, anonymous feedback
+may reveal confidentiality concerns, inconvenient appointment timings or confusing processes behind
+abandoned requests.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                10 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                      TEAM 78
+
+
+
+Student-facing form — static example
+
+
+   Help us improve student support
+   An optional anonymous feedback form. Please do not include your name, roll number or other
+   identifying information.
+
+   Have you needed university support recently?
+   ○ Yes ○ No ○ Prefer not to say
+
+   Did you request support?
+   ○ Yes ○ No ○ Prefer not to say
+
+   Did you receive the support you needed? (if requested)
+   ○ Yes ○ Partly ○ No
+
+   Did you experience any barriers?
+   □ Long waiting times
+   □ Confidentiality concerns
+   □ Didn’t know where to go
+   □ Repeated departmental transfers
+   □ Inconvenient appointment timings
+   □ No barriers
+
+     This form is not monitored for emergencies and does not create a counselling appointment. Contact your
+     university’s official support services if you need assistance.
+
+
+
+                                                Submit demo feedback
+
+
+     Confirmation: Thank you for your feedback. In the interactive chat example, no actual feedback was sent to a
+     university. The application prototype should persist synthetic/test submissions.
+
+
+
+
+ Feedback field                                                Purpose
+
+ Needed support                                                Establish self-reported need
+
+ Support category                                              Understand broad service requirements
+
+ Requested support                                             Identify people who did not approach services
+
+ Received support                                              Identify self-reported unmet needs
+
+ Barriers                                                      Explain why access was difficult
+
+ Waiting experience                                            Understand perceived delays
+
+ Broad cohort (optional)                                       Identify aggregate patterns where privacy allows
+
+ Consent acknowledgement                                       Ensure voluntary participation
+
+
+Production may support free text with appropriate privacy protections and moderation. Structured selections
+are safer and easier to analyze for the hackathon.
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                           11 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                         TEAM 78
+
+
+
+Do not collect names, student IDs, phone numbers, emails, precise locations, diagnoses, counselling
+conversations or other personal identifiers. No login required for anonymous feedback. Keep the form short,
+optional, nonjudgmental and explain how the university uses feedback. In production it can be distributed via
+existing portals, support websites or QR codes; no separate app. Participation is not guaranteed, and the
+platform must work with zero responses.
+
+Leadership view
+Aggregated response counts, frequent barriers, self-reported unmet support, response trends, confidence
+warnings and sample bias. No individual private student profile.
+
+Problem mapping: primarily explains rising demand; also reveals reported confusion between departments
+and difficulties from long waits. Does not establish population-wide mental-health prevalence.
+
+MVP: Functional anonymous feedback form, persisted responses, aggregation, and visible update in the
+demand module after submission.
+
+
+MODULE 03 — Invisible Demand Intelligence
+Route: /intelligence/demand
+Primary purpose: Identify support needs that conventional ticket and appointment statistics may overlook.
+
+Fundamental difference
+Most dashboards measure what entered the support system. BLINDSPOT asks whether documented needs
+failed to enter it successfully.
+
+
+
+                                                                                Visible demand
+                                                                                Official requests
+
+
+
+                                                   Overlooked demand
+                                                      Unfulfilled requests
+                                                  Self-reported unmet needs
+
+                                                       Possible barriers
+                                                       Unknown needs
+
+
+
+ Conceptual illustration, not a claim about the number of students needing support.
+
+
+
+Original signature concept: request success vs. coverage
+A university may support 90% of the people who request help while reaching far fewer people who report
+needing it. In a fictional surveyed cohort of 500 people reporting a need, 100 request university help and 90
+are adequately supported through those requests.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                               12 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                     TEAM 78
+
+
+
+
+    Respondents reporting need
+                                                                                                             500
+
+    Requested support
+                                                                                                             100
+
+    Adequately supported
+                                                                                                             90
+
+
+ Survey-cohort demonstration: 500 report need, 100 request support, 90 receive the support they need.
+
+
+
+
+  90%                                        18%                                        80%
+  Request success                            True Service Coverage (cohort)             Unreported Demand Rate
+
+
+
+Signature Metric 1 — True Service Coverage (TSC)
+
+   TSC = needs addressed ÷ total respondents reporting need × 100
+   90 ÷ 500 × 100 = 18%
+
+
+Measures the percentage of respondents reporting a need who also report receiving the support they
+needed. Display population, sample size, period and data source. Do not describe as university-wide coverage
+without supporting evidence.
+
+Signature Metric 2 — Unreported Demand Rate (UDR)
+
+   UDR = respondents needing help but not requesting it ÷ total respondents reporting need ×
+   100
+   400 ÷ 500 × 100 = 80%
+
+
+This represents the surveyed cohort, not automatically the student population.
+
+Signature Metric 3 — Unmet Demand Metric (UDM)
+
+   UDM = respondents with unmet needs ÷ total respondents reporting need × 100
+   410 ÷ 500 × 100 = 82%
+
+
+Assumes 410 respondents explicitly report that needs were not adequately addressed. Not requesting
+university support alone does not establish a person remains unsupported.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                          13 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+Interactive demonstration parameters (static PDF reference)
+
+ Parameter                                                        Default   Configurable range
+
+ People reporting need                                               500    100–1,000, step 50
+
+ People requesting university help                                   100    0 to number reporting need
+
+ People supported through requests                                    90    0 to number requesting help
+
+
+Outputs: request success 90%; cohort coverage 18%; 400 did not request help; UDR 80%. If the request
+denominator is zero, show N/A. The simplified demo assumes no additional adequate support outside
+recorded requests; production data may differ. Keep count relationships valid as sliders change.
+
+Operational invisible demand (independent of survey)
+If an existing booking system records 40 unique, still-unfulfilled support requests that never entered the
+active queue because slots were unavailable, BLINDSPOT can identify them. Deduplicate repeated attempts
+and verify they have not subsequently been fulfilled. Do not add anonymous survey counts directly to
+operational counts: overlap is unknown.
+
+ Classification                         Example                                   Action
+
+ Confirmed active demand                Student on waiting list                   Include in queue analysis
+
+ Verified unmet demand                  Validated unfulfilled request outside     Include in recoverable-demand
+                                        queue                                     analysis
+
+ Self-reported unmet need               Anonymous respondent reports no           Include in survey analysis
+                                        adequate support
+
+ Possible demand                        Abandoned booking without context         Investigate aggregate pattern
+
+ Unknown demand                         No supporting evidence                    Make no claim
+
+
+Features
+Referral trends, support category breakdown, departmental comparisons, survey coverage funnel, TSC, UDR,
+UDM, operational unmet demand, access barriers and evidence details.
+
+Problem mapping: primarily addresses the 40% referral increase by revealing demand, documented unmet
+requests and access barriers. Feeds additional demand to the simulator. Do not artificially reduce referrals:
+more referrals can indicate improved awareness or access.
+
+MVP: Functional funnel, formulas, departmental breakdown, evidence labels and verified unmet-demand
+dataset; values update when relevant data changes.
+
+
+MODULE 04 — Human Effort Intelligence
+Route: /intelligence/barriers
+Primary purpose: Discover unnecessary work for students, administrative staff and counsellors caused by
+fragmented processes. Second original defining innovation.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                         14 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                                  TEAM 78
+
+
+
+Why it exists
+Fragmentation is not simply separate software. It can produce repeated transfers, duplicated information
+collection, delayed decisions and wasted staff capacity.
+
+
+                                             Academic department · initial request
+
+                                                            ↓ Handoff 1
+
+                                      Student services · collects administrative details
+
+                                                            ↓ Handoff 2
+
+                              Wellbeing administration · requests similar information again
+
+                                                            ↓ Handoff 3
+
+                           Counselling services · repeats administrative intake before booking
+
+
+
+BLINDSPOT analyzes many journeys to identify recurring friction. Some handoffs and assessments are
+essential for safety and appropriate support; not every transfer is unnecessary.
+
+12-department map
+
+
+                                                                    01
+                                                     12                            02
+
+
+
+                                             11                                               03
+
+
+
+                                                             BLINDSPOT
+                                        10                                                         04
+                                                              Shared insights
+
+
+
+
+                                             09                                               05
+
+
+
+                                                     08                            06
+                                                                    07
+
+
+
+ Illustrative institutional support network. Highlighted connections represent possible friction to investigate; the official brief
+ specifies only the number of departments, not their names.
+
+
+
+ ID           Department                                      ID                Department
+
+ 01           Academic support                                07                International support
+
+ 02           Admissions                                      08                Student health
+
+ 03           Accessibility                                   09                Student affairs
+
+ 04           Student services                                10                Counselling
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                            15 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+ ID          Department                            ID         Department
+
+ 05          Financial aid                         11         Wellbeing administration
+
+ 06          Accommodation                         12         Careers support
+
+
+Leadership selects a department or referral pathway to inspect statistics.
+
+Signature Metric 4 — Human Effort Index (HEI)
+Proposed operational friction score from 0 to 100. Measures difficulty navigating/delivering support based on
+observable process characteristics, not mental health. Original concept retained; transparent proposed
+weights are not scientifically validated.
+
+ Factor                                                       Weight                     Example normalized score
+
+ Potentially unnecessary handoffs (H)                           25%                                           80
+
+ Duplicate administrative tasks (D)                             25%                                           70
+
+ Administrative processing delays (T)                           25%                                           60
+
+ Repeated contact attempts (R)                                  25%                                           50
+
+
+
+   HEI = 0.25H + 0.25D + 0.25T + 0.25R
+   Example: (80 + 70 + 60 + 50) ÷ 4 = 65 / 100
+
+
+Each factor is normalized to 0–100 using configurable reference thresholds. Example: 4-day administrative
+delay vs. a 5-day reference produces 80. Thresholds and weights must be visible/explainable. Demo severity
+bands: below 40 low, 40–69 moderate, 70+ high. These are proposed thresholds, not clinical standards.
+Missing data must be flagged, not treated as zero. The interactive example lets users adjust each component
+from 0 to 100 (step 5).
+
+Staff time recovery
+60 potentially duplicate administrative tasks per week × 15 minutes each = 900 minutes = 15 potentially
+recoverable hours/week. Only time genuinely performed by appropriate counsellors and usable for
+appointments can increase clinical capacity.
+
+Features
+Department network, referral pathways, handoff frequency, repeated transfers, administrative delays,
+duplicate intake detection, HEI, recoverable time and ranked barriers.
+
+Problem mapping: directly addresses fragmentation by locating coordination failures; also addresses waiting
+through possible staff capacity recovery; helps distinguish genuine demand growth from repeat referral
+activity.
+
+MVP: Functional network, at least one evidence-backed duplication finding, transparent HEI and recoverable-
+hours calculation feeding the simulator.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                   16 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                  TEAM 78
+
+
+
+
+MODULE 05 — Capacity-Aware Intervention Simulator
+Route: /interventions/simulator
+Primary purpose: Help leadership choose the best feasible action before committing resources. Our signature
+live feature.
+
+Why it exists
+Discovering invisible demand is not automatically beneficial. If the university already has a three-week wait
+and encourages more students to seek appointments without increasing capacity, the situation may worsen. A
+conventional dashboard may celebrate identifying more demand. BLINDSPOT asks whether the university
+can actually handle it.
+
+Inputs
+
+ Input                                       Meaning
+
+ Current backlog                             Students already waiting
+
+ Incoming demand                             New requests per week
+
+ Current capacity                            Available first-appointment slots per week
+
+ Verified unmet demand                       Unfulfilled requests outside existing queue
+
+ Expected recovery rate                      Proportion expected to enter queue
+
+ Recovery duration                           Period over which additional demand arrives
+
+ Recoverable staff hours                     Time released by process improvements
+
+ Appointment duration                        Time required per appointment
+
+ Additional staffing                         Extra capacity university can fund
+
+ Budget                                      Available resources
+
+ Implementation effort                       Time and organizational changes
+
+ Potential harm                              Safety, privacy and accessibility implications
+
+ Evidence quality                            Confidence in underlying assumptions
+
+
+Intervention library
+
+ Intervention                           Intended benefit                            Main constraint
+
+ Standardize administrative intake      Eliminate duplicate work                    Departmental coordination
+
+ Reuse cancelled appointment slots      Improve utilization                         Scheduling feasibility
+
+ Redistribute suitable administrative   Free counsellor time                        Staff availability
+ tasks
+
+ Phased awareness or access             Recover unmet demand gradually              Appointment capacity
+ improvement
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                       17 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                TEAM 78
+
+
+
+ Intervention                             Intended benefit                   Main constraint
+
+ Improve confidentiality-related          Reduce reported access barriers    Privacy and policy review
+ processes
+
+ Add temporary counselling capacity       Increase appointments              Budget and qualified staffing
+
+
+Use a small set of predefined, evidence-linked interventions. Do not generate arbitrary actions unrelated to
+the finding. If repeated intake is identified, prioritize relevant process improvements.
+
+Simulator mathematical logic
+
+ Symbol              Meaning
+
+ B                   Current appointment backlog
+
+ D                   Normal weekly incoming demand
+
+ C                   Current weekly appointment capacity
+
+ H                   Verified unmet requests outside queue
+
+ r                   Expected proportion of unmet requests recovered (0–1)
+
+ W                   Simulation weeks
+
+ h                   Usable counsellor hours recovered weekly
+
+ t                   Appointment duration in minutes
+
+ A                   Additional staffed appointment slots per week
+
+
+
+     Recovered demand: R = H × r
+     Average weekly demand during recovery: D′ = D + R/W
+     Additional capacity: C_extra = floor(60h/t)
+     New weekly capacity: C′ = C + C_extra + A
+     Ending backlog: B_end = max(0, B + D × W + R − C′ × W)
+
+
+The ending-backlog formula is a simplified constant-demand estimate. Actual implementation should simulate
+each week individually, with backlog floored at zero after each week, allowing demand and capacity to vary.
+This prevents unused past appointments from incorrectly becoming future capacity. Round recovered
+requests consistently and allocate them across weeks without losing or duplicating requests.
+
+BLINDSPOT Intervention Lab — static reference for interactive UI
+
+ Current situation (synthetic)                                                                                 Value
+
+ Current backlog                                                                                                150
+
+ Incoming requests                                                                                           70/week
+
+ Appointment slots                                                                                           60/week
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                      18 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                              TEAM 78
+
+
+
+ Current situation (synthetic)                                                                                              Value
+
+ Verified unmet requests outside queue                                                                                         40
+
+
+ Configurable control                                                           Default      Range
+
+ Recoverable counsellor hours/                                                       15      0–15, step 1
+ week
+
+ Additional staffed slots/week                                                         0     0–40, step 5
+
+ Unmet demand expected to                                                          50%       0–100%, step 10%
+ return
+
+ Intervention period                                                            4 weeks      1–12 weeks
+
+ Appointment duration                                                            45 min      30 / 45 / 60 min (clinically
+                                                                                             appropriate only)
+
+
+
+
+  80                                         75                                            +5
+  New weekly capacity                        Projected weekly demand                       Weekly capacity balance
+
+
+
+
+  20                                         130                                           60
+  Recovered unmet requests                   Projected ending backlog                      Fewer waiting vs. no action
+
+
+
+    No intervention
+                                                                                                                     190
+
+    Recover demand without extra capacity
+                                                                                                                     210
+
+    Selected BLINDSPOT intervention
+                                                                                                                     130
+
+
+ Deterministic operational estimates, not clinical predictions. Default assumptions: 45-minute appointments, four weeks and 15
+ usable recovered counsellor hours per week.
+
+
+If capacity is below projected weekly demand, show an insufficient-capacity warning and explain that staffing
+or process improvement may be needed. If capacity is sufficient, show that new arrivals can be
+accommodated; backlog decreases only when there is surplus capacity. Implementation and actual outcomes
+require human review. Appointment duration must remain clinically appropriate, not shortened purely to
+increase throughput. Provide reset to defaults.
+
+Crucial demonstration: Set recovered counsellor hours to zero and increase recovery rate. Show the backlog
+worsens when demand is recovered without capacity. Restore recovered hours and show a better outcome.
+This makes BLINDSPOT a responsible decision-support system rather than a demand-detection dashboard.
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                   19 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+Recommendation scoring
+Proposed defaults (not validated or official ServiceNow weights):
+
+ Evaluation factor                                                                                        Weight
+
+ Expected student-access improvement (I)                                                                    35%
+
+ Resource and capacity feasibility (F)                                                                      25%
+
+ Evidence strength (E)                                                                                      20%
+
+ Cost affordability (C)                                                                                     10%
+
+ Implementation practicality (P)                                                                            10%
+
+
+
+   Score = 0.35I + 0.25F + 0.20E + 0.10C + 0.10P
+
+
+Each component is normalized to 0–100. Safety and privacy operate as separate mandatory gates. A high
+numerical score cannot override a safety requirement.
+
+Recommendation outputs
+Supporting evidence, assumptions, projected benefits, required resources, cost range, confidence, limitations
+and responsible person or department.
+
+Problem mapping: Directly addresses the three-week wait by identifying feasible ways to increase capacity
+and decrease backlog; helps manage rising referrals without overwhelming support.
+
+MVP: Deterministic simulator, working inputs, dynamic capacity and backlog, baseline comparison, two or
+three alternative templates, and approval button linked to reverse ticketing. No trained ML required.
+
+
+MODULE 06 — Reverse Ticketing Engine
+Route: /actions
+Primary purpose: Convert validated institutional problems into accountable corrective action. Strong
+alignment with ServiceNow’s workflow-oriented challenge.
+
+Traditional vs. reverse ticketing
+
+ Traditional ticketing                                   BLINDSPOT reverse ticketing
+
+ Student faces problem                                   System detects recurring institutional problem
+
+ Student submits ticket                                  Evidence is validated
+
+ University responds                                     Human approves and assigns corrective action
+
+ Ticket closes                                           System measures outcome
+
+
+The innovation is not generating more student complaints. It creates an institutional improvement task that
+addresses a recurring underlying problem.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                  20 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                            TEAM 78
+
+
+
+Example ticket — static interface reference
+
+   B L I N D S P OT · B S P - 0 0 1 · P e n d i n g a p p r o v a l
+
+   Standardize duplicate wellbeing intake processes
+
+                                Priority: High                                              Owner: Wellbeing Operations
+
+
+
+      15 h                                                                        20
+      Potential weekly staff time recovery                                        Potential extra slots/week
+
+
+   Supporting evidence: 60 potential duplicate administrative tasks per week, averaging 15 minutes each.
+   Attach referral pathways and process records.
+
+   Recommended action: Review existing intake and remove unnecessary administrative duplication while
+   preserving required clinical assessments.
+
+   Success criteria: Fewer duplicate tasks, increased usable capacity and improved first-appointment
+   access.
+
+                                                      Approve | Request review | Reject
+
+
+      Approving in the prototype creates a persisted institutional task with a simulated external ticket ID. The chat
+      demonstration did not contact a live ServiceNow instance.
+
+
+
+
+Ticket information
+
+ Field                                                        Description
+
+ Ticket ID                                                    Unique institutional task identifier
+
+ Finding ID                                                   Link to detected problem
+
+ Intervention ID                                              Link to approved intervention
+
+ Title                                                        Clear corrective action
+
+ Description                                                  What must be changed
+
+ Evidence                                                     Supporting operational records
+
+ Priority                                                     Based on operational urgency
+
+ Owner                                                        Responsible person or department
+
+ Created date                                                 When recommendation was approved
+
+ Due date                                                     When action should be completed
+
+ Required resources                                           Budget, staff or process requirements
+
+ Expected outcomes                                            Projected improvement
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                 21 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                         TEAM 78
+
+
+
+ Field                                       Description
+
+ Baseline metrics                            Measurements before intervention
+
+ Status                                      Current progress
+
+ Audit history                               Approval and status-change records
+
+
+Ticket lifecycle
+
+
+                                Draft recommendation → Pending human approval
+
+                                                           ↓
+
+                              Approved and assigned → In progress → Implemented
+
+                                                           ↓
+
+                                                 Outcome validation
+
+                                                           ↓
+
+                         Effective                                          Reassessment required
+
+
+
+Rejected recommendations and requests for review must be recorded. Implementation closure is not proof of
+effectiveness.
+
+Human approval rule
+No automatic organizational or clinical changes. The Head of Wellbeing must review and approve. Clinical,
+staffing, privacy or student-safety changes require appropriate authorized stakeholders.
+
+ServiceNow integration
+Prototype: mock ServiceNow adapter. On approval, return a simulated external ticket ID and integration
+status. Label the interface “Mock ServiceNow Integration.” In production, integrate with an authorized
+ServiceNow workflow or task-management instance. Do not claim live integration unless actually
+implemented and tested.
+
+Problem mapping: Addresses fragmented departmental responsibility and ensures recommendations to
+improve waiting times or capacity become assigned actions.
+
+MVP: Approval flow, persisted action records, assigned owner, due date, status transitions, audit history and
+mock external ticket creation.
+
+
+MODULE 07 — Demand Recovery Engine
+Route: /impact
+Primary purpose: Verify whether implemented interventions improve access and reassess failed interventions.
+Completes the intelligence loop.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                               22 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                 TEAM 78
+
+
+
+Why it exists
+A university can change a process and mark work complete without knowing if students receive help sooner.
+BLINDSPOT distinguishes completing an action from achieving an outcome.
+
+ Metric                                                 Desired interpretation
+
+ First-appointment waiting time                         Access should improve
+
+ Appointment capacity                                   Sufficient usable capacity should increase
+
+ Active waiting-list size                               Backlog should become more manageable
+
+ Verified unmet requests                                More documented needs should be fulfilled
+
+ Duplicate administrative tasks                         Avoidable duplication should decrease
+
+ Human Effort Index                                     Operational friction should decrease
+
+ True Service Coverage                                  Coverage should improve within comparable surveyed
+                                                        cohorts
+
+ Referral volume                                        Monitor context; lower is not automatically better
+
+ Staff workload                                         Avoid unsustainable workload
+
+ Accessibility concerns                                 Avoid introducing new barriers
+
+
+Example outcome report
+Intervention BSP-001: standardize administrative intake. Static example of the outcome interface in the
+earlier specification:
+
+ Metric                                                               Before                         Illustrative after
+
+ Typical first-appointment wait                                      21 days                                  14 days
+
+ Weekly appointment capacity                                         60 slots                                 80 slots
+
+ Duplicate administrative tasks                                           60                                        15
+
+ Waiting-list size                                                       150                                      130
+
+
+The post-intervention numbers are hypothetical measurements, not guaranteed effects or evidence of real-
+world improvements. Consistency note: the above earlier illustrative card reports only 45 duplicate tasks
+eliminated, equivalent to 11.25 hours at 15 minutes/task. The canonical demo’s full 15-hour recovery
+assumes all 60 avoidable tasks are eliminated (see section 22). Use a consistent scenario in the actual
+prototype.
+
+What does demand recovery mean?
+Reduce barriers so people with documented unmet needs can access appropriate support, e.g. improve
+appointment availability, reduce paperwork, clarify pathways or address confidentiality concerns. Do not
+monitor individuals or force counselling.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        23 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                               TEAM 78
+
+
+
+If an intervention fails
+Suppose duplicate intake is reduced but incoming demand grows faster than anticipated. Show the gap
+between expected and observed results, changes in demand/capacity, reassess assumptions and suggest
+further investigation. Feed findings back into Command Center and Simulator.
+
+ Status                                  Meaning
+
+ Effective                               Relevant improvement targets met
+
+ Partially effective                     Some targets improved, others unmet
+
+ Ineffective                             Evidence shows insufficient improvement
+
+ Insufficient evidence                   Not enough post-intervention data
+
+ Adverse outcome                         Important negative consequences detected
+
+
+Do not assume an intervention caused all observed changes; exam schedules and staffing may have
+contributed.
+
+MVP: Baseline snapshot, synthetic post-intervention metrics, projected-versus-observed comparison,
+improvement calculation and reassessment action.
+
+
+PART 5 — OUR ORIGINAL INNOVATIONS
+
+13. What makes BLINDSPOT different?
+Standard charts, filters, graphs, authentication and ticket lists are necessary but not the innovation.
+
+ Innovation                                                Why it matters
+
+ Invisible Demand Intelligence                             Documented needs overlooked by conventional support
+                                                           statistics
+
+ True Service Coverage                                     Difference between resolving requests and reaching
+                                                           people who report need
+
+ Human Effort Index                                        Makes friction and unnecessary work visible
+
+ Capacity-Aware Intervention Simulator                     Tests whether university can handle recovered demand
+                                                           and what resources are needed
+
+ Reverse Ticketing                                         Turns findings into assigned corrective actions
+
+ Demand Recovery Engine                                    Evaluates whether actions improved access, not merely
+                                                           completed
+
+ Evidence Validation                                       Prevents weak signals being presented as established
+                                                           problems
+
+
+The strongest innovation is connecting all of these in one decision journey. Individual capabilities may exist
+elsewhere; the differentiator is the evidence-to-outcome workflow.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        24 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                           TEAM 78
+
+
+
+14. Three intelligence loops
+
+                                                       Discovery loop
+
+                                         Evidence → Validation → Insight
+
+                                    ↻ Collect additional evidence when needed
+
+                                               Decision and action loop
+
+                                      Findings → Simulate → Approve → Act
+
+                                                             ↓
+
+                                              Recovery and learning loop
+
+                                         Measure → Compare → Reassess
+
+                                     ↻ Return outcomes to Command Center
+
+
+Discover without treating assumptions as facts; convert evidence into feasible approved action; verify
+improvement. This explains the architecture without requiring judges to understand every algorithm.
+
+
+PART 6 — FINAL TECHNICAL ARCHITECTURE
+
+15. Technology stack
+ Layer                                       Technology
+
+ Frontend                                    Next.js
+
+ Language                                    TypeScript
+
+ Styling                                     Tailwind CSS
+
+ UI components                               shadcn/ui
+
+ Charts                                      Recharts
+
+ Icons                                       Lucide
+
+ Backend                                     Next.js server-side functions and API routes
+
+ Database                                    Supabase PostgreSQL
+
+ Authentication                              Supabase Auth
+
+ Deployment                                  Vercel
+
+ Intelligence algorithms                     Deterministic TypeScript functions
+
+ External integration                        Mock ServiceNow adapter
+
+ Version control                             GitHub
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                25 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                        TEAM 78
+
+
+
+Why this stack? One project for frontend/backend/deployment, less integration complexity, parallel
+development and speed. Lock dependency versions when initializing the repository. Avoid unfamiliar
+infrastructure.
+
+
+16. Technical system architecture
+
+                       Wellbeing director                                                       Student
+                   Authenticated dashboard                                                 Anonymous feedback
+
+                                                                ↓
+
+                                                      Next.js application
+                                            TypeScript · Tailwind · shadcn/ui · Recharts
+
+                                                                ↓
+
+                                                Server API and business logic
+                                        Authentication · input validation · access control
+
+                                                                ↓
+
+                    Intelligence engine                                                    Simulation engine
+                   Demand · HEI · evidence                                         Capacity · scoring · projections
+
+
+                       Workflow engine                                                     Outcome engine
+                   Approval · tickets · audit                                        Monitoring · reassessment
+
+                                                                ↓
+
+                                                    Supabase PostgreSQL
+                                      Shared institutional datasets and application records
+
+
+                                                Mock ServiceNow connector
+                                 Called by workflow service; does not directly access database
+
+
+
+
+17. Do we need AI?
+No trained model or LLM is required to demonstrate the core innovation. Do not depend on an LLM to
+calculate queues, determine capacity or decide whether a person needs support.
+
+ Function                                                           Recommended implementation
+
+ Demand calculations                                                Deterministic formulas
+
+ Duplicate detection                                                Rule-based event matching
+
+ Departmental friction                                              Structured referral analysis
+
+ Evidence confidence                                                Transparent rules
+
+ Intervention selection                                             Evidence-linked templates
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                             26 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+ Function                                                 Recommended implementation
+
+ Intervention ranking                                     Weighted scoring
+
+ Backlog projection                                       Mathematical simulation
+
+ Human-readable explanations                              Templates
+
+ Outcome evaluation                                       Metric comparison
+
+ Optional future AI                                       Aggregated feedback summarization and explanation
+
+
+Future generative AI can explain validated findings or summarize appropriately anonymized aggregate
+information, not invent findings. A reliable deterministic intelligence engine is stronger than an unreliable
+chatbot.
+
+
+18. Proposed project folder structure
+  blindspot/
+  ├── app/
+  │   ├── page.tsx
+  │   ├── login/
+  │   ├── dashboard/
+  │   ├── feedback/
+  │   ├── intelligence/
+  │   │    ├── demand/
+  │   │    └── barriers/
+  │   ├── interventions/
+  │   │    └── simulator/
+  │   ├── actions/
+  │   ├── impact/
+  │   └── api/
+  ├── components/
+  │   ├── layout/
+  │   ├── dashboard/
+  │   ├── feedback/
+  │   ├── demand/
+  │   ├── barriers/
+  │   ├── simulator/
+  │   ├── actions/
+  │   ├── impact/
+  │   └── ui/
+  ├── lib/
+  │   ├── supabase/
+  │   ├── auth/
+  │   ├── validation/
+  │   ├── intelligence/
+  │   │    ├── demand.ts
+  │   │    ├── coverage.ts
+  │   │    ├── effort.ts
+  │   │    ├── evidence.ts
+  │   │    └── friction.ts
+  │   ├── simulation/
+  │   │    ├── capacity.ts
+  │   │    ├── backlog.ts
+  │   │    ├── scoring.ts
+  │   │    └── interventions.ts
+  │   ├── workflow/
+  │   │    ├── approvals.ts
+  │   │    └── tickets.ts
+  │   ├── outcomes/
+  │   │    └── evaluation.ts
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                      27 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                   TEAM 78
+
+
+  │   └── integrations/
+  │       └── servicenow-mock.ts
+  ├── types/
+  ├── data/
+  │   ├── seed/
+  │   └── scenarios/
+  ├── supabase/
+  │   ├── migrations/
+  │   └── seed.sql
+  ├── tests/
+  ├── public/
+  ├── README.md
+  └── .env.example
+
+
+
+Proposed engineering organization; can be refined during work division without changing the seven-module
+architecture.
+
+
+19. Database design
+Use one shared database and agree on table structures. Do not build seven independent databases.
+
+ Table                                  Purpose                               Important fields
+
+  universities                          Institution configuration             ID, name, timezone
+
+  departments                           12 departments                        ID, university ID, name, service type
+
+  profiles                              Authorized staff                      User ID, university ID, role
+
+  support_requests                      Operational requests                  Request ID, category, department,
+                                                                              requested date, status
+
+  appointments                          Appointment records                   Request ID, scheduled date, attended
+                                                                              date, status
+
+  staff_capacity                        Weekly available capacity             Department, week, available hours,
+                                                                              appointment duration
+
+  referral_events                       Cross-department handoffs             Journey ID, origin, destination,
+                                                                              timestamp
+
+  process_events                        Administrative workload               Journey ID, task type, department,
+                                                                              duration
+
+  service_events                        Booking failures and other friction   Event type, journey ID where
+                                                                              authorized, reason, timestamp
+
+  anonymous_feedback                    Voluntary responses                   Need status, requested status,
+                                                                              received status, barriers, date bucket
+
+  institutional_pressures               Contextual factors                    Type, date range, affected
+                                                                              department, description
+
+  findings                              Detected institutional problems       Category, severity, evidence status,
+                                                                              metrics
+
+  finding_evidence                      Supporting evidence                   Finding ID, source, summary,
+                                                                              observation window
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        28 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                 TEAM 78
+
+
+
+ Table                                  Purpose                              Important fields
+
+  intervention_templates                Approved intervention library        Category, requirements, assumptions,
+                                                                             constraints
+
+  simulations                           Saved simulations                    Finding ID, inputs, outputs,
+                                                                             assumptions
+
+  action_tickets                        Approved actions                     Simulation ID, owner, status, due
+                                                                             date
+
+  action_history                        Audit trail                          Action ID, previous status, new
+                                                                             status, actor, timestamp
+
+  metric_snapshots                      Baseline and post-action             Metric, period, value, sample size,
+                                        measurements                         source
+
+  outcome_evaluations                   Intervention results                 Action ID, baseline, actual, expected,
+                                                                             status
+
+
+Database rules
+Every institutional record belongs to a university. Operational events use pseudonymous journey/request IDs
+instead of exposing student identities to leadership. Anonymous feedback has a random submission identifier,
+not a student identity; do not link it to a particular operational journey. Production requires stronger controls
+around metadata, logging, retention, backups and access. Hackathon: seed one fictional university with 12
+departments.
+
+Relationships
+
+  University
+      ├── Departments
+      ├── Authorized Staff Profiles
+      ├── Support Requests
+      │   └── Appointments
+      ├── Referral Journeys
+      │   ├── Referral Events
+      │   └── Process Events
+      ├── Staff Capacity
+      ├── Anonymous Feedback
+      └── Institutional Findings
+          ├── Evidence
+          └── Simulations
+              └── Approved Action
+                  ├── Action History
+                  └── Outcome Evaluation
+
+
+
+Essential chain: Finding → Evidence → Simulation → Approved Action → Outcome. Every module maintains
+this relationship.
+
+
+20. Proposed API contracts
+Recommended endpoints for parallel development. Implement as route handlers or equivalent server-side
+functions.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                         29 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                        TEAM 78
+
+
+
+ Method          Endpoint                        Purpose
+
+ GET             /api/dashboard                  Unified leadership metrics
+
+ POST            /api/feedback                   Submit anonymous feedback
+
+ GET             /api/intelligence/demand        Demand metrics and coverage
+
+ GET             /api/intelligence/barriers      Departmental friction and HEI
+
+ GET             /api/findings                   Validated findings
+
+ GET             /api/findings/:id               Finding and supporting evidence
+
+ GET             /api/interventions              Available intervention templates
+
+ POST            /api/simulations                Run and optionally save simulation
+
+ POST            /api/actions                    Approve and create action
+
+ GET             /api/actions                    Retrieve institutional actions
+
+ PATCH           /api/actions/:id                Update permitted action status
+
+ GET             /api/impact                     Outcome metrics
+
+ POST            /api/impact/evaluate            Evaluate implemented intervention
+
+
+Shared finding object
+
+  type EvidenceStatus =
+    | "observed"
+    | "estimated"
+    | "possible"
+    | "unknown";
+
+  interface Finding {
+    id: string;
+    universityId: string;
+    title: string;
+    description: string;
+    problemType:
+      | "rising_demand"
+      | "department_fragmentation"
+      | "appointment_delay";
+    evidenceStatus: EvidenceStatus;
+    priority: "low" | "medium" | "high";
+    affectedDepartmentIds: string[];
+    evidenceIds: string[];
+    metrics: Record<string, number>;
+    createdAt: string;
+  }
+
+
+
+Shared simulation input
+
+  interface SimulationInput {
+    findingId: string;
+    currentBacklog: number;
+    weeklyDemand: number;
+    weeklyCapacity: number;
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                             30 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                        TEAM 78
+
+
+      verifiedUnmetDemand: number;
+      recoveryRate: number;
+      simulationWeeks: number;
+      recoverableCounsellorHours: number;
+      appointmentDurationMinutes: number;
+      additionalWeeklySlots: number;
+  }
+
+
+
+Shared simulation result
+
+  interface SimulationResult {
+    simulationId: string;
+    baselineBacklog: number;
+    projectedBacklog: number;
+    recoveredDemand: number;
+    projectedWeeklyCapacity: number;
+    projectedAverageWeeklyDemand: number;
+    capacityBalance: number;
+    feasibility:
+      | "feasible"
+      | "constrained"
+      | "infeasible"
+      | "insufficient_evidence";
+    assumptions: string[];
+    warnings: string[];
+  }
+
+
+
+Validate all numbers on the server: negative capacity, invalid recovery rates and zero-duration appointments
+are rejected.
+
+Action ticket contract
+
+  interface ActionTicket {
+    id: string;
+    findingId: string;
+    simulationId: string;
+    title: string;
+    description: string;
+    ownerDepartmentId: string;
+    approvedBy: string;
+    status:
+      | "assigned"
+      | "in_progress"
+      | "implemented"
+      | "under_evaluation"
+      | "closed"
+      | "reassessment_required";
+    dueDate: string;
+    expectedOutcomes: Record<string, number>;
+    externalTicketId?: string;
+    integrationMode: "mock" | "live";
+    createdAt: string;
+  }
+
+
+
+Pending recommendations and rejected decisions can be stored separately in simulation or approval records.
+Create action tickets after approval. Finalize contracts before independent development.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                              31 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                          TEAM 78
+
+
+
+
+PART 7 — FINAL DEMO DATASET
+
+21. One fictional university, one consistent story
+Every teammate must use the same data. Avoid different backlog figures across dashboard, simulator and
+outcomes.
+
+Official scenario facts
+
+ Metric                                                                                                     Value
+
+ Referral growth                                                                                             40%
+
+ Fragmented departments                                                                                       12
+
+ Typical first-appointment wait                                                                        21 days
+
+
+Canonical synthetic operational data
+
+ Metric                                                                                                     Value
+
+ Previous weekly referrals                                                                                    50
+
+ Current weekly referrals                                                                                     70
+
+ Current unique incoming first-appointment requests                                                   70/week
+
+ Available first-appointment slots                                                                    60/week
+
+ Current active waiting list                                                                                 150
+
+ Verified unmet requests outside queue                                                                        40
+
+ Potential duplicate administrative tasks                                                             60/week
+
+ Average duplicate task duration                                                                    15 minutes
+
+ Maximum potentially recoverable counsellor time                                                15 hours/week
+
+ Standard demo appointment duration                                                                 45 minutes
+
+
+Referral events and unique appointment requests are distinct fields. Both are set to 70 in the simplified
+synthetic scenario but are not inherently the same metric.
+
+Separate anonymous survey demonstration
+
+ Metric                                                                                                     Value
+
+ Synthetic respondents reporting a need                                                                      500
+
+ Requested support                                                                                           100
+
+ Adequately supported through those requests                                                                  90
+
+ Reported unmet need                                                                                         410
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                   32 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                             TEAM 78
+
+
+
+ Metric                                                                                                                    Value
+
+ True Service Coverage within cohort                                                                                        18%
+
+ Unreported Demand Rate                                                                                                     80%
+
+ Unmet Demand Metric                                                                                                        82%
+
+
+Assumes distinct synthetic respondents and no additional adequate support among the 410 reporting unmet
+need. In a real anonymous survey, submissions may not equal unique respondents; disclose this. Never add
+survey figures to the 150-person operational queue or 40 verified unfulfilled operational requests.
+
+
+22. Canonical intervention
+Standardize duplicate administrative intake across departments, recover staff capacity and gradually
+improve access for verified unmet demand.
+
+ Parameter                                                                                                                 Value
+
+ Recoverable counsellor time                                                                                   15 hours/week
+
+ Additional appointment slots                                                                                          20/week
+
+ New weekly capacity                                                                                                          80
+
+ Verified unmet requests outside queue                                                                                        40
+
+ Expected recovery rate                                                                                                     50%
+
+ Additional incoming demand                                                                               20 over four weeks
+
+ Simulation duration                                                                                                 Four weeks
+
+ Average weekly incoming demand                                                                                               75
+
+ Weekly capacity surplus                                                                                                       5
+
+
+
+    No intervention
+                                                                                                                     190
+
+    Recover demand without extra capacity
+                                                                                                                     210
+
+    Selected BLINDSPOT intervention
+                                                                                                                     130
+
+
+ Canonical four-week projection. No action: 190; recover demand without capacity: 210; selected intervention: 130.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                  33 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                             TEAM 78
+
+
+
+
+  60                                                        80
+  Fewer waiting vs. no action                               Fewer waiting vs. demand recovery alone
+
+
+The 150-person backlog falls to 130 while 20 additional previously unfulfilled requests enter the queue.
+Projections depend on the synthetic assumptions. The model does not establish exact days saved; any change
+from 21 to 14 days must be separately labelled synthetic post-intervention appointment data.
+
+Numerical consistency: If the final outcome dataset reports all 15 hours recovered from eliminating 60
+duplicate tasks, show all 60 identified avoidable tasks eliminated. Eliminating only 45 tasks (as in the earlier
+illustrative outcome report) recovers 11.25 hours instead. Choose one consistent version for the canonical
+seed and live demo. The canonical version assumes full recovery, subject to evidence and human review.
+
+
+PART 8 — USER INTERFACE AND EXPERIENCE
+
+23. Final navigation
+
+
+   BLINDSPOT
+    OVERVIEW
+
+    Command Center
+
+    INTELLIGENCE
+
+    Anonymous Listening
+
+    Invisible Demand
+
+    Human Effort
+
+    DECISIONS & ACTIONS
+
+    Intervention Simulator
+
+    Reverse Ticketing
+
+    Demand Recovery
+
+
+    Evidence & data governance
+
+    Director of Wellbeing
+    Authorized leadership
+
+
+
+
+The Anonymous Listening leadership view contains aggregate analytics. The public student feedback form is
+separate and requires no leadership login.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                   34 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                           TEAM 78
+
+
+
+24. Design direction
+Trustworthy enterprise application, not a generic hackathon website filled with glowing gradients or random
+AI-generated graphics.
+
+
+
+
+Navy                           Steel blue                Teal                             Soft grey
+#193549                        #487A9B                   #42947C                          #F3F5F7
+
+See beyond the visible. Use Inter or a comparable accessible sans-serif. Visual identity is proposed, not a
+replacement for existing finalized branding.
+
+UI principles
+Professional, clean, consistent, accessible and understandable. Shared sidebar, common cards, consistent
+charts and labelled evidence states. Red = meaningful operational concern, amber = possible issue requiring
+attention, green = verified improvement or positive capacity balance. Never rely exclusively on color. Avoid
+excessive animation, unnecessary gradients, crowded charts and unexplained scores.
+
+Required interface states
+Every module: loading, empty, error, insufficient evidence and populated states. Feedback: confirmation.
+Simulator: constrained capacity. Actions: rejected recommendations. Impact: unsuccessful and successful
+interventions. These distinguish a credible prototype from static screenshots.
+
+
+PART 9 — PRIVACY, SAFETY AND RESPONSIBLE
+INTELLIGENCE
+
+25. Ethical boundaries
+ BLINDSPOT does                                           BLINDSPOT does not
+
+ Analyzes institutional service patterns                  Monitor private student lives
+
+ Identifies documented unmet support requests             Predict individual mental-health conditions
+
+ Collects optional anonymous feedback                     Force disclosure of personal problems
+
+ Evaluates departmental inefficiencies                    Rank students by mental-health risk
+
+ Recommends organizational improvements                   Make clinical decisions
+
+ Measures access to support                               Diagnose mental illness
+
+ Requires human approval                                  Automatically impose interventions
+
+
+
+26. Data protection requirements
+Separate leadership authentication from anonymous feedback. Public feedback endpoint accepts only
+approved fields and cannot retrieve other submissions. Institutional records accessible only to authorized
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                    35 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                      TEAM 78
+
+
+
+users associated with that institution. Do not expose sensitive service records unnecessarily in browser.
+Never expose service-role keys or database credentials in client code.
+
+Production requires data-sharing agreements, legal/privacy review, retention policies, encryption, access
+auditing, small-group suppression and security monitoring. Proposed configurable prototype rule: suppress
+sensitive breakdowns with fewer than 10 responses; this is not a guarantee of anonymity. Use synthetic
+institutional data exclusively in the hackathon.
+
+
+27. Prevent misleading intelligence
+ Potential mistake                                               Prevention
+
+ Abandoned forms assumed to indicate mental illness              Classify as possible friction
+
+ Duplicate referrals counted as different students               Deduplicate authorized operational journeys
+
+ Survey results treated as population-wide                       Display cohort, sample size and limitations
+
+ Anonymous responses combined with operational                   Keep datasets separate
+ identities
+
+ Outreach recommended without capacity                           Simulate capacity first
+
+ Projections presented as observed outcomes                      Clearly distinguish projections vs. measurements
+
+ Missing data treated as zero                                    Show insufficient evidence
+
+ Institutional procedures changed automatically                  Require human approval
+
+ Lower referrals rewarded regardless of access                   Evaluate outcomes and unmet needs
+
+
+Prefer “we do not have enough evidence” over unreliable claims.
+
+
+PART 10 — COMMERCIAL VALUE AND SERVICENOW
+ALIGNMENT
+
+28. Why would a university purchase BLINDSPOT?
+Universities need better outcomes from their resources, not necessarily another app.
+
+ Value                                               What the university gains
+
+ Demand visibility                                   Understand documented overlooked needs
+
+ Operational efficiency                              Identify unnecessary departmental work
+
+ Capacity improvement                                Explore more appointment availability
+
+ Better resource allocation                          Compare interventions before spending
+
+ Management accountability                           Track whether approved changes worked
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                           36 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+The commercial selling point is better decisions and student access using existing information and resources,
+not collecting more student data. Adoption is not guaranteed.
+
+
+29. University ROI calculator
+Static reference for the interactive resource-value model (illustrative INR assumptions, not actual pricing):
+
+ Control                                                                       Default      Range
+
+ Potential recovered hours/week                                                        15   0–40
+
+ Operational weeks/year                                                                40   20–52
+
+ Recovered time usable for appointments                                           80%       0–100%, step 5%
+
+ Estimated staff time value                                                ₹600/hour        User input
+
+ Assumed annual product cost                                                 ₹100,000       User input
+
+
+
+   Usable annual hours = recovered hours/week × operational weeks × utilization
+   Annual slot potential = floor(recovered hours/week × 60 × utilization ÷ 45) × operational
+   weeks
+   Annual staff-time value = usable annual hours × staff time value per hour
+   Value-to-cost ratio = annual staff-time value ÷ assumed annual product cost
+
+
+
+
+  480                                                         640
+  Usable hours annually                                       Potential additional 45-minute slots/year
+
+
+
+
+  ₹288,000                                                    2.88×
+  Estimated annual staff-time value                           Staff-time value relative to assumed product cost
+
+
+Recovered time is potential productive capacity, not necessarily cash savings. No guaranteed outcomes;
+integration and implementation costs excluded. Show N/A if product cost is zero. This is optional within the
+Simulator, not an eighth module. Improving access is the stronger business case.
+
+
+30. Why BLINDSPOT fits ServiceNow
+The challenge asks us to help leadership see a crisis and act earlier. BLINDSPOT demonstrates a connected
+workflow rather than stopping at analytics.
+
+ Stage                                Value
+
+ Visibility                           Bring fragmented information together
+
+ Intelligence                         Identify verified demand and recurring barriers
+
+ Decision support                     Evaluate practical interventions and resources
+
+ Workflow                             Convert approved recommendations into accountable tasks
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                         37 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                   TEAM 78
+
+
+
+ Stage                                Value
+
+ Continuous improvement               Measure whether implemented actions worked
+
+
+Reverse Ticketing and Demand Recovery are key: insight → action → outcome.
+
+
+PART 11 — DEVELOPMENT SCOPE
+
+31. What must work by December 13?
+The brief explicitly prioritizes a simple prototype explained well over a complex unfinished build (official deck,
+page 4). Reduce depth, not the seven-module architecture.
+
+ Component                                   Required prototype implementation
+
+ Command Center                              Calculations from shared synthetic data
+
+ Anonymous Listening                         Working form, persisted responses
+
+ Invisible Demand                            Metrics and evidence classifications
+
+ Human Effort                                Friction analysis, HEI, staff-hours calculation
+
+ Intervention Simulator                      Interactive capacity/backlog calculations
+
+ Reverse Ticketing                           Approval, assignment, persisted tickets
+
+ Demand Recovery                             Outcome comparison and reassessment
+
+ Evidence Validation                         Basic privacy, missing-data and overlap checks
+
+ Authentication                              Leadership login
+
+ Database                                    Shared schema and seeded records
+
+ ServiceNow integration                      Clearly labelled mock adapter
+
+ Deployment                                  Working deployed application
+
+ Privacy                                     Synthetic records and restricted access
+
+
+
+32. What can remain simulated?
+ Feature                                                        Reason
+
+ University data integrations                                   No actual university data environment supplied
+
+ Staff schedules                                                Synthetic records sufficient
+
+ ServiceNow ticket delivery                                     No confirmed live instance
+
+ Multi-week outcome collection                                  Hackathon too short
+
+ Institution-wide adoption                                      Requires real deployment
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        38 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+ Feature                                                     Reason
+
+ Commercial pricing                                          Requires customer research
+
+ Advanced evidence confidence calibration                    Requires validated operational datasets
+
+
+Clearly label simulated features during demo.
+
+
+33. What must not be built
+No mental-health chatbot, individual crisis-risk scoring, student surveillance, complete appointment
+scheduling platform, separate mobile app, fully developed university ERP, trained prediction model or
+complete case-management platform. Do not create additional independent challenge tracks. These dilute
+focus and create unnecessary complexity.
+
+
+PART 12 — TEAM DEVELOPMENT ORGANIZATION
+
+34. Original four-person responsibility structure
+The original division is the starting point. Final individual assignments will be detailed in the development
+chat.
+
+ Developer                              Responsibility                            Modules
+
+ Member 1                               Platform foundation, dashboard,           01
+                                        authentication, shared UI, integration,
+                                        deployment
+
+ Member 2                               Anonymous listening, invisible            02–03
+                                        demand, multi-source evidence
+                                        validation
+
+ Member 3                               Human effort, capacity simulation,        04–05
+                                        transparent intervention scoring
+
+ Member 4                               Reverse ticketing, human approval,        06–07
+                                        mock ServiceNow integration,
+                                        outcome validation
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                  39 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                               TEAM 78
+
+
+
+
+                                               Member 1 — Shared platform
+                                       Application shell · database · contracts · dashboard
+
+                                                                 ↓
+
+                          Member 2                                                            Member 3
+           Validated demand and listening intelligence                    Operational friction and simulated interventions
+
+                                                                 ↓
+
+                                             Member 4 — Institutional action
+                                                    Approval · tickets · outcomes
+
+                                                                 ↓
+
+                                            Integrated BLINDSPOT prototype
+
+
+Before independent development, agree on database schema, shared TypeScript types, routes, canonical data,
+design system and API contracts. Work against these interfaces using temporary fixtures when dependencies
+are incomplete. Shared contracts enable parallel development without incompatible systems.
+
+
+35. GitHub workflow
+One repository; protected main branch where practical.
+
+  main
+  ├── feat/platform-command-center
+  ├── feat/listening-demand
+  ├── feat/effort-simulator
+  └── feat/ticketing-recovery
+
+
+
+Each member works on a feature branch; use pull requests and review shared changes. Never commit secrets.
+Communicate schema, type and contract changes before merging. Each module includes README notes
+explaining inputs, outputs and local tests.
+
+
+36. Development timeline
+ Date                                       Focus                                        Deliverable
+
+ December 10                                Foundation + parallel development            Repository, database, contracts,
+                                                                                         fixtures, UI shell; begin modules
+
+ December 11                                Core functionality                           Demand, friction, simulation,
+                                                                                         approvals, outcomes; begin
+                                                                                         integration
+
+ December 12                                Integration + testing                        Complete decision journey, verify
+                                                                                         calculations, deploy stable version
+
+ December 13                                Feature freeze + presentation                Critical bugs only, slides, rehearsal,
+                                                                                         backup walkthrough
+
+ December 14–15                             Pitch                                        Demonstrate complete evidence-to-
+                                                                                         outcome journey
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                                    40 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+Finish core end-to-end demo before secondary charts or animations.
+
+
+PART 13 — TESTING AND ACCEPTANCE CRITERIA
+
+37. Functional testing
+ Test                                                        Expected result
+
+ No anonymous responses                                      Operational dashboard works; survey metrics unavailable
+
+ Missing appointment records                                 Insufficient-evidence warning
+
+ Repeated operational request                                Deduplicate where supported
+
+ Abandoned booking                                           Possible friction, not confirmed need
+
+ Zero survey respondents reporting need                      N/A, not division-by-zero or false zero
+
+ Zero incoming demand                                        Correct calculation
+
+ Zero appointment capacity                                   Growing backlog and warning
+
+ Recovered demand increases                                  Projected demand increases
+
+ Recovered staff hours increase                              Capacity changes
+
+ Recovery rate exceeds 100%                                  Reject input
+
+ Invalid appointment duration                                Reject input
+
+ Intervention fails safety review                            Block approval or require further review
+
+ Recommendation rejected                                     No action ticket created
+
+ Intervention approved twice                                 Prevent duplicate action
+
+ Unauthorized user opens leadership data                     Access denied
+
+ Anonymous user submits feedback                             Allowed without leadership credentials
+
+ Anonymous user requests private records                     Access denied
+
+ Post-intervention outcome missing                           Insufficient evidence
+
+ Intervention fails target                                   Reassessment offered
+
+ Page refresh                                                Persisted actions and simulations remain available
+
+
+
+38. Mathematical testing
+ Scenario                                                                                               Ending backlog
+
+ Baseline: 150 backlog, 70 demand, 60 capacity, four weeks                                                          190
+
+ Recover 20 additional requests, no extra capacity                                                                  210
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                         41 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                 TEAM 78
+
+
+
+ Scenario                                                                                               Ending backlog
+
+ Increase capacity to 80, no recovery                                                                             110
+
+ Increase capacity to 80, recover 20 requests                                                                     130
+
+ Increase capacity to 120, recover 20 requests                                                                       0
+
+
+Backlog must never become negative. Handle missing data, zero denominators, rounding and inconsistent
+survey responses. Test weekly flooring and varying arrival schedules as well.
+
+
+39. Definition of done for every module
+ □ Module 01: Command Center loads accurate shared metrics
+
+ □ Module 02: Anonymous feedback submits and persists
+
+ □ Module 03: Demand metrics and evidence classifications work
+
+ □ Module 04: Friction analysis, HEI and recovered hours work
+
+ □ Module 05: Simulator produces correct dynamic projections
+
+ □ Module 06: Approval creates an accountable action
+
+ □ Module 07: Outcomes can be evaluated and reassessed
+
+ □ Evidence validation and privacy checks implemented
+
+ □ All seven modules use same dataset and contracts
+
+ □ Deployment works in a clean browser session
+
+ □ Complete demonstration rehearsed
+
+ □ Synthetic data and mock integrations clearly labelled
+
+
+
+PART 14 — FINAL SERVICENOW PRESENTATION
+
+40. Main presentation story
+Do not demonstrate seven modules as separate products. Follow one director through a single problem-
+solving journey.
+
+ Stage                                    What the judge sees                     Module
+
+ 1                                        Rising referrals, fragmented            Command Center
+                                          departments, long waits
+
+ 2                                        Additional evidence explaining access   Anonymous Listening
+                                          difficulties
+
+ 3                                        Visible demand vs. documented           Invisible Demand
+                                          unmet needs
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        42 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                TEAM 78
+
+
+
+ Stage                                        What the judge sees                    Module
+
+ 4                                            Duplicate work and recoverable staff   Human Effort
+                                              time
+
+ 5                                            Interventions and consequences         Intervention Simulator
+
+ 6                                            Approval creates institutional         Reverse Ticketing
+                                              improvement task
+
+ 7                                            Outcome evaluation and                 Demand Recovery
+                                              reassessment
+
+
+Judges should follow the story without knowing technical terminology.
+
+
+41. Proposed ten-minute pitch structure
+ Time                         Content
+
+ 0:00–1:00                    Opening and official problem scenario
+
+ 1:00–2:30                    Introduce BLINDSPOT and invisible demand
+
+ 2:30–5:00                    Evidence and human effort intelligence demo
+
+ 5:00–7:30                    Interactive intervention simulator
+
+ 7:30–9:00                    Reverse ticketing and outcome verification
+
+ 9:00–10:00                   Institutional value and conclusion
+
+
+Rehearse to finish slightly before the ten-minute limit.
+
+
+42. Proposed presentation slides
+ Slide             Content
+
+ 1                 BLINDSPOT — product introduction
+
+ 2                 Three official university problems
+
+ 3                 Institutional blind spot
+
+ 4                 Solution and seven-module architecture
+
+ 5                 Evidence sources and privacy
+
+ 6                 Invisible demand and institutional friction
+
+ 7                 Live prototype demonstration
+
+ 8                 Projected impact and university value
+
+ 9                 Responsible implementation and conclusion
+
+
+Live prototype should receive the majority of presentation time.
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                     43 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                           TEAM 78
+
+
+
+43. Opening pitch
+
+   A university can successfully support 90% of the students who request help and still fail to understand
+   how many students are being left behind.
+
+   The university in this challenge is experiencing a 40% increase in mental-health referrals, support
+   fragmented across 12 departments, and a three-week wait for a first appointment.
+
+   The problem is not simply a lack of information. It is the inability to turn fragmented information into
+   effective action.
+
+   We built BLINDSPOT, an institutional wellbeing intelligence platform that reveals overlooked support
+   needs, identifies inefficiencies across departments, simulates practical interventions and measures
+   whether those interventions improve student access.
+
+   Instead of waiting for another student to complain, BLINDSPOT helps the university understand where
+   its support system is failing and act earlier.
+
+
+The 90% figure is a hypothetical example, not a university fact.
+
+
+44. Closing pitch
+
+   BLINDSPOT does not attempt to diagnose students or replace counsellors.
+
+   It helps universities make better decisions with the evidence and resources they already have.
+
+   We move beyond traditional dashboards by connecting invisible demand, institutional friction,
+   capacity-aware decisions, accountable workflows and measurable outcomes.
+
+   Because identifying a problem is not enough.
+
+   The real measure of innovation is whether the institution can act on it and whether students receive
+   better support as a result.
+
+   That is BLINDSPOT — making invisible needs visible and turning institutional intelligence into action.
+
+
+
+PART 15 — JUDGE QUESTIONS AND ANSWERS
+
+45. Preparation for difficult questions
+
+Q1. What if students do not submit anonymous feedback?
+BLINDSPOT primarily uses existing authorized operational records, including appointments, departmental
+referrals, staff capacity and support requests. Anonymous feedback provides additional context but is not
+required for the core platform to function.
+
+Q2. How do you know an invisible need actually exists?
+We distinguish observed unmet requests, self-reported needs, estimated patterns and unverified signals. We
+do not treat incomplete evidence as proof that a student needs counselling.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                    44 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+Q3. Where did your university data come from?
+The official brief gives us the three scenario facts. The remaining operational records are clearly labelled
+synthetic data constructed to demonstrate the platform.
+
+Q4. Isn’t this just another dashboard?
+A traditional dashboard displays information. BLINDSPOT identifies institutional barriers, evaluates feasible
+interventions, creates accountable actions and measures whether those actions improve outcomes.
+
+Q5. What happens if discovering hidden demand increases waiting times?
+That is precisely why we built the Capacity-Aware Intervention Simulator. It estimates additional demand
+alongside available appointment capacity and warns leadership when proposed changes could worsen the
+backlog.
+
+Q6. Why would the university pay for this?
+BLINDSPOT identifies opportunities to improve student access and reduce unnecessary institutional effort. It
+helps management compare interventions and potentially recover usable staff capacity before committing
+additional resources.
+
+Q7. How are you solving the problem of 12 fragmented departments?
+We unify authorized operational insights, identify recurring handoffs and duplicated administrative work, and
+assign corrective actions to responsible departments. We do not attempt to replace all 12 departmental
+systems.
+
+Q8. How is this different from an Early Warning System?
+Our primary user is university leadership, and our primary objective is institutional decision intelligence. We
+identify emerging service-level problems, not individual students who may experience a mental-health crisis.
+
+Q9. Why do you need seven modules? Isn’t that too complex?
+The seven modules are stages of one connected decision journey: visibility, listening, demand intelligence,
+friction intelligence, simulation, action and outcome measurement. They are not seven separate applications.
+
+Q10. Can your system predict exactly how long students will wait?
+Our prototype provides transparent operational backlog and capacity projections. Exact waiting-time
+prediction requires more detailed scheduling, prioritization and service-duration data. We measure actual
+waiting times using appointment records.
+
+Q11. How do you protect student privacy?
+Leadership sees aggregated operational information. Anonymous responses are not linked to student
+identities. The platform avoids clinical notes, individual mental-health scoring and unnecessary personally
+identifying information.
+
+Q12. What makes this AI-powered?
+Our core intelligence is explainable, deterministic and evidence-based. We prioritize reliable calculations and
+recommendations over unnecessary generative AI. Future AI features could assist with explaining validated
+patterns.
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                     45 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                                    TEAM 78
+
+
+
+Q13. What if the recommended intervention fails?
+The Demand Recovery Engine compares expected outcomes against observed outcomes. If the intervention
+is ineffective, the platform flags it for reassessment instead of claiming success.
+
+Q14. Are your improvement figures real?
+No. The prototype uses synthetic operational data and simulated interventions. A real deployment would
+require university authorization, validated records and measured post-intervention results.
+
+Q15. Is it integrated with ServiceNow?
+The prototype demonstrates a mock ServiceNow workflow adapter. Production integration would require
+authorized access to a real ServiceNow environment. Only claim live integration if successfully implemented
+and tested.
+
+Q16. Are you trying to reduce mental-health referrals?
+No. Higher referral activity may indicate better awareness or access. Our goal is to ensure that increasing
+demand can be supported and that students receive appropriate assistance without unnecessary delays.
+
+Q17. What if the university genuinely has insufficient staff and no duplicate work?
+The simulator should report a genuine capacity shortage rather than inventing efficiency gains. Management
+can evaluate additional staffing or other appropriate service improvements. BLINDSPOT must be able to
+conclude that more resources are needed.
+
+Q18. What is your biggest innovation?
+Our biggest innovation is the closed-loop connection between invisible demand, human effort, resource-
+aware intervention simulation, accountable institutional action and outcome verification.
+
+
+PART 16 — OFFICIAL JUDGING CRITERIA
+
+46. How to maximize the score
+Official criteria are five equally weighted categories, five points each (kick-off deck, page 8).
+
+ Criterion                                                            Maximum      Strategy
+
+ Problem understanding                                                        5    Address three official facts
+                                                                                   explicitly
+
+ Innovation                                                                   5    Original metrics, capacity
+                                                                                   awareness, reverse ticketing
+
+ User experience                                                              5    One leadership user, intuitive
+                                                                                   interface, understandable
+                                                                                   recommendations
+
+ Technical execution                                                          5    Working calculations, persisted
+                                                                                   actions, integrated data
+
+ Presentation                                                                 5    Memorable story and live demo
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                          46 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                               TEAM 78
+
+
+
+ Criterion                                                           Maximum       Strategy
+
+ Total                                                                     25      Complete, credible, focused
+                                                                                   execution
+
+
+Prior concept assessment
+
+ Dimension                                                                          Subjective pre-build assessment
+
+ Problem understanding                                                                                           4.8/5
+
+ Innovation                                                                                                      4.7/5
+
+ University value                                                                                                4.5/5
+
+ Prototype feasibility                                                                                           4.1/5
+
+ Presentation potential                                                                                          4.8/5
+
+
+This is a subjective assessment of the proposed concept, not an official score, prediction or evaluation of an
+implemented prototype. The dimensions are not identical to the official judging rubric. A strong concept has a
+specific customer, meaningful potential impact, credible innovations and direct scenario alignment. Ambition
+creates execution risk; judges need to see a working decision journey.
+
+
+47. Biggest risks and mitigation
+ Risk                                                   Mitigation
+
+ Seven modules become separate products                 One shared dataset and decision journey
+
+ Depends on feedback participation                      Operational data as primary source
+
+ Hidden demand exaggerated                              Evidence classifications
+
+ Incompatible teammate implementations                  Agree types, APIs and schema first
+
+ Misleading simulator results                           Tested deterministic formulas
+
+ Too much UI polish                                     Core workflow first
+
+ ServiceNow integration overstated                      Label mock connector
+
+ Product appears to be clinical AI                      Emphasize institutional intelligence
+
+ Presentation runs over                                 Rehearse exact demo sequence
+
+ Too many new ideas                                     Freeze architecture
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                        47 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                      TEAM 78
+
+
+
+
+PART 17 — FINAL PROJECT CONSTITUTION
+
+48. Locked decisions
+ Decision                            Final selection
+
+ Product name                        BLINDSPOT
+
+ Team                                78
+
+ Official track                      05 — Wellbeing Intelligence Dashboard
+
+ Primary user                        Director of Student Wellbeing
+
+ Customer                            University management
+
+ Problem 1                           40% rise in mental-health referrals
+
+ Problem 2                           12 fragmented departments
+
+ Problem 3                           Three-week first-appointment wait
+
+ Number of modules                   Seven
+
+ Primary source                      Authorized existing university operational records
+
+ Secondary source                    Voluntary anonymous feedback
+
+ Intelligence                        Explainable evidence-based rules and metrics
+
+ Signature metrics                   TSC, UDR, UDM, HEI
+
+ Signature feature                   Capacity-Aware Intervention Simulator
+
+ Workflow innovation                 Reverse Ticketing Engine
+
+ Outcome innovation                  Demand Recovery Engine
+
+ Human approval                      Mandatory before institutional action
+
+ Prototype records                   Synthetic
+
+ ServiceNow integration              Mock unless live integration implemented
+
+ Stack                               Next.js, TypeScript, Supabase, Tailwind, shadcn/ui, Recharts
+
+ Deployment                          Vercel
+
+ Development                         Four parallel responsibilities, shared contracts
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                           48 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                          TEAM 78
+
+
+
+
+                                        BLINDSPOT · See beyond the visible.
+
+             +40% referrals                       12 departments                          21-day wait
+
+                                                         ↓
+
+                                  01 · Leadership Command Center — see the crisis
+
+                         02 · Anonymous Listening — understand voluntary perspectives
+
+                           03 · Invisible Demand Intelligence — reveal overlooked needs
+
+                               04 · Human Effort Intelligence — identify wasted effort
+
+                     05 · Capacity-Aware Intervention Simulator — choose a feasible solution
+
+                              06 · Reverse Ticketing Engine — approve and assign action
+
+                                07 · Demand Recovery Engine — verify improvement
+
+                                ↻ Continuous learning and institutional improvement
+
+
+Better access. Less unnecessary effort. Accountable action.
+
+
+PART 18 — STARTING THE NEXT CHAT
+
+49. Copy-ready development instruction
+   You are acting as the Chief Technology Officer, senior ServiceNow solution architect, product manager,
+   and technical lead for Team 78’s BLINDSPOT hackathon project.
+
+   The attached or pasted BLINDSPOT master project specification is our source of truth.
+
+   Our official challenge is Track 05 — Wellbeing Intelligence Dashboard.
+
+   Our three non-negotiable scenario requirements are:
+
+     1. A 40% rise in mental-health referrals.
+     2. Student support fragmented across 12 departments.
+     3. A typical three-week wait for a first appointment.
+
+   Our primary user is the Director of Student Wellbeing.
+
+   We have finalized exactly seven modules:
+
+     1. Leadership Command Center.
+     2. Anonymous Listening Engine.
+     3. Invisible Demand Intelligence.
+     4. Human Effort Intelligence.
+     5. Capacity-Aware Intervention Simulator.
+     6. Reverse Ticketing Engine.
+     7. Demand Recovery Engine.
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                               49 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                            TEAM 78
+
+
+
+   Preserve all seven modules, our original innovations, shared Evidence Validation Layer, True Service
+   Coverage, Unreported Demand Rate, Unmet Demand Metric, Human Effort Index, capacity-aware
+   simulation, human approval, and continuous outcome validation.
+
+   We have four developers and must complete a stable prototype by December 13, 2026.
+
+   Our technology stack is Next.js, TypeScript, Supabase PostgreSQL and Auth, Tailwind CSS, shadcn/ui,
+   Recharts, GitHub, and Vercel.
+
+   Your next task is to divide the complete development work among four developers in extreme detail so
+   that each developer can work independently without waiting for other modules.
+
+   First establish the shared architecture, database schema, canonical synthetic dataset, TypeScript
+   interfaces, API contracts, repository structure, design system, integration responsibilities and GitHub
+   workflow.
+
+   Then provide each developer with a complete implementation specification including:
+
+     • Features and responsibilities.
+     • Pages and UI components.
+     • Backend functions.
+     • Database tables and queries.
+     • Algorithms and formulas.
+     • Input and output contracts.
+     • Dependencies.
+     • Edge cases.
+     • Security requirements.
+     • Testing requirements.
+     • Acceptance criteria.
+     • Integration instructions.
+     • Day-by-day development milestones.
+
+   Ensure that no responsibility is omitted or duplicated between developers.
+
+   Prioritize one complete working prototype journey over production-level complexity.
+
+   Do not silently rename, remove, merge, replace or add major modules. Explicitly identify any proposed
+   changes and explain their necessity.
+
+   Do not rely on mandatory student feedback or make unsupported claims about individual mental health.
+
+   Clearly distinguish official scenario facts, synthetic data, simulated results and real implemented
+   functionality.
+
+   Everything we build must contribute to solving the three official university problems.
+
+   We are now moving from product planning into development. The architecture is frozen. Help us execute
+   it.
+
+
+Final executive verdict
+The original idea’s innovation is revealing overlooked student needs. The refined concept retains that
+innovation while answering practical questions about data availability, false assumptions, fragmented
+departments, limited resources, institutional adoption and measurable outcomes. It is more defensible, but
+selection is not guaranteed.
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                   50 / 51
+B LIN D SPOT / M ASTER PROJ ECT SPECIFICATIO N                                                          TEAM 78
+
+
+
+Actual data availability, recoverable staff time, representative participation and intervention effectiveness
+remain unvalidated. Database contracts, scoring weights, color palette, and synthetic dataset are proposed
+implementation decisions, not official ServiceNow requirements or scientifically validated models. The project
+is a proposed prototype; this specification does not claim it has been built or deployed.
+
+Our priority now is execution, not searching for another idea.
+
+The judge should leave remembering one thing: BLINDSPOT doesn’t just help universities see what is going
+wrong. It helps them decide what to do about it and verify whether they made a difference.
+
+Source and document notes
+  • Official source: Virtual Co-Innovation Day — Kick-off, ServiceNow, December 9, 2026 (user-provided PDF).
+    Pages 2–4: event structure and development priorities; page 5: scenario; page 6: tracks and one-user
+    focus; page 7: deliverables; page 8: judging; pages 9–11: pitch, dates and focus.
+  • Project source: the complete prior BLINDSPOT master specification in this conversation, organized in 18
+    parts and 49 numbered sections, including all seven module specifications. Interactive demonstrations
+    are rendered as static charts, forms, formulas and parameter tables for PDF readability. This is a content-
+    preserving formatted edition, not a verbatim UI transcript. Proposed details and illustrative examples
+    retain their original caveats.
+
+
+
+
+CO-INNOVATION DAY 2026 • PROJECT BLUEPRINT                                                                51 / 51
+
