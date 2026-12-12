@@ -51,9 +51,10 @@ function CategoryCard(props: {
 
 export default function DemandPage() {
   const [params] = useSearchParams()
-  const requestedFinding = params.get('finding')
-  const requestedDept = params.get('dept')
-  const evidenceParam = params.get('evidence')
+  // Contract names first (finding_id, department_id); old names still work
+  const requestedFinding = params.get('finding_id') ?? params.get('finding')
+  const requestedDept = params.get('department_id') ?? params.get('dept')
+  const evidenceParam = params.get('evidence_id') ?? params.get('evidence')
 
   const [finding, setFinding] = useState<DemandFinding | null>(null)
   const [cats, setCats] = useState<CategoriesResponse | null>(null)
@@ -228,7 +229,7 @@ export default function DemandPage() {
         <p className="text-3xl font-semibold tracking-tight">
           {cats.live_submissions.total}
         </p>
-                <p className="text-xs text-muted">
+        <p className="text-xs text-muted">
           {cats.live_submissions.total === 0
             ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
             : 'The category breakdown is hidden until a group has at least 10 responses.'}
@@ -236,7 +237,9 @@ export default function DemandPage() {
           are never added to the booking counts.
         </p>
       </Card>
+
       <FeedbackSummarySection />
+
       <AccessMetricsSection />
 
       <section>
@@ -262,7 +265,10 @@ export default function DemandPage() {
                 >
                   <span className="text-sm font-medium">{item.evidence_id}</span>
                   <span className="text-sm text-muted">
-                    {item.metric.replace(/_/g, ' ')}: {item.value} {item.unit}
+                    {item.metric.replace(/_/g, ' ')}:{' '}
+                    {item.value === null
+                      ? 'hidden (small group)'
+                      : `${item.value} ${item.unit}`}
                   </span>
                   <Badge variant={STATUS_VARIANT[item.status]}>
                     {STATUS_LABEL[item.status]}
@@ -276,6 +282,11 @@ export default function DemandPage() {
                 </button>
                 {open && (
                   <dl className="space-y-2 border-t border-border px-5 py-4 text-sm">
+                    {item.suppressed && (
+                      <p className="text-xs text-warning">
+                        {item.suppression_note}
+                      </p>
+                    )}
                     <div>
                       <dt className="font-medium">Source</dt>
                       <dd className="text-muted">

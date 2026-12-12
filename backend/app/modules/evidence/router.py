@@ -1,7 +1,18 @@
-from fastapi import APIRouter
+from typing import Annotated
 
+from fastapi import APIRouter, Depends, Query
+
+from app.core.auth import (
+    LeadershipUser,
+    enforce_university_scope,
+    get_leadership_user,
+)
+from app.modules.demand.feedback_summary import MIN_GROUP_SIZE
 from app.modules.evidence.service import (
-    load_seed, deduplicate_evidence, find_conflicts, survey_coverage,
+    load_seed,
+    deduplicate_evidence,
+    find_conflicts,
+    survey_coverage,
 )
 
 router = APIRouter(prefix="/api", tags=["evidence"])
@@ -34,9 +45,17 @@ SOURCE_NOTES = {
     },
 }
 
+# Evidence values that count people's responses are hidden when the group is small
+PEOPLE_UNITS = {"responses", "reports"}
+
 
 @router.get("/evidence")
-def get_evidence():
+def get_evidence(
+    university_id: Annotated[str | None, Query()] = None,
+    user: LeadershipUser = Depends(get_leadership_user),
+):
+    enforce_university_scope(user, university_id)
+
     rows = load_seed("evidence_inputs")
     kept, duplicates = deduplicate_evidence(rows)
     conflicts = find_conflicts(kept)
@@ -57,6 +76,15 @@ def get_evidence():
             status = "low_coverage"
         else:
             status = "ok"
-        notes = SOURCE_NOTES.get(row["source"], {})
-        result.append({**row, "status": status, **notes})
+
+        item = {**row, "status": status, **SOURCE_NOTES.get(row["source"], {})}
+
+        # Small-group suppression: hide counts of people below the threshold
+        if row["unit"] in PEOPLE_UNITS and row["value"] < MIN_GROUP_SIZE:
+            item["value"] = None
+            item["suppressed"] = True
+            item["suppression_note"] = (
+                f"Hidden: fewer than {MIN_GROUP_SIZE} responses, to protect anonymity."
+            )
+        result.append(item)
     return result

@@ -26,7 +26,9 @@ export interface EvidenceItem {
   department_id: string
   source: string
   metric: string
-  value: number
+  value: number | null
+  suppressed?: boolean
+  suppression_note?: string
   unit: string
   period_start: string
   period_end: string
