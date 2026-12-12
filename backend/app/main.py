@@ -21,11 +21,16 @@ from app.models.department import Department
 from app.modules.dashboard.router import router as dashboard_router
 from app.modules.demand.router import router as demand_router
 from app.modules.evidence.router import router as evidence_router
+from app.modules.human_effort.router import router as human_effort_router
+from app.modules.simulator.router import router as simulator_router
+from app.modules.workflow.router import router as workflow_router
 
+from app.seed_workflow import seed_workflow_scenarios
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    seed_workflow_scenarios()
     yield
 
 
@@ -48,7 +53,9 @@ app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(demand_router)
 app.include_router(evidence_router)
-
+app.include_router(human_effort_router)
+app.include_router(simulator_router)
+app.include_router(workflow_router)
 
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)):
