@@ -25,6 +25,7 @@ import {
   formatMetricValue,
   type InstitutionalLens,
 } from '@/modules/dashboard/utils/formatters'
+import { buildModuleContextLink } from '@/modules/dashboard/utils/contextLinks'
 
 interface LensInvestigationPanelProps {
   data: DashboardResponse
@@ -67,7 +68,15 @@ export function LensInvestigationPanel({
               {data.effort_summary.department_id} slots. Click a weekly bar to inspect details.
             </p>
           </div>
-          <ActionLink to="/demand" variant="button">
+          <ActionLink
+            to={buildModuleContextLink('/demand', {
+              finding_id: 'F003',
+              department_id: selectedDepartmentId,
+              start_date: data.reporting_period.start_date,
+              end_date: data.reporting_period.end_date,
+            })}
+            variant="button"
+          >
             Open Invisible Demand
           </ActionLink>
         </div>
@@ -210,10 +219,18 @@ export function LensInvestigationPanel({
             </div>
             <p className="mt-0.5 text-xs text-muted">
               Select any department to inspect capacity and administrative workload.
-              Cross-department referral edges require Module 04 integration.
+              Cross-department referral pathways become visible once Department Workload tracking is connected.
             </p>
           </div>
-          <ActionLink to="/human-effort" variant="button">
+          <ActionLink
+            to={buildModuleContextLink('/human-effort', {
+              finding_id: 'F002',
+              department_id: selectedDepartmentId,
+              start_date: data.reporting_period.start_date,
+              end_date: data.reporting_period.end_date,
+            })}
+            variant="button"
+          >
             Open Human Effort
           </ActionLink>
         </div>
@@ -273,15 +290,15 @@ export function LensInvestigationPanel({
                   {selectedDept?.handoff_count !== null &&
                   selectedDept?.handoff_count !== undefined
                     ? selectedDept.handoff_count
-                    : 'Pending Module 04'}
+                    : 'Awaiting data'}
                 </strong>
               </div>
               <div>
-                <span className="text-muted">HEI score:</span>{' '}
+                <span className="text-muted">Process Friction Index:</span>{' '}
                 <strong>
                   {data.effort_summary.hei_score !== null
                     ? `${data.effort_summary.hei_score}/100`
-                    : 'Pending Module 04'}
+                    : 'Awaiting calculation'}
                 </strong>
               </div>
             </div>
@@ -290,8 +307,8 @@ export function LensInvestigationPanel({
           {!data.module_availability.effort_module && (
             <InsufficientEvidenceState
               compact
-              title="Cross-department referral pathways pending Module 04"
-              description="Human Effort Intelligence (Member 3) supplies HEI scores and cross-department handoff edges. Showing verified department capacity and administrative hours from shared seed inputs."
+              title="Cross-department referral pathways not yet connected"
+              description="Process Friction Index (HEI) and cross-department handoff counts will appear once Department Workload tracking is connected. Showing verified department capacity and administrative hours."
             />
           )}
         </div>
@@ -333,7 +350,15 @@ export function LensInvestigationPanel({
             Compares available clinical appointment slots against active queue and incoming booking pressure.
           </p>
         </div>
-        <ActionLink to="/simulator" variant="button">
+        <ActionLink
+          to={buildModuleContextLink('/simulator', {
+            finding_id: 'F001',
+            department_id: selectedDepartmentId,
+            start_date: data.reporting_period.start_date,
+            end_date: data.reporting_period.end_date,
+          })}
+          variant="button"
+        >
           Simulate Capacity Interventions
         </ActionLink>
       </div>
@@ -399,7 +424,7 @@ export function LensInvestigationPanel({
           Capacity pressure is an operational demand-to-slot ratio, not a clinical risk score.
           30-minute slot duration is a synthetic assumption (never shorten sessions merely for throughput).
           Potential admin recovery ({formatMetricValue(data.recoverable_staff_hours.value, ' hrs/wk')})
-          does not automatically become clinical capacity without human review in Module 05.
+          does not automatically become clinical capacity without leadership review in the Solution Simulator.
         </p>
       </div>
     </Card>

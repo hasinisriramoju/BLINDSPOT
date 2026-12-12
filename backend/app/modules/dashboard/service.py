@@ -24,6 +24,7 @@ from app.modules.dashboard.analytics import (
     calculate_first_appointment_wait,
     calculate_referral_growth,
     count_deduplicated_waiting_list,
+    rank_priority_findings,
 )
 from app.modules.dashboard.schemas import (
     ActionSummariesSchema,
@@ -256,6 +257,14 @@ def get_department_summary(
     return summaries
 
 
+def get_simulation_summaries(db: Session) -> list[dict[str, Any]]:
+    """Consume persisted simulations from Module 05 if table exists."""
+    if not _table_exists(db, "simulations"):
+        return []
+    rows = db.execute(text("SELECT * FROM simulations")).mappings().all()
+    return [dict(r) for r in rows]
+
+
 def get_intervention_summary(db: Session) -> ActionSummariesSchema:
     """Consume persisted action tickets from Module 06 if table exists."""
     tasks_list: list[dict[str, Any]] = []
@@ -312,8 +321,9 @@ def get_priority_findings(
     admin_hours_val: float | None,
     recoverable_hours: float | None,
     updated_iso: str,
+    completed_finding_ids: set[str] | None = None,
 ) -> list[FindingSchema]:
-    """Assemble evidence-linked priority findings from computed indicators."""
+    """Assemble and deterministically rank evidence-linked priority findings."""
     curr_ref_count = referral_stats["current_count"]
     prev_ref_count = referral_stats["previous_count"]
     median_wait = booking_stats["median_days"]
@@ -321,7 +331,7 @@ def get_priority_findings(
     pending_count = booking_stats["pending_count"]
     dept_bookings = booking_stats["dept_bookings"]
 
-    return [
+    raw_findings = [
         FindingSchema(
             id="F001",
             university_id=university_id,
@@ -345,6 +355,12 @@ def get_priority_findings(
             target_route="/simulator",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Unresolved high-priority bottleneck backed by observed records: {target_dept} has "
+                f"{backlog_val if backlog_val is not None else 'Unknown'} backlog requests, "
+                f"{weekly_capacity_val if weekly_capacity_val is not None else 'Unknown'} weekly slots, "
+                f"and a {median_wait if median_wait is not None else 'Unknown'}-day median wait with no verified outcome yet."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"{curr_ref_count} referrals in {start_str} to {end_str} (vs. {prev_ref_count} previous).",
@@ -392,6 +408,11 @@ def get_priority_findings(
             target_route="/human-effort",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Estimated operational friction in {target_dept}: "
+                f"{admin_hours_val if admin_hours_val is not None else 'Unknown'} admin hrs/week vs. "
+                f"{prod_hours_val if prod_hours_val is not None else 'Unknown'} productive hrs/week."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"5 staff x 8 admin hours/week = {admin_hours_val if admin_hours_val is not None else 'Unknown'} admin hours/week in {target_dept}.",
@@ -434,6 +455,10 @@ def get_priority_findings(
             target_route="/demand",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Possible access friction and voluntary barrier signals ({abandoned_count} abandoned attempts, "
+                f"{feedback_count} anonymous submissions) with evidence conflict E004 requiring review."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"{abandoned_count} abandoned and {pending_count} pending booking attempts in {start_str} to {end_str}.",
@@ -457,6 +482,11 @@ def get_priority_findings(
             ),
         ),
     ]
+    ranked = rank_priority_findings(
+        [f.model_dump() for f in raw_findings],
+        completed_finding_ids=completed_finding_ids,
+    )
+    return [FindingSchema(**item) for item in ranked]
 
 
 def get_dashboard_data(
@@ -495,6 +525,7 @@ def get_dashboard_data(
                     }
                     for r in db_refs
                 ]
+        simulations_list = get_simulation_summaries(db)
         action_summaries = get_intervention_summary(db)
         outcome_summaries = get_outcome_summary(db)
         has_demand = _table_exists(db, "findings")
@@ -665,6 +696,11 @@ def get_dashboard_data(
         departments, capacity_raw, referrals_source, surveys_raw, start_dt, end_dt
     )
 
+    improved_finding_ids = {
+        str(o["finding_id"])
+        for o in outcome_summaries.latest_outcomes
+        if o.get("verification_status") == "improved" and o.get("finding_id")
+    }
     updated_iso = "2026-12-09T23:59:59Z"
     priority_findings = get_priority_findings(
         university_id=university_id,
@@ -681,6 +717,7 @@ def get_dashboard_data(
         admin_hours_val=admin_hours_val,
         recoverable_hours=recoverable_hours,
         updated_iso=updated_iso,
+        completed_finding_ids=improved_finding_ids,
     )
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -844,6 +881,7 @@ def get_dashboard_data(
         priority_findings=priority_findings,
         evidence_metadata=evidence_metadata,
         department_summaries=dept_summaries,
+        simulations=simulations_list,
         action_summaries=action_summaries,
         outcome_summaries=outcome_summaries,
         warnings=warnings,

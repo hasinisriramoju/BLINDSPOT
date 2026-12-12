@@ -1,18 +1,34 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useAuth } from '@/hooks/useAuth'
 import { isValidDateRange } from '@/lib/validation'
 import { extractApiError, fetchDashboard } from '@/services/api'
 import type { DashboardResponse } from '@/types'
 import type { InstitutionalLens } from '@/modules/dashboard/utils/formatters'
+import {
+  clearResumeInvestigation,
+  loadResumeInvestigation,
+  saveResumeInvestigation,
+  type ResumeInvestigationRecord,
+} from '@/modules/dashboard/utils/resumeState'
 
 export type DashboardView =
   | 'overview'
+  | 'decision'
   | 'demand'
   | 'coordination'
   | 'access'
   | 'findings'
   | 'actions'
   | 'outcomes'
+
+export type DecisionStage =
+  | 'discover'
+  | 'validate'
+  | 'understand'
+  | 'simulate'
+  | 'approve'
+  | 'verify'
 
 export type DemandSubTab = 'trend' | 'iceberg' | 'coverage' | 'metrics'
 export type CoordinationSubTab = 'network' | 'table'
@@ -23,6 +39,7 @@ const DEFAULT_DEPT = 'D001'
 
 function parseView(value: string | null): DashboardView {
   if (
+    value === 'decision' ||
     value === 'demand' ||
     value === 'coordination' ||
     value === 'access' ||
@@ -32,8 +49,20 @@ function parseView(value: string | null): DashboardView {
   ) {
     return value
   }
-  // Support legacy ?lens= links cleanly
   return 'overview'
+}
+
+function parseDecisionStage(value: string | null): DecisionStage {
+  if (
+    value === 'validate' ||
+    value === 'understand' ||
+    value === 'simulate' ||
+    value === 'approve' ||
+    value === 'verify'
+  ) {
+    return value
+  }
+  return 'discover'
 }
 
 function parseDemandTab(value: string | null): DemandSubTab {
@@ -55,6 +84,9 @@ export function viewToLens(view: DashboardView): InstitutionalLens {
 
 export function useDashboardData() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const { user } = useAuth()
+  const scopeUni = user?.university_id || 'UNI001'
+  const scopeUser = user?.user_id || 'U-DIR-001'
 
   const rawView = searchParams.get('view')
   const legacyLens = searchParams.get('lens')
@@ -66,6 +98,8 @@ export function useDashboardData() {
     ? 'access'
     : 'overview'
 
+  const decisionStage = parseDecisionStage(searchParams.get('stage'))
+  const decisionFindingId = searchParams.get('df')
   const demandTab = parseDemandTab(searchParams.get('tab'))
   const coordinationTab = parseCoordinationTab(searchParams.get('ctab'))
   const departmentId = searchParams.get('dept') || DEFAULT_DEPT
@@ -77,6 +111,7 @@ export function useDashboardData() {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [fetchError, setFetchError] = useState<string | null>(null)
   const [reloadTick, setReloadTick] = useState<number>(0)
+  const [resumeTick, setResumeTick] = useState<number>(0)
 
   const rangeValid = isValidDateRange(startDate, endDate)
 
@@ -107,6 +142,45 @@ export function useDashboardData() {
       active = false
     }
   }, [departmentId, startDate, endDate, rangeValid, reloadTick])
+
+  // Persist last viewed Decision Mode context safely (scoped to user & university)
+  useEffect(() => {
+    if (view !== 'decision' || !data) return
+    const targetFinding =
+      data.priority_findings.find((f) => f.id === decisionFindingId) ??
+      data.priority_findings[0]
+    if (!targetFinding) return
+
+    saveResumeInvestigation(scopeUni, scopeUser, {
+      findingId: targetFinding.id,
+      findingTitle: targetFinding.title,
+      departmentId,
+      stage: decisionStage,
+      startDate,
+      endDate,
+      updatedAt: new Date().toISOString(),
+    })
+  }, [
+    view,
+    decisionStage,
+    decisionFindingId,
+    departmentId,
+    startDate,
+    endDate,
+    data,
+    scopeUni,
+    scopeUser,
+  ])
+
+  const savedInvestigation: ResumeInvestigationRecord | null =
+    data && resumeTick >= 0
+      ? loadResumeInvestigation(scopeUni, scopeUser, data.priority_findings)
+      : null
+
+  const dismissResume = () => {
+    clearResumeInvestigation(scopeUni, scopeUser)
+    setResumeTick((t) => t + 1)
+  }
 
   const reload = () => {
     setIsLoading(true)
@@ -145,7 +219,33 @@ export function useDashboardData() {
     reload,
     view,
     setView: (next: DashboardView) =>
-      updateParams({ view: next === 'overview' ? null : next }, true),
+      updateParams(
+        {
+          view: next === 'overview' ? null : next,
+          stage: next === 'decision' ? decisionStage : null,
+        },
+        true
+      ),
+    decisionStage,
+    decisionFindingId,
+    openDecisionMode: (findingId: string, stage: DecisionStage = 'discover') =>
+      updateParams(
+        {
+          view: 'decision',
+          df: findingId,
+          stage,
+        },
+        true
+      ),
+    setDecisionStage: (stage: DecisionStage, findingId?: string) =>
+      updateParams(
+        {
+          view: 'decision',
+          stage,
+          ...(findingId ? { df: findingId } : {}),
+        },
+        true
+      ),
     demandTab,
     setDemandTab: (next: DemandSubTab) =>
       updateParams({ view: 'demand', tab: next === 'trend' ? null : next }),
@@ -166,5 +266,21 @@ export function useDashboardData() {
     selectedFindingId,
     setSelectedFindingId: (next: string | null) =>
       updateParams({ finding: next }, true),
+    savedInvestigation,
+    resumeSavedInvestigation: () => {
+      if (!savedInvestigation) return
+      updateParams(
+        {
+          view: 'decision',
+          df: savedInvestigation.findingId,
+          stage: savedInvestigation.stage,
+          dept: savedInvestigation.departmentId,
+          start: savedInvestigation.startDate,
+          end: savedInvestigation.endDate,
+        },
+        true
+      )
+    },
+    dismissResume,
   }
 }

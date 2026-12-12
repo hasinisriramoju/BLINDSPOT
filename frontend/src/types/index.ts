@@ -211,6 +211,7 @@ export interface Finding {
   target_route: string
   created_at: string
   synthetic: boolean
+  why_attention_needed?: string | null
   investigation?: FindingInvestigationDetail | null
 }
 
@@ -374,12 +375,30 @@ export interface DashboardResponse {
   priority_findings: Finding[]
   evidence_metadata: EvidenceDetailItem[]
   department_summaries: DepartmentSummary[]
+  simulations?: Array<{
+    simulation_id?: string
+    finding_id?: string
+    department_id?: string
+    strategy?: string
+    projected_weekly_capacity?: number
+    projected_wait_days?: number
+    feasible?: boolean
+    assumptions?: string[]
+  }>
   action_summaries: {
     total_tasks: number
     pending_tasks: number
     in_progress_tasks: number
     completed_tasks: number
-    tasks: Task[]
+    tasks: Array<
+      Task & {
+        finding_id?: string
+        simulation_id?: string
+        external_ticket_id?: string | null
+        integration_mode?: 'mock' | 'live'
+        outcome_review_date?: string | null
+      }
+    >
   }
   outcome_summaries: OutcomeSummary
   warnings: string[]

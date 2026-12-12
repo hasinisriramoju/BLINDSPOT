@@ -1,14 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   Activity,
   BarChart3,
   CheckSquare,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
   Compass,
   EyeOff,
+  Layers,
   LogOut,
   MessageSquare,
   ShieldCheck,
@@ -25,32 +27,21 @@ interface NavItem {
   icon: typeof Compass
 }
 
-interface NavGroup {
-  label: string
-  items: NavItem[]
-}
+const PRIMARY_DESTINATIONS: NavItem[] = [
+  { name: 'Today', path: '/', icon: Compass },
+  { name: 'Explore', path: '/demand', icon: EyeOff },
+  { name: 'Actions', path: '/ticketing', icon: CheckSquare },
+  { name: 'Impact', path: '/recovery', icon: BarChart3 },
+]
 
-const NAVIGATION_GROUPS: NavGroup[] = [
-  {
-    label: 'Overview',
-    items: [{ name: 'Command Center', path: '/', icon: Compass }],
-  },
-  {
-    label: 'Intelligence',
-    items: [
-      { name: 'Anonymous Listening', path: '/listening', icon: MessageSquare },
-      { name: 'Invisible Demand', path: '/demand', icon: EyeOff },
-      { name: 'Human Effort', path: '/human-effort', icon: Activity },
-    ],
-  },
-  {
-    label: 'Decisions & Actions',
-    items: [
-      { name: 'Intervention Simulator', path: '/simulator', icon: Sliders },
-      { name: 'Reverse Ticketing', path: '/ticketing', icon: CheckSquare },
-      { name: 'Demand Recovery', path: '/recovery', icon: BarChart3 },
-    ],
-  },
+const ALL_SEVEN_MODULES: NavItem[] = [
+  { name: 'Leadership Command Center', path: '/', icon: Compass },
+  { name: 'Anonymous Listening', path: '/listening', icon: MessageSquare },
+  { name: 'Invisible Demand', path: '/demand', icon: EyeOff },
+  { name: 'Human Effort', path: '/human-effort', icon: Activity },
+  { name: 'Intervention Simulator', path: '/simulator', icon: Sliders },
+  { name: 'Reverse Ticketing', path: '/ticketing', icon: CheckSquare },
+  { name: 'Demand Recovery', path: '/recovery', icon: BarChart3 },
 ]
 
 interface SidebarProps {
@@ -68,6 +59,7 @@ export default function Sidebar({
 }: SidebarProps) {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const [showAllTools, setShowAllTools] = useState(false)
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -99,7 +91,7 @@ export default function Sidebar({
                 </span>
               </div>
               <p className="mt-0.5 truncate text-xs text-white/60">
-                Wellbeing Intelligence
+                See beyond the visible
               </p>
             </div>
           )}
@@ -132,50 +124,88 @@ export default function Sidebar({
 
         <nav
           aria-label="Main navigation"
-          className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
+          className="flex-1 space-y-5 overflow-y-auto px-3 py-5"
         >
-          {NAVIGATION_GROUPS.map((group) => (
-            <div key={group.label}>
-              {!isCompact && (
-                <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                  {group.label}
-                </p>
+          {/* Four primary intuitive destinations */}
+          <div className="space-y-1">
+            {PRIMARY_DESTINATIONS.map(({ name, path, icon: Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path === '/'}
+                onClick={isMobile ? onCloseMobile : undefined}
+                title={isCompact ? name : undefined}
+                className={({ isActive }) =>
+                  cn(
+                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors motion-reduce:transition-none',
+                    isCompact && 'justify-center px-2',
+                    isActive
+                      ? 'bg-accent text-white'
+                      : 'text-white/80 hover:bg-white/10 hover:text-white'
+                  )
+                }
+              >
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {!isCompact && <span className="truncate">{name}</span>}
+              </NavLink>
+            ))}
+          </div>
+
+          {/* Expandable All Tools section preserving direct access to all 7 modules */}
+          {!isCompact && (
+            <div className="border-t border-white/10 pt-3">
+              <button
+                type="button"
+                aria-expanded={showAllTools}
+                onClick={() => setShowAllTools((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>All Tools</span>
+                </span>
+                {showAllTools ? (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+
+              {showAllTools && (
+                <div className="mt-1 space-y-0.5 pl-2">
+                  {ALL_SEVEN_MODULES.map(({ name, path, icon: Icon }) => (
+                    <NavLink
+                      key={`all-${path}`}
+                      to={path}
+                      end={path === '/'}
+                      onClick={isMobile ? onCloseMobile : undefined}
+                      className={({ isActive }) =>
+                        cn(
+                          'flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs transition-colors motion-reduce:transition-none',
+                          isActive
+                            ? 'bg-white/15 font-medium text-white'
+                            : 'text-white/65 hover:bg-white/10 hover:text-white'
+                        )
+                      }
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{name}</span>
+                    </NavLink>
+                  ))}
+                </div>
               )}
-              <div className="space-y-1">
-                {group.items.map(({ name, path, icon: Icon }) => (
-                  <NavLink
-                    key={path}
-                    to={path}
-                    end={path === '/'}
-                    onClick={isMobile ? onCloseMobile : undefined}
-                    title={isCompact ? name : undefined}
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                        isCompact && 'justify-center px-2',
-                        isActive
-                          ? 'bg-accent text-white'
-                          : 'text-white/75 hover:bg-white/10 hover:text-white'
-                      )
-                    }
-                  >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {!isCompact && <span className="truncate">{name}</span>}
-                  </NavLink>
-                ))}
-              </div>
             </div>
-          ))}
+          )}
         </nav>
 
         <div className="space-y-2 border-t border-white/10 p-3">
           <NavLink
             to="/governance"
             onClick={isMobile ? onCloseMobile : undefined}
-            title={isCompact ? 'Evidence & data governance' : undefined}
+            title={isCompact ? 'Data governance' : undefined}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors',
+                'flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors motion-reduce:transition-none',
                 isCompact && 'justify-center px-2',
                 isActive
                   ? 'bg-accent text-white'
@@ -184,7 +214,7 @@ export default function Sidebar({
             }
           >
             <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {!isCompact && <span>Evidence &amp; data governance</span>}
+            {!isCompact && <span>Data governance</span>}
           </NavLink>
 
           <div
@@ -211,14 +241,14 @@ export default function Sidebar({
           <button
             type="button"
             onClick={handleLogout}
-            title={isCompact ? 'Logout' : undefined}
+            title={isCompact ? 'Sign out' : undefined}
             className={cn(
               'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white',
               isCompact && 'justify-center px-2'
             )}
           >
             <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {!isCompact && <span>Logout</span>}
+            {!isCompact && <span>Sign out</span>}
           </button>
         </div>
       </div>
@@ -229,8 +259,8 @@ export default function Sidebar({
     <>
       <aside
         className={cn(
-          'hidden shrink-0 transition-[width] duration-200 lg:block',
-          collapsed ? 'w-20' : 'w-64'
+          'hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block',
+          collapsed ? 'w-20' : 'w-60'
         )}
       >
         {sidebarContent(false)}

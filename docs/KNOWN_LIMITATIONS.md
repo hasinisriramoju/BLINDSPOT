@@ -13,3 +13,5 @@
    - Automated Chrome DevTools inspection could not run because remote debugging (`DevToolsActivePort`) was unavailable in this environment; visual layout verification across `1440px`–`320px` viewports remains pending manual/local browser check.
 6. **Synthetic Data & Mock Integrations**:
    - All detailed operational records, survey cohorts, and ServiceNow ticket connectors are synthetic/mock demonstrations; no empirical university outcomes or live clinical effectiveness are claimed.
+7. **Cross-Module Context Query Parameters**:
+   - `buildModuleContextLink()` passes optional `finding_id`, `department_id`, `simulation_id`, `task_id`, `outcome_id`, and reporting dates in URL parameters. Modules `02`–`07` must opt in to reading these parameters during Member 2–4 development.
