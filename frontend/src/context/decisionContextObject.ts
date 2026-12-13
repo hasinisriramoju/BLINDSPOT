@@ -1,5 +1,7 @@
 import { createContext } from 'react'
 
+export type ReviewableStage = 'discover' | 'validate' | 'understand'
+
 export interface SharedDecisionContextState {
   finding_id: string
   department_id: string
@@ -12,6 +14,7 @@ export interface SharedDecisionContextState {
   intervention_id: string | null
   task_id: string | null
   outcome_id: string | null
+  reviewed_stages: Partial<Record<ReviewableStage, boolean>>
   updated_at: string | null
 }
 
@@ -24,6 +27,14 @@ export interface DecisionContextValue {
     start_date?: string | null
     end_date?: string | null
   }) => void
+  startNewJourney: (scope: {
+    finding_id: string
+    department_id: string
+    evidence_ids?: string[]
+    start_date?: string | null
+    end_date?: string | null
+  }) => void
+  markStageReviewed: (stage: ReviewableStage) => void
   updateDecisionContext: (patch: Partial<SharedDecisionContextState>) => void
   syncFromSearchParams: (params: URLSearchParams) => void
   buildContextLink: (

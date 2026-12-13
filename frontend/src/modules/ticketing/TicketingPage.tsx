@@ -3,12 +3,13 @@ import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
   ExternalLink,
   Layers,
   ShieldCheck,
 } from 'lucide-react'
+import { DataModeLabel } from '@/components/ui/DataModeLabel'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { useDecisionContext } from '@/hooks/useDecisionContext'
 import {
   approveIntervention,
@@ -196,8 +197,18 @@ export default function TicketingPage() {
   const prioritizedApprovals = [...pendingApprovals].sort((a, b) => {
     if (a.simulation_id === requestedSimId) return -1
     if (b.simulation_id === requestedSimId) return 1
+    const aReady = Boolean(a.feasible && a.operationally_verified && !a.is_fixture)
+    const bReady = Boolean(b.feasible && b.operationally_verified && !b.is_fixture)
+    if (aReady !== bReady) return aReady ? -1 : 1
     return 0
   })
+
+  const readyToApproveSims = prioritizedApprovals.filter(
+    (s) => Boolean(s.feasible) && Boolean(s.operationally_verified) && !s.is_fixture
+  )
+  const otherDraftOrBlockedSims = prioritizedApprovals.filter(
+    (s) => !(Boolean(s.feasible) && Boolean(s.operationally_verified) && !s.is_fixture)
+  )
 
   const filteredTasks =
     statusFilter === 'all'
@@ -209,43 +220,33 @@ export default function TicketingPage() {
     : undefined
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-teal-700">
-            <ClipboardCheck className="h-4 w-4" />
-            <span>Module 06 · Reverse Ticketing Engine</span>
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
-              Synthetic dataset
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-900">
-            Institutional Action &amp; Accountability Ledger
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Convert operationally verified capacity simulations into human-approved institutional tasks with end-to-end finding, department, and outcome traceability.
-          </p>
-        </div>
-
-        <Link
-          to={buildContextLink('/recovery')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <span>View Demand Recovery</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+    <div className="mx-auto max-w-6xl space-y-6">
+      <PageHeader
+        title="Assign an Action"
+        description="Convert operationally verified solutions into accountable department tasks with full finding and outcome traceability."
+        badge={<DataModeLabel mode="synthetic" />}
+        actions={
+          <Link
+            to={buildContextLink('/recovery')}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:bg-background"
+          >
+            <span>Track Results</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        }
+      />
 
       {integrationStatus && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-700">
-          <div>
-            <strong>Ticketing Adapter Mode:</strong>{' '}
-            <span className="font-mono font-semibold">
-              {integrationStatus.integration_mode}
-            </span>{' '}
-            · {integrationStatus.status_note}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs text-muted">
+          <div className="flex flex-wrap items-center gap-2">
+            <DataModeLabel mode="mock" />
+            <span>
+              <strong className="text-foreground">Adapter:</strong>{' '}
+              <span className="font-mono">{integrationStatus.integration_mode}</span> ·{' '}
+              {integrationStatus.status_note}
+            </span>
           </div>
-          <span className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-slate-600">
+          <span className="rounded bg-background px-2 py-0.5 font-mono text-[11px] text-muted">
             Credentials server-side only
           </span>
         </div>
@@ -326,134 +327,194 @@ export default function TicketingPage() {
         </div>
       )}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Simulations Awaiting Human Approval ({prioritizedApprovals.length})
-            </h2>
-            <p className="text-xs text-slate-500">
-              No institutional ticket is dispatched until leadership reviews assumptions and confirms operational verification. Infeasible, unverified, and fixture simulations are blocked.
-            </p>
-          </div>
+      <section className="space-y-4 rounded-xl border border-border bg-surface p-5">
+        <div>
+          <h2 className="text-base font-semibold text-foreground">
+            Verified Solutions Ready for Human Approval ({readyToApproveSims.length})
+          </h2>
+          <p className="text-xs text-muted">
+            Explicit leadership sign-off is required before dispatching any departmental task. Infeasible, unverified, and fixture simulations are blocked.
+          </p>
         </div>
 
-        {prioritizedApprovals.length === 0 ? (
-          <p className="mt-4 rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-600">
-            No newly persisted simulations are awaiting approval. Run and verify a feasible capacity scenario in the{' '}
+        {readyToApproveSims.length === 0 ? (
+          <p className="rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-muted">
+            No operationally verified simulations are awaiting approval right now. Run and verify a feasible scenario in{' '}
             <Link
               to={buildContextLink('/simulator')}
-              className="font-medium text-teal-700 underline"
+              className="font-medium text-accent underline"
             >
-              Intervention Simulator
+              Test a Solution
             </Link>{' '}
             to queue an institutional action.
           </p>
         ) : (
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {prioritizedApprovals.map((sim) => {
+          <div className="grid gap-4 md:grid-cols-2">
+            {readyToApproveSims.map((sim) => {
               const isContextMatch = sim.simulation_id === requestedSimId
-              const canApprove =
-                Boolean(sim.feasible) &&
-                Boolean(sim.operationally_verified) &&
-                !sim.already_approved &&
-                !sim.is_fixture
-
               return (
                 <div
                   key={sim.simulation_id}
-                  className={`flex flex-col justify-between rounded-lg border p-4 ${
+                  className={`flex flex-col justify-between rounded-xl border p-4 ${
                     isContextMatch
-                      ? 'border-teal-500 bg-teal-50/30 ring-1 ring-teal-500'
-                      : canApprove
-                      ? 'border-slate-200 bg-slate-50/60'
-                      : 'border-rose-200 bg-rose-50/30'
+                      ? 'border-accent bg-accent/5 ring-1 ring-accent'
+                      : 'border-border bg-background/40'
                   }`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded bg-teal-100 px-2 py-0.5 font-mono font-semibold text-teal-900">
-                        {sim.simulation_id}
-                      </span>
-                      <span className="rounded bg-slate-200 px-2 py-0.5 font-mono text-slate-700">
-                        Finding {sim.finding_id}
-                      </span>
-                      <span className="rounded bg-slate-200 px-2 py-0.5 font-mono text-slate-700">
-                        Dept {sim.department_id}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-success">
+                        Operationally Verified
                       </span>
                       {isContextMatch && (
-                        <span className="rounded bg-teal-700 px-2 py-0.5 font-medium text-white">
+                        <span className="rounded bg-accent px-2 py-0.5 text-xs font-medium text-white">
                           Selected in Simulator
                         </span>
                       )}
-                      {canApprove ? (
-                        <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
-                          Operationally Verified
-                        </span>
-                      ) : !sim.operationally_verified ? (
-                        <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">
-                          Unverified
-                        </span>
-                      ) : (
-                        <span className="rounded bg-rose-100 px-2 py-0.5 font-semibold text-rose-800">
-                          Infeasible
-                        </span>
-                      )}
                     </div>
-                    <h3 className="mt-2 text-sm font-semibold capitalize text-slate-900">
+
+                    <h3 className="mt-2.5 text-base font-semibold capitalize text-foreground">
                       {sim.strategy.replace(/_/g, ' ')}
                       {sim.scenario ? ` · ${sim.scenario.replace(/_/g, ' ')}` : ''}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-600">
-                      Projected capacity:{' '}
-                      <strong>{sim.projected_weekly_capacity} slots/wk</strong> ·
-                      Projected wait proxy:{' '}
-                      <strong>{sim.projected_wait_days ?? 'N/A'} days</strong> ·
-                      Cost: <span className="capitalize">{sim.estimated_cost}</span>
+                    <p className="mt-1 text-xs text-muted">
+                      Department: <strong className="text-foreground">{sim.department_id}</strong> · Target finding:{' '}
+                      <strong className="text-foreground">{sim.finding_id}</strong> · Ref:{' '}
+                      <span className="font-mono">{sim.simulation_id}</span>
                     </p>
-                    {sim.assumptions?.length > 0 && (
-                      <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-slate-500">
-                        {sim.assumptions.map((a, idx) => (
-                          <li key={idx}>{a}</li>
-                        ))}
-                      </ul>
-                    )}
+
+                    <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-border bg-surface p-2.5 text-xs">
+                      <div>
+                        <p className="text-muted">Capacity</p>
+                        <p className="font-semibold text-foreground tabular-nums">
+                          {sim.projected_weekly_capacity}/wk
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted">Wait proxy</p>
+                        <p className="font-semibold text-foreground tabular-nums">
+                          {sim.projected_wait_days ?? 'N/A'}d
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted">Cost tier</p>
+                        <p className="font-semibold capitalize text-foreground">
+                          {sim.estimated_cost}
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="mt-4 flex justify-end">
-                    {canApprove ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedSim(sim)
-                          setAssignedOwner(`${sim.department_id} Services Lead`)
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-teal-800"
-                      >
-                        <ShieldCheck className="h-4 w-4" />
-                        <span>Review &amp; Approve Task</span>
-                      </button>
-                    ) : !sim.operationally_verified ? (
-                      <Link
-                        to={buildContextLink('/simulator', {
-                          finding_id: sim.finding_id,
-                          department_id: sim.department_id,
-                          simulation_id: sim.simulation_id,
-                        })}
-                        className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100"
-                      >
-                        Verify in Simulator First
-                      </Link>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700">
-                        Infeasible · Cannot Approve
-                      </span>
-                    )}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] text-muted">
+                      Requires department lead sign-off
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedSim(sim)
+                        setAssignedOwner(`${sim.department_id} Services Lead`)
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
+                    >
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      <span>Review &amp; Approve Task</span>
+                    </button>
                   </div>
                 </div>
               )
             })}
           </div>
+        )}
+
+        {otherDraftOrBlockedSims.length > 0 && (
+          <details
+            open={readyToApproveSims.length === 0}
+            className="rounded-xl border border-border bg-background/40 p-4"
+          >
+            <summary className="cursor-pointer text-xs font-semibold text-foreground">
+              Unverified drafts &amp; blocked scenarios ({otherDraftOrBlockedSims.length})
+            </summary>
+            <p className="mt-1 text-xs text-muted">
+              Draft scenarios need operational verification in Test a Solution; over-budget or uncosted scenarios remain blocked.
+            </p>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">
+              {otherDraftOrBlockedSims.map((sim) => {
+                const isBlocked =
+                  Boolean(sim.operationally_verified) ||
+                  sim.within_budget === false ||
+                  Boolean(sim.recovery_cost_unknown)
+                return (
+                  <div
+                    key={sim.simulation_id}
+                    className={`flex flex-col justify-between rounded-xl border p-3.5 text-xs ${
+                      isBlocked
+                        ? 'border-red-200 bg-red-50/40'
+                        : 'border-border bg-surface'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span
+                          className={`rounded-md px-2 py-0.5 font-medium ${
+                            isBlocked
+                              ? 'bg-red-50 text-danger'
+                              : 'bg-amber-50 text-warning'
+                          }`}
+                        >
+                          {isBlocked ? 'Blocked / Infeasible' : 'Needs Operational Verification'}
+                        </span>
+                        <span className="font-mono text-[11px] text-muted">
+                          {sim.simulation_id}
+                        </span>
+                      </div>
+                      <p className="mt-2 font-semibold capitalize text-foreground">
+                        {sim.strategy.replace(/_/g, ' ')}
+                        {sim.scenario ? ` · ${sim.scenario.replace(/_/g, ' ')}` : ''}
+                      </p>
+                      <p className="mt-1 text-muted">
+                        {sim.department_id} · {sim.finding_id} · {sim.projected_weekly_capacity} slots/wk ·{' '}
+                        <span className="capitalize">{sim.estimated_cost}</span> cost
+                      </p>
+                    </div>
+                    <div className="mt-3 flex justify-end">
+                      {!sim.operationally_verified &&
+                      sim.within_budget !== false &&
+                      !sim.recovery_cost_unknown ? (
+                        <Link
+                          to={buildContextLink('/simulator', {
+                            finding_id: sim.finding_id,
+                            department_id: sim.department_id,
+                            simulation_id: sim.simulation_id,
+                          })}
+                          className="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium text-foreground hover:bg-background"
+                        >
+                          Verify in Simulator First
+                        </Link>
+                      ) : (
+                        <span className="font-medium text-danger">
+                          Infeasible · Cannot Approve
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </details>
+        )}
+
+        {prioritizedApprovals.length > 0 && prioritizedApprovals[0].assumptions?.length > 0 && (
+          <details className="text-xs text-muted">
+            <summary className="cursor-pointer font-medium text-foreground">
+              View shared approval &amp; verification prerequisites ({prioritizedApprovals[0].assumptions.length})
+            </summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {prioritizedApprovals[0].assumptions.map((a, idx) => (
+                <li key={idx}>{a}</li>
+              ))}
+            </ul>
+          </details>
         )}
       </section>
 
@@ -530,18 +591,18 @@ export default function TicketingPage() {
         </div>
       )}
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="min-w-0 rounded-xl border border-border bg-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-foreground">
               Dispatched Institutional Tasks ({filteredTasks.length})
             </h2>
-            <p className="text-xs text-slate-500">
-              Marking a task completed records execution only—observed wellbeing recovery must be verified separately in Demand Recovery.
+            <p className="text-xs text-muted">
+              Marking a task completed records execution only—observed wellbeing recovery must be verified separately in Track Results.
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {(['all', 'pending', 'in_progress', 'completed', 'cancelled'] as const).map(
               (st) => (
                 <button
@@ -605,9 +666,9 @@ export default function TicketingPage() {
                     </td>
 
                     <td className="py-3 pr-3">
-                      <div className="inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-1 font-mono text-xs text-slate-700">
-                        <Layers className="h-3.5 w-3.5 text-slate-500" />
-                        <span>
+                      <div className="inline-flex flex-wrap items-center gap-1 rounded bg-slate-100 px-2 py-1 font-mono text-xs text-slate-700">
+                        <Layers className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
+                        <span className="break-all">
                           {task.finding_id} → {task.simulation_id} → {task.intervention_id}
                         </span>
                       </div>

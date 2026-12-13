@@ -56,15 +56,41 @@ export function DemandWorkspace({
         aria-label="Demand exploration views"
         className="flex flex-wrap gap-2 border-b border-border pb-3"
       >
-        {DEMAND_TABS.map((tab) => {
+        {DEMAND_TABS.map((tab, idx) => {
           const active = activeTab === tab.id
           return (
             <button
               key={tab.id}
+              id={`demand-tab-${tab.id}`}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls="demand-tabpanel"
+              tabIndex={active ? 0 : -1}
               onClick={() => onSelectTab(tab.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') {
+                  e.preventDefault()
+                  const nextTab = DEMAND_TABS[(idx + 1) % DEMAND_TABS.length]
+                  onSelectTab(nextTab.id)
+                  document.getElementById(`demand-tab-${nextTab.id}`)?.focus()
+                } else if (e.key === 'ArrowLeft') {
+                  e.preventDefault()
+                  const prevTab =
+                    DEMAND_TABS[(idx - 1 + DEMAND_TABS.length) % DEMAND_TABS.length]
+                  onSelectTab(prevTab.id)
+                  document.getElementById(`demand-tab-${prevTab.id}`)?.focus()
+                } else if (e.key === 'Home') {
+                  e.preventDefault()
+                  onSelectTab(DEMAND_TABS[0].id)
+                  document.getElementById(`demand-tab-${DEMAND_TABS[0].id}`)?.focus()
+                } else if (e.key === 'End') {
+                  e.preventDefault()
+                  const last = DEMAND_TABS[DEMAND_TABS.length - 1]
+                  onSelectTab(last.id)
+                  document.getElementById(`demand-tab-${last.id}`)?.focus()
+                }
+              }}
               className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors motion-reduce:transition-none ${
                 active
                   ? 'bg-primary text-white'
@@ -77,20 +103,26 @@ export function DemandWorkspace({
         })}
       </div>
 
-      {activeTab === 'trend' && (
-        <LensInvestigationPanel
-          data={data}
-          lens="demand"
-          selectedDepartmentId={departmentId}
-          onSelectDepartment={onSelectDepartment}
-        />
-      )}
+      <div
+        id="demand-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`demand-tab-${activeTab}`}
+      >
+        {activeTab === 'trend' && (
+          <LensInvestigationPanel
+            data={data}
+            lens="demand"
+            selectedDepartmentId={departmentId}
+            onSelectDepartment={onSelectDepartment}
+          />
+        )}
 
-      {activeTab === 'iceberg' && <DemandIceberg data={data} />}
+        {activeTab === 'iceberg' && <DemandIceberg data={data} />}
 
-      {activeTab === 'coverage' && <ServiceCoveragePanel data={data} />}
+        {activeTab === 'coverage' && <ServiceCoveragePanel data={data} />}
 
-      {activeTab === 'metrics' && <CoreMetricsStrip data={data} />}
+        {activeTab === 'metrics' && <CoreMetricsStrip data={data} />}
+      </div>
     </div>
   )
 }

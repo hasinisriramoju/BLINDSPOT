@@ -26,40 +26,40 @@ export default function WorkloadChart({
     {
       name: "Productive",
       value: effort.productive_hours,
-      color: "#0d9488"
+      color: "#168575"
     },
     {
       name: "Administrative",
       value: effort.administrative_hours,
-      color: "#f59e0b"
+      color: "#B45309"
     },
     {
       name: "Other",
       value: effort.other_hours,
-      color: "#2563eb"
+      color: "#487A9B"
     },
     {
       name: "Unavailable",
       value: effort.unavailable_hours,
-      color: "#94a3b8"
+      color: "#94A3B8"
     }
   ];
 
   return (
 
-    <div className="space-y-6">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-xl border border-border bg-surface p-5">
 
-        <h2 className="text-lg font-semibold">
+        <h2 className="text-base font-semibold text-foreground">
           Staff Workload Distribution
         </h2>
 
-        <p className="text-sm text-slate-500 mb-4">
-          Latest complete reporting week
+        <p className="mt-0.5 mb-4 text-xs text-muted">
+          Latest complete reporting week (hours per week)
         </p>
 
-        <ResponsiveContainer width="100%" height={280}>
+        <ResponsiveContainer width="100%" height={250}>
 
           <PieChart>
 
@@ -67,9 +67,10 @@ export default function WorkloadChart({
               data={distribution}
               dataKey="value"
               nameKey="name"
-              innerRadius={65}
-              outerRadius={100}
+              innerRadius={58}
+              outerRadius={90}
               paddingAngle={3}
+              isAnimationActive={false}
             >
 
               {distribution.map((item) => (
@@ -84,21 +85,21 @@ export default function WorkloadChart({
             </Pie>
 
             <Tooltip />
-            <Legend />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
 
           </PieChart>
 
         </ResponsiveContainer>
 
-        <div className="grid grid-cols-2 gap-4 mt-4">
+        <div className="mt-4 grid grid-cols-2 gap-3">
 
-          <div className="rounded-lg bg-teal-50 p-4">
+          <div className="rounded-lg border border-border bg-background/60 p-3">
 
-            <p className="text-sm text-slate-600">
+            <p className="text-xs text-muted">
               Productive share
             </p>
 
-            <p className="text-2xl font-semibold text-teal-700">
+            <p className="mt-0.5 text-xl font-semibold text-accent tabular-nums">
 
               {effort.productive_percentage === null
                 ? "Unknown"
@@ -108,13 +109,13 @@ export default function WorkloadChart({
 
           </div>
 
-          <div className="rounded-lg bg-amber-50 p-4">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3">
 
-            <p className="text-sm text-slate-600">
+            <p className="text-xs text-muted">
               Administrative share
             </p>
 
-            <p className="text-2xl font-semibold text-amber-700">
+            <p className="mt-0.5 text-xl font-semibold text-warning tabular-nums">
 
               {effort.administrative_percentage === null
                 ? "Unknown"
@@ -128,54 +129,63 @@ export default function WorkloadChart({
 
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-xl border border-border bg-surface p-5">
 
-        <h2 className="text-lg font-semibold mb-4">
+        <h2 className="text-base font-semibold text-foreground">
           Weekly Workload Trend
         </h2>
 
-        <ResponsiveContainer width="100%" height={320}>
+        <p className="mt-0.5 mb-4 text-xs text-muted">
+          Staff hours by week ({effort.department_id})
+        </p>
+
+        <ResponsiveContainer width="100%" height={290}>
 
           <BarChart data={effort.workload_trend}>
 
-            <CartesianGrid strokeDasharray="3 3" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
 
             <XAxis
               dataKey="week_start"
+              tick={{ fontSize: 12, fill: "#64748B" }}
               tickFormatter={(value) => value.slice(5)}
             />
 
-            <YAxis />
+            <YAxis tick={{ fontSize: 12, fill: "#64748B" }} />
 
             <Tooltip />
-            <Legend />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
 
             <Bar
               dataKey="productive_hours"
               name="Productive"
               stackId="workload"
-              fill="#0d9488"
+              fill="#168575"
+              isAnimationActive={false}
             />
 
             <Bar
               dataKey="administrative_hours"
               name="Administrative"
               stackId="workload"
-              fill="#f59e0b"
+              fill="#B45309"
+              isAnimationActive={false}
             />
 
             <Bar
               dataKey="other_hours"
               name="Other"
               stackId="workload"
-              fill="#2563eb"
+              fill="#487A9B"
+              isAnimationActive={false}
             />
 
             <Bar
               dataKey="unavailable_hours"
               name="Unavailable"
               stackId="workload"
-              fill="#94a3b8"
+              fill="#94A3B8"
+              isAnimationActive={false}
             />
 
           </BarChart>

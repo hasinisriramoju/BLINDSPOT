@@ -20,18 +20,17 @@ export default function DepartmentNetwork({
 }: Props) {
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
+    <div className="rounded-xl border border-border bg-surface p-5">
 
-      <h2 className="text-lg font-semibold">
-        Department Explorer
+      <h2 className="text-base font-semibold text-foreground">
+        All 12 University Departments
       </h2>
 
-      <p className="text-sm text-slate-500 mt-1 mb-5">
-        Select a department to investigate its workload
-        and available service capacity.
+      <p className="mt-1 mb-4 text-xs text-muted">
+        Detailed workload records exist for D001 Counselling Services; D002–D012 show synthetic baseline capacity assumptions.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
         {departments.map((department) => {
 
@@ -42,56 +41,51 @@ export default function DepartmentNetwork({
 
           const selected =
             department.id === selectedId;
+          const isDetailed = department.id === "D001";
 
           return (
 
             <button
               key={department.id}
+              type="button"
               onClick={() => onSelect(department.id)}
               aria-pressed={selected}
-              className={`rounded-xl border p-4 text-left
-                transition-colors ${
-                  selected
-                    ? "border-teal-600 bg-teal-50"
-                    : "border-slate-200 hover:bg-slate-50"
-                }`}
+              className={`rounded-xl border p-3.5 text-left transition-colors ${
+                selected
+                  ? "border-accent bg-accent/5 ring-1 ring-accent"
+                  : "border-border bg-surface hover:bg-background"
+              }`}
             >
 
-              <Building2
-                size={20}
-                className={
-                  selected
-                    ? "text-teal-700"
-                    : "text-slate-500"
-                }
-              />
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted">
+                  <Building2
+                    size={14}
+                    className={selected ? "text-accent" : "text-muted"}
+                  />
+                  {department.id}
+                </span>
+                <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  {isDetailed ? "Detailed" : "Placeholder"}
+                </span>
+              </div>
 
-              <p className="font-semibold text-sm mt-3">
+              <p className="mt-2 truncate text-sm font-semibold text-foreground">
                 {department.name}
               </p>
 
-              <p className="text-xs text-slate-500 mt-1">
-                {department.id}
-              </p>
-
-              <div className="flex justify-between mt-3 text-xs">
-
+              <div className="mt-2.5 flex justify-between text-xs text-muted">
                 <span>Weekly capacity</span>
-
-                <strong>
+                <strong className="text-foreground tabular-nums">
                   {effort?.weekly_capacity ?? "Unknown"}
                 </strong>
-
               </div>
 
-              <div className="flex justify-between mt-2 text-xs">
-
+              <div className="mt-1 flex justify-between text-xs text-muted">
                 <span>Admin hours</span>
-
-                <strong>
+                <strong className="text-foreground tabular-nums">
                   {effort?.administrative_hours ?? "Unknown"}
                 </strong>
-
               </div>
 
             </button>

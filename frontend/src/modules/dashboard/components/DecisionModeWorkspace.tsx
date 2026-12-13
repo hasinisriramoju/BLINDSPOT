@@ -125,7 +125,7 @@ export function DecisionModeWorkspace({
   onInspectEvidence,
   onExit,
 }: DecisionModeWorkspaceProps) {
-  const { context, updateDecisionContext } = useDecisionContext()
+  const { context, markStageReviewed, updateDecisionContext } = useDecisionContext()
   const activeFinding = finding ?? data.priority_findings[0] ?? null
   const activeFindingId = activeFinding?.id ?? ''
   const activeDept = activeFinding?.affected_department_ids[0] ?? departmentId
@@ -134,6 +134,7 @@ export function DecisionModeWorkspace({
   const [liveTasks, setLiveTasks] = useState<InstitutionalTaskItem[]>([])
   const [liveOutcomes, setLiveOutcomes] = useState<RecoveryOutcomeItem[]>([])
   const [accessMetrics, setAccessMetrics] = useState<DecisionAccessMetrics | null>(null)
+  const [loadedDept, setLoadedDept] = useState<string | null>(null)
   const [syncError, setSyncError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -156,6 +157,7 @@ export function DecisionModeWorkspace({
       else anyFailure = true
       if (metricsRes.status === 'fulfilled') setAccessMetrics(metricsRes.value.data)
       else anyFailure = true
+      setLoadedDept(activeDept)
       setSyncError(
         anyFailure
           ? 'Some module workflow endpoints could not be refreshed; displaying available state.'
@@ -166,6 +168,7 @@ export function DecisionModeWorkspace({
       cancelled = true
     }
   }, [activeDept])
+  const workflowsLoaded = loadedDept === activeDept
 
   const linkedSimulations = liveSimulations.filter(
     (s) => s.finding_id === activeFindingId && s.department_id === activeDept
@@ -177,46 +180,54 @@ export function DecisionModeWorkspace({
     (o) => o.finding_id === activeFindingId && o.department_id === activeDept
   )
 
-  const selectedSim =
-    linkedSimulations.find((s) => s.simulation_id === context.simulation_id) ??
-    linkedSimulations.find((s) => s.operationally_verified && s.feasible) ??
-    linkedSimulations[0] ??
-    null
-  const selectedTask =
-    linkedTasks.find((t) => t.task_id === context.task_id) ??
-    linkedTasks[0] ??
-    null
-  const selectedOutcome =
-    linkedOutcomes.find((o) => o.outcome_id === context.outcome_id) ??
-    linkedOutcomes[0] ??
-    null
+  const selectedSim = context.simulation_id
+    ? linkedSimulations.find((s) => s.simulation_id === context.simulation_id) ?? null
+    : null
+  const selectedTask = context.task_id
+    ? linkedTasks.find((t) => t.task_id === context.task_id) ?? null
+    : selectedSim
+    ? linkedTasks.find((t) => t.simulation_id === selectedSim.simulation_id) ?? null
+    : null
+  const selectedOutcome = context.outcome_id
+    ? linkedOutcomes.find((o) => o.outcome_id === context.outcome_id) ?? null
+    : selectedTask
+    ? linkedOutcomes.find((o) => o.task_id === selectedTask.task_id) ?? null
+    : null
 
+  // Validate restored downstream identifiers against current finding & department; clear stale IDs
   useEffect(() => {
-    if (!activeFindingId) return
-    const nextSim = selectedSim?.simulation_id ?? null
-    const nextTask = selectedTask?.task_id ?? null
-    const nextInv = selectedTask?.intervention_id ?? selectedOutcome?.intervention_id ?? null
-    const nextOut = selectedOutcome?.outcome_id ?? null
-    if (
-      (nextSim && !context.simulation_id) ||
-      (nextTask && !context.task_id) ||
-      (nextInv && !context.intervention_id) ||
-      (nextOut && !context.outcome_id)
-    ) {
+    if (!workflowsLoaded || !activeFindingId || syncError) return
+    const invalidSim = Boolean(
+      context.simulation_id &&
+        !linkedSimulations.some((s) => s.simulation_id === context.simulation_id)
+    )
+    const invalidTask = Boolean(
+      context.task_id &&
+        !linkedTasks.some((t) => t.task_id === context.task_id)
+    )
+    const invalidOutcome = Boolean(
+      context.outcome_id &&
+        !linkedOutcomes.some((o) => o.outcome_id === context.outcome_id)
+    )
+
+    if (invalidSim || invalidTask || invalidOutcome) {
       updateDecisionContext({
-        simulation_id: context.simulation_id ?? nextSim,
-        strategy: context.strategy ?? selectedSim?.strategy ?? null,
-        scenario: context.scenario ?? selectedSim?.scenario ?? null,
-        task_id: context.task_id ?? nextTask,
-        intervention_id: context.intervention_id ?? nextInv,
-        outcome_id: context.outcome_id ?? nextOut,
+        simulation_id: invalidSim ? null : context.simulation_id,
+        strategy: invalidSim ? null : context.strategy,
+        scenario: invalidSim ? null : context.scenario,
+        task_id: invalidTask || invalidSim ? null : context.task_id,
+        intervention_id:
+          invalidTask || invalidSim ? null : context.intervention_id,
+        outcome_id: invalidOutcome || invalidSim ? null : context.outcome_id,
       })
     }
   }, [
+    workflowsLoaded,
+    syncError,
     activeFindingId,
-    selectedSim,
-    selectedTask,
-    selectedOutcome,
+    linkedSimulations,
+    linkedTasks,
+    linkedOutcomes,
     context.simulation_id,
     context.task_id,
     context.intervention_id,
@@ -229,16 +240,20 @@ export function DecisionModeWorkspace({
   const deptSummary = data.department_summaries.find(
     (d) => d.department_id === activeDept
   )
-  const verifiedFeasibleSim = linkedSimulations.some(
-    (s) => Boolean(s.operationally_verified) && Boolean(s.feasible)
+  const verifiedFeasibleSim = Boolean(
+    selectedSim && selectedSim.operationally_verified && selectedSim.feasible
   )
   const stageCompletion: Record<DecisionStage, boolean> = {
-    discover: Boolean(activeFinding),
-    validate: Boolean(activeFinding && activeFinding.evidence_ids.length > 0 && accessMetrics),
-    understand: Boolean(deptSummary && deptSummary.weekly_capacity !== null),
+    discover: Boolean(activeFinding && context.reviewed_stages?.discover),
+    validate: Boolean(
+      activeFinding && accessMetrics && context.reviewed_stages?.validate
+    ),
+    understand: Boolean(deptSummary && context.reviewed_stages?.understand),
     simulate: verifiedFeasibleSim,
-    approve: linkedTasks.length > 0,
-    verify: linkedOutcomes.some((o) => o.verification_status === 'improved'),
+    approve: Boolean(selectedTask),
+    verify: Boolean(
+      selectedOutcome && selectedOutcome.verification_status === 'improved'
+    ),
   }
 
   const ctxParams = {
@@ -300,7 +315,11 @@ export function DecisionModeWorkspace({
             {activeFinding && (
               <Button
                 variant="secondary"
-                onClick={() => onInspectEvidence(activeFinding.id)}
+                onClick={() => {
+                  markStageReviewed('discover')
+                  if (stage === 'validate') markStageReviewed('validate')
+                  onInspectEvidence(activeFinding.id)
+                }}
               >
                 <Search className="h-3.5 w-3.5" aria-hidden="true" />
                 View Supporting Evidence
@@ -437,6 +456,21 @@ export function DecisionModeWorkspace({
                   </div>
                 ))}
               </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+                <span className="text-muted">
+                  Confirm scope review or inspect supporting evidence before moving to validation.
+                </span>
+                <Button
+                  variant="secondary"
+                  onClick={() => markStageReviewed('discover')}
+                  disabled={Boolean(context.reviewed_stages?.discover)}
+                >
+                  {context.reviewed_stages?.discover
+                    ? 'Issue scope confirmed'
+                    : 'Confirm issue scope reviewed'}
+                </Button>
+              </div>
             </Card>
           )}
 
@@ -455,17 +489,25 @@ export function DecisionModeWorkspace({
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <ActionLink to={buildModuleContextLink('/listening', ctxParams)} variant="button">
+                  <ActionLink
+                    to={buildModuleContextLink('/listening', ctxParams)}
+                    variant="button"
+                    onClick={() => markStageReviewed('validate')}
+                  >
                     Review Student Feedback
                   </ActionLink>
-                  <ActionLink to={buildModuleContextLink('/demand', ctxParams)} variant="button">
-                    Explore Overlooked Demand
+                  <ActionLink
+                    to={buildModuleContextLink('/demand', ctxParams)}
+                    variant="button"
+                    onClick={() => markStageReviewed('validate')}
+                  >
+                    Open Hidden Student Needs
                   </ActionLink>
                 </div>
               </div>
 
               <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                <strong>Overlooked demand:</strong> Student support needs that may not be fully represented in formal referrals.
+                <strong>Important distinction:</strong> Booking attempts and anonymous reports are measured in different units and may reflect repeat contacts—never treat them as unique student headcounts.
               </p>
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs">
@@ -483,11 +525,11 @@ export function DecisionModeWorkspace({
                 <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
                   <EvidenceStatus status="possible" confidence="moderate" />
                   <p className="pt-1 font-semibold text-foreground">
-                    Possible friction &amp; separate voluntary signals
+                    Possible access friction &amp; separate voluntary reports
                   </p>
                   <p className="text-muted">
                     {data.demand_summary.abandoned_booking_attempts} abandoned attempts (possible access friction, not confirmed unmet demand) and{' '}
-                    {data.demand_summary.anonymous_reports} anonymous submissions (not unique students; never summed).
+                    {data.demand_summary.anonymous_reports} anonymous reports (never summed with bookings).
                   </p>
                 </div>
 
@@ -502,21 +544,46 @@ export function DecisionModeWorkspace({
                 <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
                   <EvidenceStatus status="unknown" />
                   <p className="pt-1 font-semibold text-foreground">
-                    Cohort coverage rates &amp; what remains Unknown
+                    Completely unknown student demand
                   </p>
-                  {accessMetrics?.coverage ? (
-                    <p className="text-muted">
-                      Voluntary cohort (n={accessMetrics.coverage.cohort_reporting_need} reporting need):{' '}
-                      <strong>TSC {accessMetrics.coverage.tsc_pct ?? 'N/A'}%</strong> ·{' '}
-                      <strong>UDR {accessMetrics.coverage.udr_pct ?? 'N/A'}%</strong> ·{' '}
-                      <strong>UDM {accessMetrics.coverage.udm_pct ?? 'N/A'}%</strong>. Not a university-wide rate; silent, unobserved need remains Unknown.
-                    </p>
-                  ) : (
-                    <p className="text-muted">
-                      Silent, unobserved student need remains Unknown. Cohort coverage percentages are N/A where survey subgroup counts are missing or suppressed (&lt; 10).
-                    </p>
-                  )}
+                  <p className="text-muted">
+                    <strong>Unknown.</strong> Students who never book, report feedback, or answer surveys cannot be measured. Silence is never estimated or treated as zero demand.
+                  </p>
                 </div>
+              </div>
+
+              <div className="rounded-xl border border-border bg-surface p-4 text-xs space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                      Self-reported voluntary survey
+                    </span>
+                    <span className="font-semibold text-foreground">
+                      Survey Cohort Access Breakdown
+                    </span>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    onClick={() => markStageReviewed('validate')}
+                    disabled={Boolean(context.reviewed_stages?.validate)}
+                  >
+                    {context.reviewed_stages?.validate
+                      ? 'Evidence limits confirmed'
+                      : 'Confirm evidence limits reviewed'}
+                  </Button>
+                </div>
+                {accessMetrics?.coverage ? (
+                  <p className="text-muted">
+                    Among the <strong>{accessMetrics.coverage.cohort_reporting_need}</strong> respondents who reported needing support:{' '}
+                    <strong>{accessMetrics.coverage.tsc_pct ?? 'N/A'}% received support</strong> (True Service Coverage),{' '}
+                    <strong>{accessMetrics.coverage.udr_pct ?? 'N/A'}% did not formally request it</strong> (Unreported Demand Rate), and{' '}
+                    <strong>{accessMetrics.coverage.udm_pct ?? 'N/A'}% reported unmet need</strong> (Unmet Demand Metric). Voluntary survey percentages describe respondents only, not the wider university.
+                  </p>
+                ) : (
+                  <p className="text-muted">
+                    Voluntary survey cohort coverage metrics are not available or are suppressed (&lt; 10 privacy safeguard) for this selection.
+                  </p>
+                )}
               </div>
 
               {!accessMetrics && (
@@ -550,14 +617,32 @@ export function DecisionModeWorkspace({
                 data={data}
                 lens="fragmentation"
                 selectedDepartmentId={departmentId}
-                onSelectDepartment={onSelectDepartment}
+                findingId={activeFindingId}
+                hideModuleLink
+                onSelectDepartment={(dept) => {
+                  markStageReviewed('understand')
+                  onSelectDepartment(dept)
+                }}
               />
 
               <HumanEffortOverview data={data} />
 
-              <div className="flex justify-end">
-                <ActionLink to={buildModuleContextLink('/human-effort', ctxParams)} variant="button">
-                  Open Human Effort Intelligence ({activeDept})
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => markStageReviewed('understand')}
+                  disabled={Boolean(context.reviewed_stages?.understand)}
+                >
+                  {context.reviewed_stages?.understand
+                    ? 'Operational causes confirmed'
+                    : 'Confirm operational causes reviewed'}
+                </Button>
+                <ActionLink
+                  to={buildModuleContextLink('/human-effort', ctxParams)}
+                  variant="button"
+                  onClick={() => markStageReviewed('understand')}
+                >
+                  Open Staff Workload ({activeDept})
                 </ActionLink>
               </div>
             </div>
@@ -578,7 +663,7 @@ export function DecisionModeWorkspace({
                   </p>
                 </div>
                 <ActionLink to={buildModuleContextLink('/simulator', ctxParams)} variant="button">
-                  Open Solution Simulator
+                  Test a Solution
                 </ActionLink>
               </div>
 
@@ -586,54 +671,93 @@ export function DecisionModeWorkspace({
                 <strong>Projected outcome:</strong> An estimated result of a proposed change based on stated assumptions, not a measured improvement.
               </p>
 
-              {linkedSimulations.length > 0 ? (
-                <div className="space-y-2">
-                  {linkedSimulations.map((sim, i) => (
-                    <div
-                      key={sim.simulation_id || i}
-                      className="rounded-xl border border-border bg-background/50 p-4 text-xs space-y-1.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono font-semibold text-foreground">
-                          {sim.simulation_id} · {sim.strategy.replaceAll('_', ' ')}
-                          {sim.scenario ? ` (${sim.scenario.replaceAll('_', ' ')})` : ''}
-                        </span>
-                        <StatusIndicator
-                          label={
-                            sim.operationally_verified && sim.feasible
-                              ? 'Verified & Feasible'
-                              : sim.recovery_cost_unknown
-                              ? 'Unknown recovery cost (not approvable)'
-                              : sim.within_budget === false
-                              ? 'Over budget (Infeasible)'
-                              : 'Saved · Operational verification required'
-                          }
-                          tone={
-                            sim.operationally_verified && sim.feasible
-                              ? 'success'
-                              : sim.within_budget === false || sim.recovery_cost_unknown
-                              ? 'danger'
-                              : 'warning'
-                          }
-                        />
-                      </div>
-                      <p className="text-muted">
-                        Projected weekly capacity: {sim.projected_weekly_capacity} slots · Projected wait proxy:{' '}
-                        {sim.projected_wait_days ?? 'Unknown'} days
-                        {typeof sim.projected_backlog === 'number'
-                          ? ` · Projected backlog: ${sim.projected_backlog}`
-                          : ''}
+              {selectedSim ? (
+                <div className="rounded-xl border border-accent/40 bg-accent/5 p-4 text-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-accent">
+                        Selected for this decision journey
+                      </span>
+                      <p className="mt-0.5 text-sm font-semibold capitalize text-foreground">
+                        {selectedSim.strategy.replaceAll('_', ' ')}
+                        {selectedSim.scenario ? ` · ${selectedSim.scenario.replaceAll('_', ' ')}` : ''}
+                      </p>
+                      <p className="font-mono text-[11px] text-muted">
+                        Ref: {selectedSim.simulation_id}
                       </p>
                     </div>
-                  ))}
+                    <StatusIndicator
+                      label={
+                        selectedSim.operationally_verified && selectedSim.feasible
+                          ? 'Verified & Ready to Approve'
+                          : selectedSim.recovery_cost_unknown
+                          ? 'Unknown recovery cost (not approvable)'
+                          : selectedSim.within_budget === false
+                          ? 'Over budget (Infeasible)'
+                          : 'Saved · Operational review required'
+                      }
+                      tone={
+                        selectedSim.operationally_verified && selectedSim.feasible
+                          ? 'success'
+                          : selectedSim.within_budget === false || selectedSim.recovery_cost_unknown
+                          ? 'danger'
+                          : 'warning'
+                      }
+                    />
+                  </div>
+                  <p className="text-muted">
+                    Projected capacity: <strong>{selectedSim.projected_weekly_capacity} slots/wk</strong> · Projected wait proxy:{' '}
+                    <strong>{selectedSim.projected_wait_days ?? 'Unknown'} days</strong>
+                    {typeof selectedSim.projected_backlog === 'number'
+                      ? ` · Projected backlog: ${selectedSim.projected_backlog}`
+                      : ''}
+                  </p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <InsufficientEvidenceState
                     compact
-                    title={`No operationally verified simulation saved for ${activeFindingId}`}
-                    description={`Open Solution Simulator for ${activeDept} (${formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')}, ${formatMetricValue(data.primary_metrics.active_waiting_list.value)} active queue) to compare four scenarios, save a candidate, and complete operational verification:`}
+                    title={`No simulation tested in this journey yet`}
+                    description={`Open Test a Solution for ${activeDept} (${formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')}, ${formatMetricValue(data.primary_metrics.active_waiting_list.value)} active queue) to compare four scenarios, save a candidate, and complete operational review.`}
                   />
+                  {linkedSimulations.length > 0 && (
+                    <details className="rounded-xl border border-border bg-surface p-3 text-xs">
+                      <summary className="cursor-pointer font-medium text-foreground">
+                        Previously saved scenarios for {activeFindingId} ({linkedSimulations.length})
+                      </summary>
+                      <div className="mt-2.5 space-y-2">
+                        {linkedSimulations.map((sim, i) => (
+                          <div
+                            key={sim.simulation_id || i}
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/50 p-2.5"
+                          >
+                            <div>
+                              <p className="font-semibold capitalize text-foreground">
+                                {sim.strategy.replaceAll('_', ' ')}
+                                {sim.scenario ? ` · ${sim.scenario.replaceAll('_', ' ')}` : ''}
+                              </p>
+                              <p className="font-mono text-[11px] text-muted">
+                                {sim.simulation_id} · {sim.projected_weekly_capacity} slots/wk ·{' '}
+                                {sim.operationally_verified && sim.feasible ? 'Verified' : 'Unverified / Blocked'}
+                              </p>
+                            </div>
+                            <Button
+                              variant="secondary"
+                              onClick={() =>
+                                updateDecisionContext({
+                                  simulation_id: sim.simulation_id,
+                                  strategy: sim.strategy,
+                                  scenario: sim.scenario,
+                                })
+                              }
+                            >
+                              Use in this journey
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
                     <div className="rounded-lg border border-border p-3">
                       <strong className="text-foreground">1. Continue existing operations</strong>
@@ -672,12 +796,12 @@ export function DecisionModeWorkspace({
                   </p>
                 </div>
                 <ActionLink to={buildModuleContextLink('/ticketing', ctxParams)} variant="button">
-                  Review Pending Decisions &amp; Tasks
+                  Assign an Action
                 </ActionLink>
               </div>
 
               <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                <strong>Accountable action tracking:</strong> Turning an institutional finding into an assigned department task after leadership approval.
+                <strong>Accountable action tracking:</strong> Turning an operationally verified plan into an assigned department task after leadership approval.
               </p>
 
               <div className="flex items-start gap-2.5 rounded-xl border border-border bg-background/60 p-3.5 text-xs text-muted">
@@ -687,40 +811,35 @@ export function DecisionModeWorkspace({
                 </p>
               </div>
 
-              {linkedTasks.length > 0 ? (
+              {selectedTask ? (
                 <div className="space-y-2 text-xs">
-                  {linkedTasks.map((task) => (
-                    <div
-                      key={task.task_id}
-                      className="rounded-xl border border-border p-4 space-y-1.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono font-semibold text-foreground">
-                          {task.task_id} · {task.title}
-                        </span>
-                        <StatusIndicator
-                          label={task.status}
-                          tone={task.status === 'completed' ? 'success' : 'warning'}
-                        />
-                      </div>
-                      <p className="text-muted">
-                        Responsible: {task.assigned_owner || task.department_id} · Due: {task.due_date}
-                        {task.approved_by ? ` · Approved by ${task.approved_by}` : ''}
-                      </p>
-                      <p className="text-muted">
-                        Integration mode: <strong>{task.integration_mode || 'MOCK_SERVICENOW'}</strong>
-                        {task.external_ticket_number
-                          ? ` · External ServiceNow ID: ${task.external_ticket_number}`
-                          : ' (Mock ServiceNow adapter)'}
-                      </p>
+                  <div className="rounded-xl border border-accent/40 bg-accent/5 p-4 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-foreground">
+                        {selectedTask.task_id} · {selectedTask.title}
+                      </span>
+                      <StatusIndicator
+                        label={selectedTask.status}
+                        tone={selectedTask.status === 'completed' ? 'success' : 'warning'}
+                      />
                     </div>
-                  ))}
+                    <p className="text-muted">
+                      Responsible: {selectedTask.assigned_owner || selectedTask.department_id} · Due: {selectedTask.due_date}
+                      {selectedTask.approved_by ? ` · Approved by ${selectedTask.approved_by}` : ''}
+                    </p>
+                    <p className="text-muted">
+                      Integration mode: <strong>{selectedTask.integration_mode || 'MOCK_SERVICENOW'}</strong>
+                      {selectedTask.external_ticket_number
+                        ? ` · Ticket ID: ${selectedTask.external_ticket_number}`
+                        : ' (Mock ServiceNow adapter)'}
+                    </p>
+                  </div>
                 </div>
               ) : (
                 <InsufficientEvidenceState
                   compact
                   title="Awaiting saved simulation & leadership approval"
-                  description="No institutional task is linked to this issue yet. Once a capacity option is simulated and approved by leadership, the assigned department, deadline, and ticket status appear here."
+                  description="No institutional task is assigned for this journey yet. Once a capacity option is simulated, verified, and approved by leadership, the assigned department, deadline, and ticket status appear here."
                 />
               )}
             </Card>
@@ -747,38 +866,35 @@ export function DecisionModeWorkspace({
                 </div>
               </Card>
 
-              {linkedOutcomes.length > 0 && (
+              {selectedOutcome && (
                 <Card className="space-y-2 text-xs">
                   <p className="font-semibold text-foreground">
                     Linked institutional outcome for {activeFindingId}
                   </p>
-                  {linkedOutcomes.map((o) => (
-                    <div
-                      key={o.outcome_id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/50 p-3"
-                    >
-                      <div>
-                        <span className="font-mono font-semibold text-foreground">
-                          {o.outcome_id} → Task {o.task_id} ({o.task_status})
-                        </span>
-                        <p className="mt-0.5 text-muted">
-                          Baseline ({o.before_period}): {o.before_wait_days ?? 'Unknown'}d · Projected:{' '}
-                          {o.projected_wait_days ?? 'Unknown'}d · Observed ({o.after_period}):{' '}
-                          {o.after_wait_days !== null ? `${o.after_wait_days}d` : 'Pending measurement'}
-                        </p>
-                      </div>
-                      <StatusIndicator
-                        label={o.verification_status.replaceAll('_', ' ')}
-                        tone={
-                          o.verification_status === 'improved'
-                            ? 'success'
-                            : o.verification_status === 'worsened'
-                            ? 'danger'
-                            : 'warning'
-                        }
-                      />
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/50 p-3">
+                    <div>
+                      <span className="font-mono font-semibold text-foreground">
+                        {selectedOutcome.outcome_id} → Task {selectedOutcome.task_id} ({selectedOutcome.task_status})
+                      </span>
+                      <p className="mt-0.5 text-muted">
+                        Baseline ({selectedOutcome.before_period}): {selectedOutcome.before_wait_days ?? 'Unknown'}d · Projected:{' '}
+                        {selectedOutcome.projected_wait_days ?? 'Unknown'}d · Observed ({selectedOutcome.after_period}):{' '}
+                        {selectedOutcome.after_wait_days !== null ? `${selectedOutcome.after_wait_days}d` : 'Awaiting post-implementation measurements'}
+                      </p>
                     </div>
-                  ))}
+                    <StatusIndicator
+                      label={selectedOutcome.verification_status.replaceAll('_', ' ')}
+                      tone={
+                        selectedOutcome.verification_status === 'improved'
+                          ? 'success'
+                          : selectedOutcome.verification_status === 'worsened'
+                          ? 'danger'
+                          : selectedOutcome.verification_status === 'pending'
+                          ? 'neutral'
+                          : 'warning'
+                      }
+                    />
+                  </div>
                 </Card>
               )}
 

@@ -6,6 +6,7 @@ import type { DemandFinding } from '../../types'
 import { ActionLink } from '../../components/ui/ActionLink'
 import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
+import { DataModeLabel } from '../../components/ui/DataModeLabel'
 import { PageHeader } from '../../components/ui/PageHeader'
 import type { CategoriesResponse, EvidenceItem } from './types'
 import AccessMetricsSection from './AccessMetricsSection'
@@ -195,8 +196,9 @@ export default function DemandPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Invisible Demand Intelligence"
-        description="Separating what is confirmed, what is possible, what students told us, and what we cannot know."
+        title="Hidden Student Needs"
+        description="Separating confirmed access barriers, possible friction, voluntary feedback, and what remains unknown."
+        badge={<DataModeLabel mode="synthetic" />}
         actions={
           <ActionLink
             to={buildContextLink('/human-effort', {
@@ -206,7 +208,7 @@ export default function DemandPage() {
             })}
             variant="button"
           >
-            Continue to Understand (Human Effort)
+            Continue to Staff Workload
           </ActionLink>
         }
       />
@@ -216,28 +218,32 @@ export default function DemandPage() {
           requestedFinding === finding.finding_id ? 'ring-2 ring-accent' : ''
         }`}
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="neutral">{effectiveFinding}</Badge>
-          <Badge variant="neutral">{finding.department_id}</Badge>
-          <Badge variant="neutral">Synthetic demo data</Badge>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="neutral">{finding.department_id} Counselling</Badge>
+            <Badge variant="neutral">{effectiveFinding}</Badge>
+          </div>
           <Badge variant={CONFIDENCE_VARIANT[finding.confidence]}>
             Confidence: {finding.confidence}
           </Badge>
         </div>
-        <h2 className="text-lg font-semibold">{finding.title}</h2>
+        <h2 className="text-lg font-semibold text-foreground">
+          {c.confirmed_unmet_requests} booking attempts failed due to zero slots, alongside {c.possible_access_friction} other abandoned attempts and {finding.anonymous_reports} voluntary barrier reports.
+        </h2>
         <p className="text-sm text-muted">
-          {finding.visible_referrals} referral events, {finding.abandoned_attempts}{' '}
-          abandoned booking attempts and {finding.anonymous_reports} anonymous
-          reports were recorded in the reporting window (10 Nov to 9 Dec 2026).
-          These are different units and must not be added together or read as
-          unique students.
+          Based on {finding.visible_referrals} referral events (10 Nov – 9 Dec 2026). Operational attempts and voluntary reports measure different signals and are never combined into a single headcount.
         </p>
         {cats.confidence_reasons.length > 0 && (
-          <ul className="list-disc space-y-1 pl-5 text-xs text-muted">
-            {cats.confidence_reasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
+          <details className="text-xs text-muted">
+            <summary className="cursor-pointer font-medium text-foreground">
+              Why confidence is {finding.confidence} ({cats.confidence_reasons.length} note{cats.confidence_reasons.length === 1 ? '' : 's'})
+            </summary>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              {cats.confidence_reasons.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </details>
         )}
       </Card>
 
@@ -281,36 +287,53 @@ export default function DemandPage() {
         </p>
       </section>
 
-      <Card className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="neutral">Self-reported</Badge>
-          <Badge variant="neutral">Live from the feedback form</Badge>
+      {cats.live_submissions.total === 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs text-muted">
+          <span>
+            <strong className="text-foreground">Live feedback form:</strong> 0 new submissions since the reporting window.
+          </span>
+          <ActionLink to="/listening">Open Anonymous Listening</ActionLink>
         </div>
-        <h3 className="text-sm font-medium">
-          New responses since the reporting window
-        </h3>
-        <p className="text-3xl font-semibold tracking-tight">
-          {cats.live_submissions.total !== null
-            ? cats.live_submissions.total
-            : 'Hidden (<10 privacy safeguard)'}
-        </p>
-        <p className="text-xs text-muted">
-          {cats.live_submissions.total === 0
-            ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
-            : 'The category breakdown (and small totals when groups are hidden) is suppressed until groups reach at least 10 responses.'}
-          {' '}These are voluntary, are not included in the figures above, and
-          are never added to the booking counts.
-        </p>
-      </Card>
-
-      <FeedbackSummarySection departmentId={effectiveDept} />
+      ) : (
+        <Card className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="neutral">Self-reported</Badge>
+            <Badge variant="neutral">Live from the feedback form</Badge>
+          </div>
+          <h3 className="text-sm font-medium">
+            New responses since the reporting window
+          </h3>
+          <p className="text-2xl font-semibold tracking-tight tabular-nums">
+            {cats.live_submissions.total !== null
+              ? cats.live_submissions.total
+              : 'Hidden (<10 privacy safeguard)'}
+          </p>
+          <p className="text-xs text-muted">
+            The category breakdown (and small totals when groups are hidden) is suppressed until groups reach at least 10 responses. These are voluntary and are never added to booking counts.
+          </p>
+        </Card>
+      )}
 
       <AccessMetricsSection departmentId={effectiveDept} />
 
-      <section>
-        <h2 className="mb-1 text-sm font-semibold">Evidence behind this finding</h2>
-        <p className="mb-3 text-xs text-muted">
-          Select a row to see its source, reliability, assumptions and limitations.
+      <details className="rounded-xl border border-border bg-surface p-5">
+        <summary className="cursor-pointer text-sm font-semibold text-foreground">
+          Student Feedback Themes &amp; Reported Barriers
+        </summary>
+        <div className="mt-4">
+          <FeedbackSummarySection departmentId={effectiveDept} />
+        </div>
+      </details>
+
+      <details
+        open={Boolean(evidenceParam || manualOpenId !== undefined)}
+        className="rounded-xl border border-border bg-surface p-5"
+      >
+        <summary className="cursor-pointer text-sm font-semibold text-foreground">
+          Supporting Evidence &amp; Source Reliability ({deptEvidence.length})
+        </summary>
+        <p className="mt-1 mb-3 text-xs text-muted">
+          Select a row to inspect source reliability, assumptions, conflicts, and limitations.
         </p>
         <div className="space-y-2">
           {deptEvidence.map((item) => {
@@ -383,7 +406,7 @@ export default function DemandPage() {
             )
           })}
         </div>
-      </section>
+      </details>
     </div>
   )
 }

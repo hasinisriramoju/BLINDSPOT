@@ -187,14 +187,11 @@ export default function RecoverableHours({
           </div>
 
           <button
+            type="button"
             onClick={onOpenSimulator}
-            className="w-full rounded-lg bg-teal-700
-                       text-white px-4 py-3 mt-5
-                       hover:bg-teal-800 font-medium"
+            className="mt-5 w-full rounded-lg bg-accent px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
-
-            Explore Intervention Simulator
-
+            Test Solution in Capacity Simulator
           </button>
 
         </>

@@ -1,3 +1,4 @@
+import type { ReviewableStage } from '@/context/decisionContextObject'
 import type { DecisionStage } from '@/modules/dashboard/hooks/useDashboardData'
 import type { Finding } from '@/types'
 
@@ -9,6 +10,13 @@ export interface ResumeInvestigationRecord {
   startDate: string
   endDate: string
   updatedAt: string
+  simulationId?: string | null
+  interventionId?: string | null
+  taskId?: string | null
+  outcomeId?: string | null
+  strategy?: string | null
+  scenario?: string | null
+  reviewedStages?: Partial<Record<ReviewableStage, boolean>>
 }
 
 const VALID_STAGES = new Set<DecisionStage>([
@@ -69,6 +77,13 @@ export function loadResumeInvestigation(
       startDate: parsed.startDate || '2026-11-10',
       endDate: parsed.endDate || '2026-12-09',
       updatedAt: parsed.updatedAt || '',
+      simulationId: parsed.simulationId ?? null,
+      interventionId: parsed.interventionId ?? null,
+      taskId: parsed.taskId ?? null,
+      outcomeId: parsed.outcomeId ?? null,
+      strategy: parsed.strategy ?? null,
+      scenario: parsed.scenario ?? null,
+      reviewedStages: parsed.reviewedStages ?? {},
     }
   } catch {
     return null

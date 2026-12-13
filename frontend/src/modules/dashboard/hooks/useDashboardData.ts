@@ -86,7 +86,13 @@ export function viewToLens(view: DashboardView): InstitutionalLens {
 export function useDashboardData() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
-  const { setDecisionScope, syncFromSearchParams } = useDecisionContext()
+  const {
+    context,
+    setDecisionScope,
+    startNewJourney,
+    syncFromSearchParams,
+    updateDecisionContext,
+  } = useDecisionContext()
   const scopeUni = user?.university_id || 'UNI001'
   const scopeUser = user?.user_id || 'U-DIR-001'
 
@@ -193,6 +199,13 @@ export function useDashboardData() {
       startDate,
       endDate,
       updatedAt: new Date().toISOString(),
+      simulationId: context.simulation_id,
+      interventionId: context.intervention_id,
+      taskId: context.task_id,
+      outcomeId: context.outcome_id,
+      strategy: context.strategy,
+      scenario: context.scenario,
+      reviewedStages: context.reviewed_stages,
     })
   }, [
     view,
@@ -204,6 +217,13 @@ export function useDashboardData() {
     data,
     scopeUni,
     scopeUser,
+    context.simulation_id,
+    context.intervention_id,
+    context.task_id,
+    context.outcome_id,
+    context.strategy,
+    context.scenario,
+    context.reviewed_stages,
   ])
 
   const savedInvestigation: ResumeInvestigationRecord | null =
@@ -262,15 +282,34 @@ export function useDashboardData() {
       ),
     decisionStage,
     decisionFindingId,
-    openDecisionMode: (findingId: string, stage: DecisionStage = 'discover') =>
+    openDecisionMode: (findingId: string, stage: DecisionStage = 'discover') => {
+      const targetFinding =
+        data?.priority_findings.find((f) => f.id === findingId) ?? null
+      const targetDept =
+        targetFinding?.affected_department_ids[0] ?? departmentId
+      startNewJourney({
+        finding_id: findingId,
+        department_id: targetDept,
+        evidence_ids: targetFinding?.evidence_ids ?? [],
+        start_date: startDate,
+        end_date: endDate,
+      })
       updateParams(
         {
           view: 'decision',
           df: findingId,
+          dept: targetDept,
           stage,
+          simulation_id: null,
+          intervention_id: null,
+          task_id: null,
+          outcome_id: null,
+          strategy: null,
+          scenario: null,
         },
         true
-      ),
+      )
+    },
     setDecisionStage: (stage: DecisionStage, findingId?: string) =>
       updateParams(
         {
@@ -303,6 +342,19 @@ export function useDashboardData() {
     savedInvestigation,
     resumeSavedInvestigation: () => {
       if (!savedInvestigation) return
+      updateDecisionContext({
+        finding_id: savedInvestigation.findingId,
+        department_id: savedInvestigation.departmentId,
+        start_date: savedInvestigation.startDate,
+        end_date: savedInvestigation.endDate,
+        simulation_id: savedInvestigation.simulationId ?? null,
+        intervention_id: savedInvestigation.interventionId ?? null,
+        task_id: savedInvestigation.taskId ?? null,
+        outcome_id: savedInvestigation.outcomeId ?? null,
+        strategy: savedInvestigation.strategy ?? null,
+        scenario: savedInvestigation.scenario ?? null,
+        reviewed_stages: savedInvestigation.reviewedStages ?? {},
+      })
       updateParams(
         {
           view: 'decision',

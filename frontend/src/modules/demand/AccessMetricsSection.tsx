@@ -152,30 +152,29 @@ export default function AccessMetricsSection({
       </div>
 
       <Card className="space-y-3">
-        <h3 className="text-sm font-medium">
-          Why attempts were abandoned ({data.abandoned})
-        </h3>
-        <ul className="space-y-1 text-sm">
-          {Object.entries(data.abandoned_by_barrier).map(([key, count]) => (
-            <li key={key} className="flex justify-between">
-              <span>{BARRIER_LABEL[key] ?? key}</span>
-              <span className="font-medium">{count}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted">
-          Only some abandoned attempts have a recorded reason. The rest stay
-          visible as "Reason not recorded" instead of being guessed.
-        </p>
+        <details className="text-xs text-muted">
+          <summary className="cursor-pointer font-medium text-foreground">
+            See breakdown of reasons why attempts were abandoned ({data.abandoned})
+          </summary>
+          <ul className="mt-2.5 space-y-1 text-sm text-foreground">
+            {Object.entries(data.abandoned_by_barrier).map(([key, count]) => (
+              <li key={key} className="flex justify-between">
+                <span>{BARRIER_LABEL[key] ?? key}</span>
+                <span className="font-medium tabular-nums">{count}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted">
+            Only some abandoned attempts have a recorded reason. The rest stay visible as &ldquo;Reason not recorded&rdquo; instead of being guessed.
+          </p>
+        </details>
       </Card>
 
       <div>
-        <h3 className="text-sm font-semibold">Service coverage (survey cohort)</h3>
+        <h3 className="text-sm font-semibold">Voluntary Survey Access Breakdown (n={cov ? cov.cohort_reporting_need : 'N/A'})</h3>
         {cov && (
           <p className="text-xs text-muted">
-            Among the {cov.cohort_reporting_need} survey respondents who
-            reported needing support. This is a voluntary survey sample, not
-            the whole student population.
+            Among the {cov.cohort_reporting_need} respondents who reported needing support. Voluntary sample only—never generalized to non-respondents.
           </p>
         )}
       </div>
@@ -184,39 +183,34 @@ export default function AccessMetricsSection({
         <div className="grid gap-4 md:grid-cols-3">
           <Card className="space-y-2">
             <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">True Service Coverage</h3>
-            <p className="text-3xl font-semibold tracking-tight">
+            <h3 className="text-sm font-medium">Share Receiving Support</h3>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">
               {fmt(cov.tsc_pct)}
             </p>
             <p className="text-xs text-muted">
-              {cov.received_support} of {cov.cohort_reporting_need} who needed
-              support say they received it. Support received divided by support
-              needed.
+              True Service Coverage (TSC): {cov.received_support} of {cov.cohort_reporting_need} respondents who needed help say they received it.
             </p>
           </Card>
 
           <Card className="space-y-2">
             <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">Unreported Demand Rate</h3>
-            <p className="text-3xl font-semibold tracking-tight">
+            <h3 className="text-sm font-medium">Did Not Formally Request Help</h3>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">
               {fmt(cov.udr_pct)}
             </p>
             <p className="text-xs text-muted">
-              {cov.did_not_request} of {cov.cohort_reporting_need} who needed
-              support did not request it ({cov.requested_support} did).
+              Unreported Demand Rate (UDR): {cov.did_not_request} of {cov.cohort_reporting_need} needing help did not submit a request ({cov.requested_support} did).
             </p>
           </Card>
 
           <Card className="space-y-2">
             <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">Unmet Demand Metric</h3>
-            <p className="text-3xl font-semibold tracking-tight">
+            <h3 className="text-sm font-medium">Reported Unmet Need</h3>
+            <p className="text-3xl font-semibold tracking-tight tabular-nums">
               {fmt(cov.udm_pct)}
             </p>
             <p className="text-xs text-muted">
-              {cov.reported_unmet_need} of {cov.cohort_reporting_need} report
-              their need was not adequately met. Not requesting help alone does
-              not prove a need is unmet.
+              Unmet Demand Metric (UDM): {cov.reported_unmet_need} of {cov.cohort_reporting_need} report their need was not adequately met.
             </p>
           </Card>
         </div>

@@ -30,7 +30,7 @@ export function CoordinationWorkspace({
             Where does institutional fragmentation create unnecessary difficulty?
           </h2>
           <p className="mt-0.5 text-xs text-muted">
-            Inspect the 12-department overview and administrative workload. Cross-department edges await Module 04 integration.
+            Staff Workload Intelligence is integrated for departmental hours and capacity; cross-department referral edges are shown where recorded.
           </p>
         </div>
 

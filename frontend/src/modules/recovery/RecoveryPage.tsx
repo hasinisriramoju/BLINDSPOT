@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Clock,
-  RefreshCw,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react'
@@ -14,12 +13,13 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts'
+import { DataModeLabel } from '@/components/ui/DataModeLabel'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { useDecisionContext } from '@/hooks/useDecisionContext'
 import {
   fetchRecoveryOutcomes,
@@ -68,13 +68,20 @@ const VERIFICATION_META: Record<
 }
 
 const SCENARIO_FILTERS = [
-  { id: 'all', label: 'All (Live + Historical Fixtures)' },
+  { id: 'all', label: 'All (Live + Historical Demos)' },
   { id: 'live', label: 'Live Approved Interventions' },
-  { id: 'CASE01', label: 'Fixture CASE01 · Improved' },
-  { id: 'CASE02', label: 'Fixture CASE02 · Unchanged' },
-  { id: 'CASE03', label: 'Fixture CASE03 · Worsened' },
-  { id: 'CASE04', label: 'Fixture CASE04 · Pending' },
+  { id: 'CASE01', label: 'Historical Demo: Improved' },
+  { id: 'CASE02', label: 'Historical Demo: Unchanged' },
+  { id: 'CASE03', label: 'Historical Demo: Worsened' },
+  { id: 'CASE04', label: 'Historical Demo: Pending' },
 ] as const
+
+const FIXTURE_READABLE_TITLE: Record<string, string> = {
+  CASE01: 'Successful capacity expansion',
+  CASE02: 'Completed task with unchanged access',
+  CASE03: 'Access worsened after demand surge',
+  CASE04: 'Approved action awaiting observation',
+}
 
 export default function RecoveryPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -273,86 +280,164 @@ export default function RecoveryPage() {
 
   const waitChartData = activeOutcome
     ? [
-        {
-          stage: 'Baseline (Before)',
-          days: activeOutcome.before_wait_days ?? 0,
-          fill: '#64748b',
-        },
-        {
-          stage: 'Projected Target',
-          days: activeOutcome.projected_wait_days ?? 0,
-          fill: '#2563eb',
-        },
-        {
-          stage:
-            activeOutcome.after_wait_days !== null
-              ? 'Observed (After)'
-              : 'Observed (Pending)',
-          days: activeOutcome.after_wait_days ?? 0,
-          fill:
-            activeOutcome.verification_status === 'improved'
-              ? '#059669'
-              : activeOutcome.verification_status === 'worsened'
-              ? '#e11d48'
-              : activeOutcome.verification_status === 'no_improvement'
-              ? '#d97706'
-              : '#cbd5e1',
-        },
+      {
+        stage: 'Baseline (Before)',
+        days: activeOutcome.before_wait_days ?? 0,
+        fill: '#64748B',
+      },
+      {
+        stage: 'Projected Target',
+        days: activeOutcome.projected_wait_days ?? 0,
+        fill: '#487A9B',
+      },
+      {
+        stage:
+          activeOutcome.after_wait_days !== null
+            ? 'Observed (After)'
+            : 'Observed (Pending)',
+        days: activeOutcome.after_wait_days ?? 0,
+        fill:
+          activeOutcome.verification_status === 'improved'
+            ? '#168575'
+            : activeOutcome.verification_status === 'worsened'
+            ? '#B91C1C'
+            : activeOutcome.verification_status === 'no_improvement'
+            ? '#B45309'
+            : '#CBD5E1',
+      },
       ]
     : []
 
   const abandonmentChartData = activeOutcome
     ? [
-        {
-          stage: 'Baseline Abandoned',
-          count: activeOutcome.before_abandoned_attempts ?? 0,
-          fill: '#64748b',
-        },
-        {
-          stage:
-            activeOutcome.after_abandoned_attempts !== null
-              ? 'Observed Abandoned'
-              : 'Observed (Pending)',
-          count: activeOutcome.after_abandoned_attempts ?? 0,
-          fill:
-            activeOutcome.verification_status === 'improved'
-              ? '#059669'
-              : activeOutcome.verification_status === 'worsened'
-              ? '#e11d48'
-              : activeOutcome.verification_status === 'no_improvement'
-              ? '#d97706'
-              : '#cbd5e1',
-        },
+      {
+        stage: 'Baseline Abandoned',
+        count: activeOutcome.before_abandoned_attempts ?? 0,
+        fill: '#64748B',
+      },
+      {
+        stage:
+          activeOutcome.after_abandoned_attempts !== null
+            ? 'Observed Abandoned'
+            : 'Observed (Pending)',
+        count: activeOutcome.after_abandoned_attempts ?? 0,
+        fill:
+          activeOutcome.verification_status === 'improved'
+            ? '#168575'
+            : activeOutcome.verification_status === 'worsened'
+            ? '#B91C1C'
+            : activeOutcome.verification_status === 'no_improvement'
+            ? '#B45309'
+            : '#CBD5E1',
+      },
       ]
     : []
 
-  return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-teal-700">
-            <RefreshCw className="h-4 w-4" />
-            <span>Module 07 · Demand Recovery Engine</span>
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
-              Synthetic dataset · Live outcomes separated from historical fixtures
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-900">
-            Outcome Verification &amp; Institutional Reassessment
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Compare pre-intervention baselines, simulator projections, and post-implementation observations across equal reporting windows and booking denominators.
-          </p>
+  const handleFilterChange = (nextFilter: string) => {
+    setScenarioFilter(nextFilter)
+    setError(null)
+    const nextList = outcomes.filter((o) => {
+      if (nextFilter === 'all') return true
+      if (nextFilter === 'live') return !o.scenario_id && !o.is_fixture
+      return o.scenario_id === nextFilter
+    })
+    const nextActive = nextList[0] ?? null
+    if (nextActive) {
+      setSelectedId(nextActive.outcome_id)
+      setReviewNotes(nextActive.review_notes || '')
+      setAfterWaitInput(
+        nextActive.after_wait_days !== null ? String(nextActive.after_wait_days) : ''
+      )
+      setAfterAbandonInput(
+        nextActive.after_abandoned_attempts !== null
+          ? String(nextActive.after_abandoned_attempts)
+          : ''
+      )
+      setAfterAttemptsInput(
+        nextActive.after_booking_attempts !== null &&
+          nextActive.after_booking_attempts !== undefined
+          ? String(nextActive.after_booking_attempts)
+          : ''
+      )
+      setAfterPeriodStart('')
+      setAfterPeriodEnd('')
+    }
+  }
+
+  const renderOutcomeCard = (item: RecoveryOutcomeItem) => {
+    const meta = VERIFICATION_META[item.verification_status]
+    const isSelected = activeOutcome?.outcome_id === item.outcome_id
+    return (
+      <button
+        key={item.outcome_id}
+        type="button"
+        onClick={() => openReassessmentForm(item)}
+        className={`rounded-xl border p-4 text-left transition ${
+          isSelected
+            ? 'border-teal-600 bg-teal-50/40 ring-1 ring-teal-600'
+            : 'border-slate-200 bg-white hover:border-slate-300'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-xs font-semibold text-foreground">
+            {item.scenario_id
+              ? FIXTURE_READABLE_TITLE[item.scenario_id] || item.scenario_id
+              : `${item.department_name || item.department_id} (${item.outcome_id})`}
+          </span>
+          <span className="shrink-0 font-mono text-[11px] text-muted">
+            {item.scenario_id ? `Demo ${item.scenario_id}` : 'Live'}
+          </span>
         </div>
 
-        <Link
-          to={buildContextLink('/ticketing')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Reverse Ticketing</span>
-        </Link>
-      </div>
+        <div className="mt-2">
+          <span
+            className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}
+          >
+            {meta.label}
+          </span>
+        </div>
+
+        <div className="mt-3 space-y-1 text-xs text-slate-600">
+          <div>
+            Wait:{' '}
+            <strong>
+              {item.before_wait_days ?? '—'}d →{' '}
+              {item.after_wait_days !== null ? `${item.after_wait_days}d` : 'Pending'}
+            </strong>{' '}
+            <span className="text-blue-700">
+              (Proj: {item.projected_wait_days ?? '—'}d)
+            </span>
+          </div>
+          <div>
+            Abandoned:{' '}
+            <strong>
+              {item.before_abandoned_attempts ?? '—'} →{' '}
+              {item.after_abandoned_attempts !== null
+                ? item.after_abandoned_attempts
+                : 'Pending'}
+            </strong>
+          </div>
+        </div>
+      </button>
+    )
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-6">
+      <PageHeader
+        title="Track Results"
+        description="Compare pre-intervention baselines, conditional simulator projections, and verified post-implementation observations."
+        badge={<DataModeLabel mode="synthetic" />}
+        actions={
+          <Link
+            to={buildContextLink('/ticketing')}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:bg-background"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to Assign an Action</span>
+          </Link>
+        }
+      />
 
       {error && (
         <div
@@ -379,10 +464,10 @@ export default function RecoveryPage() {
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setScenarioFilter(f.id)}
+                onClick={() => handleFilterChange(f.id)}
                 className={`rounded-md px-2.5 py-1 font-medium ${
                   scenarioFilter === f.id
-                    ? 'bg-teal-700 text-white'
+                    ? 'bg-accent text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -401,65 +486,30 @@ export default function RecoveryPage() {
             No recovery outcomes in this filter yet.
           </p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleOutcomes.map((item) => {
-              const meta = VERIFICATION_META[item.verification_status]
-              const isSelected = activeOutcome?.outcome_id === item.outcome_id
-              return (
-                <button
-                  key={item.outcome_id}
-                  type="button"
-                  onClick={() => openReassessmentForm(item)}
-                  className={`rounded-xl border p-4 text-left transition ${
-                    isSelected
-                      ? 'border-teal-600 bg-teal-50/40 ring-1 ring-teal-600'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-slate-800">
-                      {item.outcome_id}
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-500">
-                      {item.scenario_id ? `Fixture ${item.scenario_id}` : 'Live'} ·{' '}
-                      {item.finding_id}
-                    </span>
-                  </div>
+          <div className="space-y-4">
+            {scenarioFilter === 'all' &&
+              visibleOutcomes.some((o) => !o.is_fixture) &&
+              visibleOutcomes.some((o) => o.is_fixture) && (
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  Live Approved Interventions ({visibleOutcomes.filter((o) => !o.is_fixture).length})
+                </p>
+              )}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {visibleOutcomes
+                .filter((o) => (scenarioFilter === 'all' ? !o.is_fixture : true))
+                .map(renderOutcomeCard)}
+            </div>
 
-                  <div className="mt-2">
-                    <span
-                      className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}
-                    >
-                      {meta.label}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 space-y-1 text-xs text-slate-600">
-                    <div>
-                      Wait:{' '}
-                      <strong>
-                        {item.before_wait_days ?? '—'}d →{' '}
-                        {item.after_wait_days !== null
-                          ? `${item.after_wait_days}d`
-                          : 'Pending'}
-                      </strong>{' '}
-                      <span className="text-blue-700">
-                        (Proj: {item.projected_wait_days ?? '—'}d)
-                      </span>
-                    </div>
-                    <div>
-                      Abandoned:{' '}
-                      <strong>
-                        {item.before_abandoned_attempts ?? '—'} →{' '}
-                        {item.after_abandoned_attempts !== null
-                          ? item.after_abandoned_attempts
-                          : 'Pending'}
-                      </strong>
-                    </div>
-                  </div>
-                </button>
-              )
-            })}
+            {scenarioFilter === 'all' && visibleOutcomes.some((o) => o.is_fixture) && (
+              <>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Historical Demonstration Scenarios (CASE01–CASE04 · Isolated)
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {visibleOutcomes.filter((o) => o.is_fixture).map(renderOutcomeCard)}
+                </div>
+              </>
+            )}
           </div>
         )}
       </section>
@@ -490,7 +540,9 @@ export default function RecoveryPage() {
                   )}
                 </div>
                 <h3 className="mt-1 text-lg font-semibold text-slate-900">
-                  {activeOutcome.department_name || activeOutcome.department_id} —{' '}
+                  {activeOutcome.scenario_id
+                    ? `${FIXTURE_READABLE_TITLE[activeOutcome.scenario_id] || activeOutcome.scenario_id} — `
+                    : `${activeOutcome.department_name || activeOutcome.department_id} — `}
                   <span className="capitalize">
                     {activeOutcome.strategy.replace(/_/g, ' ')}
                   </span>
@@ -556,7 +608,12 @@ export default function RecoveryPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
                 Observed ({activeOutcome.after_period})
               </span>
-              {activeOutcome.period_comparison_note && (
+              {activeOutcome.verification_status === 'pending' &&
+              !activeOutcome.observation_complete ? (
+                <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 font-medium text-muted">
+                  Awaiting post-implementation measurements
+                </span>
+              ) : activeOutcome.period_comparison_note ? (
                 <span
                   className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-medium ${
                     activeOutcome.period_comparable === false
@@ -566,7 +623,7 @@ export default function RecoveryPage() {
                 >
                   {activeOutcome.period_comparison_note}
                 </span>
-              )}
+              ) : null}
               {activeOutcome.baseline_validation_note && (
                 <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-slate-600">
                   {activeOutcome.baseline_validation_note}
@@ -595,7 +652,13 @@ export default function RecoveryPage() {
                       />
                       <YAxis tick={{ fontSize: 11 }} unit="d" />
                       <Tooltip />
-                      <Bar dataKey="days" name="Wait Days" radius={[6, 6, 0, 0]}>
+                      <Bar
+                        dataKey="days"
+                        name="Wait Days"
+                        fill="#487A9B"
+                        radius={[6, 6, 0, 0]}
+                        isAnimationActive={false}
+                      >
                         {waitChartData.map((entry, idx) => (
                           <Cell key={idx} fill={entry.fill} />
                         ))}
@@ -617,15 +680,16 @@ export default function RecoveryPage() {
                       data={abandonmentChartData}
                       margin={{ top: 10, right: 10, left: -10, bottom: 20 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="stage" tick={{ fontSize: 11 }} />
-                      <YAxis tick={{ fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                      <XAxis dataKey="stage" tick={{ fontSize: 11, fill: '#64748B' }} />
+                      <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
                       <Tooltip />
-                      <Legend />
                       <Bar
                         dataKey="count"
                         name="Abandoned Attempts"
+                        fill="#64748B"
                         radius={[6, 6, 0, 0]}
+                        isAnimationActive={false}
                       >
                         {abandonmentChartData.map((entry, idx) => (
                           <Cell key={idx} fill={entry.fill} />

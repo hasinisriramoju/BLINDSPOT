@@ -36,13 +36,13 @@ const PRIMARY_DESTINATIONS: NavItem[] = [
 ]
 
 const ALL_SEVEN_MODULES: NavItem[] = [
-  { name: 'Leadership Command Center', path: '/', icon: Compass },
+  { name: 'Today — Command Center', path: '/', icon: Compass },
   { name: 'Anonymous Listening', path: '/listening', icon: MessageSquare },
-  { name: 'Invisible Demand', path: '/demand', icon: EyeOff },
-  { name: 'Human Effort', path: '/human-effort', icon: Activity },
-  { name: 'Intervention Simulator', path: '/simulator', icon: Sliders },
-  { name: 'Reverse Ticketing', path: '/ticketing', icon: CheckSquare },
-  { name: 'Demand Recovery', path: '/recovery', icon: BarChart3 },
+  { name: 'Hidden Student Needs', path: '/demand', icon: EyeOff },
+  { name: 'Staff Workload', path: '/human-effort', icon: Activity },
+  { name: 'Test a Solution', path: '/simulator', icon: Sliders },
+  { name: 'Assign an Action', path: '/ticketing', icon: CheckSquare },
+  { name: 'Track Results', path: '/recovery', icon: BarChart3 },
 ]
 
 interface SidebarProps {

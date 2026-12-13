@@ -9,6 +9,7 @@ import { useAuth } from '@/hooks/useAuth'
 import {
   DecisionContext,
   type DecisionContextValue,
+  type ReviewableStage,
   type SharedDecisionContextState,
 } from '@/context/decisionContextObject'
 import { buildModuleContextLink } from '@/modules/dashboard/utils/contextLinks'
@@ -25,6 +26,7 @@ const DEFAULT_CONTEXT: SharedDecisionContextState = {
   intervention_id: null,
   task_id: null,
   outcome_id: null,
+  reviewed_stages: {},
   updated_at: null,
 }
 
@@ -45,6 +47,14 @@ function loadStoredContext(
     return {
       ...DEFAULT_CONTEXT,
       ...parsed,
+      reviewed_stages:
+        parsed.reviewed_stages && typeof parsed.reviewed_stages === 'object'
+          ? {
+              discover: Boolean(parsed.reviewed_stages.discover),
+              validate: Boolean(parsed.reviewed_stages.validate),
+              understand: Boolean(parsed.reviewed_stages.understand),
+            }
+          : {},
       evidence_ids: Array.isArray(parsed.evidence_ids)
         ? parsed.evidence_ids.filter((x): x is string => typeof x === 'string')
         : [],
@@ -105,7 +115,9 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
 
         const upstreamChanged =
           (updates.finding_id !== undefined && nextFinding !== prev.finding_id) ||
-          (updates.department_id !== undefined && nextDept !== prev.department_id)
+          (updates.department_id !== undefined && nextDept !== prev.department_id) ||
+          (updates.start_date !== undefined && nextStart !== prev.start_date) ||
+          (updates.end_date !== undefined && nextEnd !== prev.end_date)
 
         return {
           ...prev,
@@ -119,6 +131,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
               : upstreamChanged
               ? []
               : prev.evidence_ids,
+          reviewed_stages: upstreamChanged ? {} : prev.reviewed_stages,
           strategy: upstreamChanged ? null : prev.strategy,
           scenario: upstreamChanged ? null : prev.scenario,
           simulation_id: upstreamChanged ? null : prev.simulation_id,
@@ -131,6 +144,42 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     },
     []
   )
+
+  const startNewJourney = useCallback(
+    (scope: {
+      finding_id: string
+      department_id: string
+      evidence_ids?: string[]
+      start_date?: string | null
+      end_date?: string | null
+    }) => {
+      setContext((prev) => ({
+        ...DEFAULT_CONTEXT,
+        finding_id: scope.finding_id,
+        department_id: scope.department_id,
+        evidence_ids: scope.evidence_ids ?? [],
+        start_date: scope.start_date || prev.start_date,
+        end_date: scope.end_date || prev.end_date,
+        reviewed_stages: {},
+        updated_at: new Date().toISOString(),
+      }))
+    },
+    []
+  )
+
+  const markStageReviewed = useCallback((stage: ReviewableStage) => {
+    setContext((prev) => {
+      if (prev.reviewed_stages?.[stage]) return prev
+      return {
+        ...prev,
+        reviewed_stages: {
+          ...prev.reviewed_stages,
+          [stage]: true,
+        },
+        updated_at: new Date().toISOString(),
+      }
+    })
+  }, [])
 
   const updateDecisionContext = useCallback(
     (patch: Partial<SharedDecisionContextState>) => {
@@ -148,6 +197,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
           return {
             ...prev,
             evidence_ids: [],
+            reviewed_stages: {},
             strategy: null,
             scenario: null,
             simulation_id: null,
@@ -202,16 +252,21 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     setContext((prev) => {
       const nextFinding = pFinding ?? prev.finding_id
       const nextDept = pDept ?? prev.department_id
+      const nextStart = pStart ?? prev.start_date
+      const nextEnd = pEnd ?? prev.end_date
       const upstreamChanged =
         (pFinding !== null && nextFinding !== prev.finding_id) ||
-        (pDept !== null && nextDept !== prev.department_id)
+        (pDept !== null && nextDept !== prev.department_id) ||
+        (pStart !== null && nextStart !== prev.start_date) ||
+        (pEnd !== null && nextEnd !== prev.end_date)
 
       const next: SharedDecisionContextState = {
         ...prev,
         finding_id: nextFinding,
         department_id: nextDept,
-        start_date: pStart ?? prev.start_date,
-        end_date: pEnd ?? prev.end_date,
+        start_date: nextStart,
+        end_date: nextEnd,
+        reviewed_stages: upstreamChanged ? {} : prev.reviewed_stages,
         evidence_ids: pEvidence
           ? pEvidence
               .split(',')
@@ -283,6 +338,8 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     () => ({
       context,
       setDecisionScope,
+      startNewJourney,
+      markStageReviewed,
       updateDecisionContext,
       syncFromSearchParams,
       buildContextLink,
@@ -291,6 +348,8 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     [
       context,
       setDecisionScope,
+      startNewJourney,
+      markStageReviewed,
       updateDecisionContext,
       syncFromSearchParams,
       buildContextLink,

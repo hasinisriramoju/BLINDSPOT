@@ -96,11 +96,11 @@ export function InstitutionalPulse({
                   <EvidenceStatus status={panel.evidenceStatus} />
                 </div>
 
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className={cn('text-3xl font-semibold tabular-nums', panel.toneClass)}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className={cn('whitespace-nowrap text-2xl font-semibold tabular-nums xl:text-3xl', panel.toneClass)}>
                     {panel.value}
                   </p>
-                  <span className="rounded bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
+                  <span className="shrink-0 rounded bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
                     {panel.officialFact}
                   </span>
                 </div>

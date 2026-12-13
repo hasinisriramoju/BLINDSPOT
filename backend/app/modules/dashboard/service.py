@@ -633,6 +633,7 @@ def get_dashboard_data(
     feedback_raw: list[dict[str, Any]] = _load_json("student_feedback.json")
     surveys_raw: list[dict[str, Any]] = _load_json("survey_aggregates.json")
     capacity_raw: list[dict[str, Any]] = _load_json("service_capacity.json")
+    has_effort = has_effort or bool(capacity_raw)
     evidence_raw: list[dict[str, Any]] = _load_json("evidence_inputs.json")
     interventions_raw: list[dict[str, Any]] = _load_json("intervention_options.json")
 

@@ -150,11 +150,10 @@ export default function SimulationControls({
       </div>
 
       <button
+        type="button"
         onClick={onRun}
         disabled={loading}
-        className="w-full rounded-lg bg-teal-700 px-4 py-3
-                   font-medium text-white hover:bg-teal-800
-                   disabled:opacity-50"
+        className="w-full rounded-lg bg-accent px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent/90 disabled:opacity-50"
       >
         {loading ? "Running simulation..." : "Run Simulation"}
       </button>

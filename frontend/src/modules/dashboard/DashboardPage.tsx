@@ -237,19 +237,19 @@ export default function DashboardPage() {
                 <History className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 <div>
                   <span className="font-semibold text-foreground">
-                    Resume recent investigation:{' '}
+                    Resume saved investigation:{' '}
                   </span>
                   <span className="text-foreground">
                     {savedInvestigation.findingId} · {savedInvestigation.findingTitle}
                   </span>
                   <span className="ml-2 text-muted">
-                    (Last viewed: {savedInvestigation.stage} — optional exploration, not completed work)
+                    (Stage: {savedInvestigation.stage} · {savedInvestigation.simulationId ? `Sim ${savedInvestigation.simulationId}` : 'in progress'})
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="secondary" onClick={resumeSavedInvestigation}>
-                  Continue investigation
+                  Resume saved journey
                 </Button>
                 <button
                   type="button"
@@ -265,6 +265,7 @@ export default function DashboardPage() {
 
           <GuidedAttentionCard
             findings={data.priority_findings}
+            hasSavedJourney={Boolean(savedInvestigation)}
             onStartDecisionMode={(id) => openDecisionMode(id, 'discover')}
             onInspectFinding={(id) => setSelectedFindingId(id)}
             onViewAllFindings={() => setView('findings')}

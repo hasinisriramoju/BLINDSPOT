@@ -408,7 +408,17 @@ def list_recovery_outcomes(
             intervention=intervention,
             task=task,
         )
-        period_comparable, period_note = are_reporting_periods_comparable(o)
+        if (
+            verification_status == "pending"
+            and o.after_period_start is None
+            and o.after_period_end is None
+        ):
+            period_comparable, period_note = (
+                False,
+                "Awaiting post-implementation measurements",
+            )
+        else:
+            period_comparable, period_note = are_reporting_periods_comparable(o)
         after_end = parse_iso_date(o.after_period_end)
         period_is_future = bool(after_end and after_end > today and not o.scenario_id)
         observation_complete = bool(

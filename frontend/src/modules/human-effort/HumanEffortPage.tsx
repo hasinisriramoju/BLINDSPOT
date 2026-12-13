@@ -1,12 +1,12 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
-import {
-  Users,
-  AlertCircle,
-  LoaderCircle
-} from "lucide-react";
-
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { DataModeLabel } from "@/components/ui/DataModeLabel";
+import { ErrorState } from "@/components/ui/ErrorState";
+import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useDecisionContext } from "@/hooks/useDecisionContext";
 import DepartmentNetwork from "./DepartmentNetwork";
 import DepartmentDetails from "./DepartmentDetails";
@@ -130,189 +130,154 @@ export default function HumanEffortPage() {
       (item) => item.id === selectedId
     )?.name ?? selectedId;
 
+  const selectDepartment = (deptId: string) => {
+    setSelectedId(deptId);
+    setDecisionScope({ department_id: deptId });
+    const next = new URLSearchParams(searchParams);
+    next.set("department_id", deptId);
+    setSearchParams(next, { replace: true });
+  };
+
   return (
 
-    <div className="space-y-6 p-6">
+    <div className="mx-auto max-w-6xl space-y-6">
 
-      <div className="flex items-start justify-between">
+      <PageHeader
+        title="Staff Workload"
+        description="Inspect where staff time goes, separate administrative overhead from clinical capacity, and test recovery assumptions."
+        badge={<DataModeLabel mode="synthetic" />}
+        actions={
+          departments.length > 0 && (
+            <label className="flex w-full min-w-0 items-center gap-2 text-xs text-muted sm:w-auto">
+              <span className="shrink-0">Department:</span>
+              <select
+                aria-label="Select department for workload analysis"
+                value={selectedId}
+                onChange={(e) => selectDepartment(e.target.value)}
+                className="min-w-0 max-w-full flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-foreground sm:max-w-xs"
+              >
+                {departments.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.id} · {d.name}{d.id === "D001" ? " (Detailed)" : " (Baseline estimate)"}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )
+        }
+      />
 
-        <div>
+      {loading && <LoadingSkeleton rows={5} />}
 
-          <div className="flex items-center gap-3">
-
-            <Users
-              size={28}
-              className="text-teal-700"
-            />
-
-            <h1 className="text-3xl font-bold">
-              Human Effort Intelligence
-            </h1>
-
-          </div>
-
-          <p className="text-slate-500 mt-2">
-
-            Understand departmental workload,
-            administrative friction and capacity recovery.
-
-          </p>
-
-        </div>
-
-        <span className="rounded-full bg-amber-100
-                         px-3 py-1 text-xs
-                         font-medium text-amber-800">
-
-          Synthetic Data
-
-        </span>
-
-      </div>
-
-      <div className="rounded-xl bg-slate-900 p-6 text-white">
-
-        <h2 className="text-lg font-semibold">
-
-          Recover capacity, not just demand.
-
-        </h2>
-
-        <p className="text-slate-300 mt-2">
-
-          Investigate how staff time is distributed and identify
-          evidence-supported opportunities to increase service
-          capacity without unnecessarily increasing workload.
-
-        </p>
-
-      </div>
-
-      {loading && (
-
-        <div className="flex items-center justify-center gap-3 p-12">
-
-          <LoaderCircle className="animate-spin" />
-
-          Loading departmental intelligence...
-
-        </div>
-
-      )}
-
-      {error && (
-
-        <div className="flex items-center gap-3 rounded-lg
-                        bg-red-50 p-4 text-red-700">
-
-          <AlertCircle />
-
-          {error}
-
-        </div>
-
-      )}
+      {error && <ErrorState message={error} />}
 
       {!loading && !error && (
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="space-y-6">
 
-          <div>
+          {selectedEffort ? (
 
-            <DepartmentNetwork
-              departments={departments}
-              efforts={efforts}
-              selectedId={selectedId}
-              onSelect={(deptId) => {
-                setSelectedId(deptId);
-                setDecisionScope({ department_id: deptId });
-                const next = new URLSearchParams(searchParams);
-                next.set("department_id", deptId);
-                setSearchParams(next, { replace: true });
-              }}
-            />
+            <>
 
-          </div>
-
-          <div className="xl:col-span-2 space-y-6">
-
-            {selectedEffort ? (
-
-              <>
-
-                <DepartmentDetails
-                  effort={selectedEffort}
-                  departmentName={departmentName}
-                />
-
-                <WorkloadChart
-                  effort={selectedEffort}
-                />
-
-                <RecoverableHours
-                  key={selectedEffort.department_id}
-                  effort={selectedEffort}
-                  onOpenSimulator={() =>
-                    navigate(
-                      buildContextLink("/simulator", {
-                        finding_id: activeFinding,
-                        department_id: selectedEffort.department_id,
-                      })
-                    )
-                  }
-                />
-
-                <ReferralPathway
-                  key={selectedEffort.department_id}
-                  effort={selectedEffort}
-                />
-
-                <div className="rounded-xl border border-slate-200
-                                bg-white p-6">
-
-                  <h2 className="text-lg font-semibold mb-4">
-
-                    Assumptions and Evidence Limitations
-
-                  </h2>
-
-                  <ul className="space-y-3">
-
-                    {selectedEffort.assumptions.map(
-                      (assumption, index) => (
-
-                        <li
-                          key={index}
-                          className="text-sm text-slate-600"
-                        >
-
-                          {index + 1}. {assumption}
-
-                        </li>
-
-                      )
-                    )}
-
-                  </ul>
-
+              <Card className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={selectedEffort.department_id === "D001" ? "success" : "warning"}>
+                      {selectedEffort.department_id === "D001"
+                        ? "Detailed operational evidence"
+                        : "Synthetic baseline estimate"}
+                    </Badge>
+                    <Badge variant="neutral">{departmentName} ({selectedEffort.department_id})</Badge>
+                  </div>
+                  <span className="text-xs text-muted">
+                    Ref finding: {activeFinding}
+                  </span>
                 </div>
-
-              </>
-
-            ) : (
-
-              <div className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
-                <p className="font-semibold">
-                  No operational workload data exists for department {selectedId}.
+                <p className="text-sm text-foreground">
+                  <strong>{departmentName}</strong> logs{" "}
+                  <strong>{selectedEffort.administrative_hours} administrative hrs/wk</strong> alongside{" "}
+                  <strong>{selectedEffort.weekly_capacity} weekly appointment slots</strong>.
+                  {selectedEffort.recoverable_hours !== null
+                    ? ` Up to ${selectedEffort.recoverable_hours} hrs/wk are flagged as potentially recoverable, requiring explicit review before adding clinical capacity.`
+                    : ""}
                 </p>
-                <p className="mt-1 text-xs">
-                  Select a supported university department from the panel on the left (D001–D012) to review capacity, administrative hours, and recovery potential.
-                </p>
-              </div>
+              </Card>
 
-            )}
+              <DepartmentDetails
+                effort={selectedEffort}
+                departmentName={departmentName}
+              />
 
-          </div>
+              <WorkloadChart
+                effort={selectedEffort}
+              />
+
+              <RecoverableHours
+                key={`recoverable-${selectedEffort.department_id}`}
+                effort={selectedEffort}
+                onOpenSimulator={() =>
+                  navigate(
+                    buildContextLink("/simulator", {
+                      finding_id: activeFinding,
+                      department_id: selectedEffort.department_id,
+                    })
+                  )
+                }
+              />
+
+              <details className="rounded-xl border border-border bg-surface p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-foreground">
+                  Compare all 12 departments (expand to switch or review baseline estimates)
+                </summary>
+                <div className="mt-4">
+                  <DepartmentNetwork
+                    departments={departments}
+                    efforts={efforts}
+                    selectedId={selectedId}
+                    onSelect={selectDepartment}
+                  />
+                </div>
+              </details>
+
+              <details className="rounded-xl border border-border bg-surface p-5">
+                <summary className="cursor-pointer text-sm font-semibold text-foreground">
+                  Departmental handoffs, pathways &amp; methodology limitations ({selectedEffort.assumptions.length})
+                </summary>
+                <div className="mt-4 space-y-5">
+                  <ReferralPathway
+                    key={`pathway-${selectedEffort.department_id}`}
+                    effort={selectedEffort}
+                  />
+
+                  <div className="rounded-xl border border-border bg-background/40 p-4">
+                    <h3 className="mb-2 text-sm font-semibold text-foreground">
+                      Assumptions and Evidence Limitations
+                    </h3>
+                    <ul className="list-disc space-y-1.5 pl-5 text-xs text-muted">
+                      {selectedEffort.assumptions.map(
+                        (assumption, index) => (
+                          <li key={index}>{assumption}</li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+
+            </>
+
+          ) : (
+
+            <div className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
+              <p className="font-semibold">
+                No operational workload data exists for department {selectedId}.
+              </p>
+              <p className="mt-1 text-xs">
+                Select a supported university department from the selector above (D001–D012) to review capacity, administrative hours, and recovery potential.
+              </p>
+            </div>
+
+          )}
 
         </div>
 

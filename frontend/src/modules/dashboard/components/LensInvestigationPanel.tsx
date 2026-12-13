@@ -32,6 +32,8 @@ interface LensInvestigationPanelProps {
   lens: InstitutionalLens
   selectedDepartmentId: string
   onSelectDepartment: (deptId: string) => void
+  findingId?: string
+  hideModuleLink?: boolean
 }
 
 export function LensInvestigationPanel({
@@ -39,6 +41,8 @@ export function LensInvestigationPanel({
   lens,
   selectedDepartmentId,
   onSelectDepartment,
+  findingId,
+  hideModuleLink = false,
 }: LensInvestigationPanelProps) {
   const [selectedWeek, setSelectedWeek] = useState<WeeklyDemandPoint | null>(null)
 
@@ -77,7 +81,7 @@ export function LensInvestigationPanel({
             })}
             variant="button"
           >
-            Open Invisible Demand
+            Open Hidden Student Needs
           </ActionLink>
         </div>
 
@@ -118,12 +122,14 @@ export function LensInvestigationPanel({
                     name="Booking attempts"
                     fill="#142D3B"
                     radius={[4, 4, 0, 0]}
+                    isAnimationActive={false}
                   />
                   <Bar
                     dataKey="abandoned_attempts"
                     name="Abandoned attempts"
                     fill="#B45309"
                     radius={[4, 4, 0, 0]}
+                    isAnimationActive={false}
                   />
                   <Line
                     type="monotone"
@@ -132,6 +138,7 @@ export function LensInvestigationPanel({
                     stroke="#168575"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
+                    isAnimationActive={false}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
@@ -218,21 +225,22 @@ export function LensInvestigationPanel({
               <EvidenceStatus status={data.effort_summary.evidence_status} />
             </div>
             <p className="mt-0.5 text-xs text-muted">
-              Select any department to inspect capacity and administrative workload.
-              Cross-department referral pathways become visible once Department Workload tracking is connected.
+              Select any department to inspect capacity and administrative workload from Staff Workload Intelligence. Cross-department referral pathway edges are only shown where recorded.
             </p>
           </div>
-          <ActionLink
-            to={buildModuleContextLink('/human-effort', {
-              finding_id: 'F002',
-              department_id: selectedDepartmentId,
-              start_date: data.reporting_period.start_date,
-              end_date: data.reporting_period.end_date,
-            })}
-            variant="button"
-          >
-            Open Human Effort
-          </ActionLink>
+          {!hideModuleLink && (
+            <ActionLink
+              to={buildModuleContextLink('/human-effort', {
+                finding_id: findingId || 'F002',
+                department_id: selectedDepartmentId,
+                start_date: data.reporting_period.start_date,
+                end_date: data.reporting_period.end_date,
+              })}
+              variant="button"
+            >
+              Open Staff Workload
+            </ActionLink>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
@@ -304,13 +312,19 @@ export function LensInvestigationPanel({
             </div>
           </div>
 
-          {!data.module_availability.effort_module && (
-            <InsufficientEvidenceState
-              compact
-              title="Cross-department referral pathways not yet connected"
-              description="Process Friction Index (HEI) and cross-department handoff counts will appear once Department Workload tracking is connected. Showing verified department capacity and administrative hours."
-            />
-          )}
+          <InsufficientEvidenceState
+            compact
+            title={
+              data.module_availability.effort_module
+                ? 'Cross-department referral pathway matrix unavailable in seed dataset'
+                : 'Cross-department referral pathways partially unavailable'
+            }
+            description={
+              data.module_availability.effort_module
+                ? 'Staff Workload Intelligence is integrated for departmental hours and capacity. Inter-departmental referral edges and handoff acceptance timestamps are not populated across D002–D012 in this synthetic dataset and are never fabricated.'
+                : 'Showing verified departmental weekly capacity and administrative hours. Cross-department referral edges require inter-departmental handoff timestamps.'
+            }
+          />
         </div>
       </Card>
     )
@@ -359,7 +373,7 @@ export function LensInvestigationPanel({
           })}
           variant="button"
         >
-          Simulate Capacity Interventions
+          Simulate Capacity Options
         </ActionLink>
       </div>
 
