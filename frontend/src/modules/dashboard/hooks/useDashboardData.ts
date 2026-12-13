@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
+import { useDecisionContext } from '@/hooks/useDecisionContext'
 import { isValidDateRange } from '@/lib/validation'
 import { extractApiError, fetchDashboard } from '@/services/api'
 import type { DashboardResponse } from '@/types'
@@ -85,6 +86,7 @@ export function viewToLens(view: DashboardView): InstitutionalLens {
 export function useDashboardData() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
+  const { setDecisionScope, syncFromSearchParams } = useDecisionContext()
   const scopeUni = user?.university_id || 'UNI001'
   const scopeUser = user?.user_id || 'U-DIR-001'
 
@@ -99,12 +101,16 @@ export function useDashboardData() {
     : 'overview'
 
   const decisionStage = parseDecisionStage(searchParams.get('stage'))
-  const decisionFindingId = searchParams.get('df')
+  const decisionFindingId =
+    searchParams.get('df') ?? searchParams.get('finding_id')
   const demandTab = parseDemandTab(searchParams.get('tab'))
   const coordinationTab = parseCoordinationTab(searchParams.get('ctab'))
-  const departmentId = searchParams.get('dept') || DEFAULT_DEPT
-  const startDate = searchParams.get('start') || DEFAULT_START
-  const endDate = searchParams.get('end') || DEFAULT_END
+  const departmentId =
+    searchParams.get('dept') || searchParams.get('department_id') || DEFAULT_DEPT
+  const startDate =
+    searchParams.get('start') || searchParams.get('start_date') || DEFAULT_START
+  const endDate =
+    searchParams.get('end') || searchParams.get('end_date') || DEFAULT_END
   const selectedFindingId = searchParams.get('finding')
 
   const [data, setData] = useState<DashboardResponse | null>(null)
@@ -142,6 +148,34 @@ export function useDashboardData() {
       active = false
     }
   }, [departmentId, startDate, endDate, rangeValid, reloadTick])
+
+  // Sync URL parameters and dashboard findings into shared DecisionContext
+  useEffect(() => {
+    syncFromSearchParams(searchParams)
+  }, [searchParams, syncFromSearchParams])
+
+  useEffect(() => {
+    if (!data) return
+    const activeFinding =
+      data.priority_findings.find((f) => f.id === (decisionFindingId || selectedFindingId)) ??
+      data.priority_findings[0] ??
+      null
+    setDecisionScope({
+      finding_id: decisionFindingId ?? activeFinding?.id ?? '',
+      department_id: departmentId,
+      evidence_ids: activeFinding?.evidence_ids ?? [],
+      start_date: startDate,
+      end_date: endDate,
+    })
+  }, [
+    data,
+    decisionFindingId,
+    selectedFindingId,
+    departmentId,
+    startDate,
+    endDate,
+    setDecisionScope,
+  ])
 
   // Persist last viewed Decision Mode context safely (scoped to user & university)
   useEffect(() => {

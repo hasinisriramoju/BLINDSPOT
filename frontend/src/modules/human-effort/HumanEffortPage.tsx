@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import {
@@ -7,6 +7,7 @@ import {
   LoaderCircle
 } from "lucide-react";
 
+import { useDecisionContext } from "@/hooks/useDecisionContext";
 import DepartmentNetwork from "./DepartmentNetwork";
 import DepartmentDetails from "./DepartmentDetails";
 import WorkloadChart from "./WorkloadChart";
@@ -26,6 +27,14 @@ import type {
 export default function HumanEffortPage() {
 
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { context, setDecisionScope, syncFromSearchParams, buildContextLink } =
+    useDecisionContext();
+
+  const urlDept = searchParams.get("department_id") ?? searchParams.get("dept");
+  const urlFinding = searchParams.get("finding_id") ?? searchParams.get("finding");
+  const initialDept = urlDept || context.department_id || "D001";
+  const activeFinding = urlFinding || context.finding_id || "F001";
 
   const [departments, setDepartments] =
     useState<Department[]>([]);
@@ -34,13 +43,17 @@ export default function HumanEffortPage() {
     useState<DepartmentEffort[]>([]);
 
   const [selectedId, setSelectedId] =
-    useState("D001");
+    useState(initialDept);
 
   const [loading, setLoading] =
     useState(true);
 
   const [error, setError] =
     useState("");
+
+  useEffect(() => {
+    syncFromSearchParams(searchParams);
+  }, [searchParams, syncFromSearchParams]);
 
   useEffect(() => {
 
@@ -77,17 +90,6 @@ export default function HumanEffortPage() {
 
         setEfforts(effortData);
         setDepartments(departmentData);
-
-        if (
-          effortData.length > 0 &&
-          !effortData.some(
-            (item) => item.department_id === "D001"
-          )
-        ) {
-          setSelectedId(
-            effortData[0].department_id
-          );
-        }
 
       } catch (error) {
 
@@ -221,7 +223,13 @@ export default function HumanEffortPage() {
               departments={departments}
               efforts={efforts}
               selectedId={selectedId}
-              onSelect={setSelectedId}
+              onSelect={(deptId) => {
+                setSelectedId(deptId);
+                setDecisionScope({ department_id: deptId });
+                const next = new URLSearchParams(searchParams);
+                next.set("department_id", deptId);
+                setSearchParams(next, { replace: true });
+              }}
             />
 
           </div>
@@ -245,7 +253,12 @@ export default function HumanEffortPage() {
                   key={selectedEffort.department_id}
                   effort={selectedEffort}
                   onOpenSimulator={() =>
-                    navigate("/simulator")
+                    navigate(
+                      buildContextLink("/simulator", {
+                        finding_id: activeFinding,
+                        department_id: selectedEffort.department_id,
+                      })
+                    )
                   }
                 />
 
@@ -288,11 +301,13 @@ export default function HumanEffortPage() {
 
             ) : (
 
-              <div className="rounded-xl border p-10
-                              text-center text-slate-500">
-
-                No workload data available for this department.
-
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
+                <p className="font-semibold">
+                  No operational workload data exists for department {selectedId}.
+                </p>
+                <p className="mt-1 text-xs">
+                  Select a supported university department from the panel on the left (D001–D012) to review capacity, administrative hours, and recovery potential.
+                </p>
               </div>
 
             )}

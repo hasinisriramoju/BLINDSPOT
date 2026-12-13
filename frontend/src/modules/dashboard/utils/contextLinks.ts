@@ -1,6 +1,10 @@
 export interface ModuleContextParams {
   finding_id?: string | null
   department_id?: string | null
+  evidence_id?: string | null
+  evidence_ids?: string | null
+  strategy?: string | null
+  scenario?: string | null
   simulation_id?: string | null
   intervention_id?: string | null
   task_id?: string | null
@@ -21,6 +25,10 @@ export function buildModuleContextLink(
   const entries: [keyof ModuleContextParams, string | null | undefined][] = [
     ['finding_id', context.finding_id],
     ['department_id', context.department_id],
+    ['evidence_id', context.evidence_id],
+    ['evidence_ids', context.evidence_ids],
+    ['strategy', context.strategy],
+    ['scenario', context.scenario],
     ['simulation_id', context.simulation_id],
     ['intervention_id', context.intervention_id],
     ['task_id', context.task_id],

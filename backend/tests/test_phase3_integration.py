@@ -812,6 +812,21 @@ class Phase03BackendIntegrationTests(unittest.TestCase):
             self.assertEqual(res_ok["verification_status"], "improved")
             self.assertTrue(res_ok["observation_complete"])
 
+            # 2b. Unrelated task due_date update after completion must NOT shift implementation_date
+            st_re_patch, _ = request_api(
+                "PATCH",
+                f"/api/tasks/{approved['task_id']}",
+                json_body={"status": "completed", "due_date": "2027-01-25"},
+            )
+            self.assertEqual(st_re_patch, 200)
+            _, rec_after_patch = request_api(
+                "GET", "/api/recovery", query="include_fixtures=false"
+            )
+            stable_outcome = next(
+                o for o in rec_after_patch if o["outcome_id"] == approved["outcome_id"]
+            )
+            self.assertEqual(stable_outcome["implementation_date"], "2026-12-12")
+
         # 3. Small-group counts (<10) cannot be reconstructed via D009 dashboard summaries or access-metrics
         st_dash_d9, dash_d9 = request_api("GET", "/api/dashboard", query="department_id=D009")
         self.assertEqual(st_dash_d9, 200)

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import api from '../../services/api'
+import { useDecisionContext } from '../../hooks/useDecisionContext'
 import type { DemandFinding } from '../../types'
+import { ActionLink } from '../../components/ui/ActionLink'
 import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -51,39 +53,62 @@ function CategoryCard(props: {
 
 export default function DemandPage() {
   const [params] = useSearchParams()
-  // Contract names first (finding_id, department_id); old names still work
-  const requestedFinding = params.get('finding_id') ?? params.get('finding')
-  const requestedDept = params.get('department_id') ?? params.get('dept')
+  const { context, syncFromSearchParams, buildContextLink } = useDecisionContext()
+  // Contract names first (finding_id, department_id); fall back to active decision context
+  const requestedFinding =
+    params.get('finding_id') ?? params.get('finding') ?? context.finding_id
+  const requestedDept =
+    params.get('department_id') ?? params.get('dept') ?? context.department_id
   const evidenceParam = params.get('evidence_id') ?? params.get('evidence')
+
+  const effectiveDept = requestedDept || 'D001'
+  const effectiveFinding = requestedFinding || 'F001'
 
   const [finding, setFinding] = useState<DemandFinding | null>(null)
   const [cats, setCats] = useState<CategoriesResponse | null>(null)
   const [evidence, setEvidence] = useState<EvidenceItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [openId, setOpenId] = useState<string | null>(evidenceParam)
+  const [manualOpenId, setManualOpenId] = useState<string | null | undefined>(
+    undefined
+  )
+
+  const openId = manualOpenId !== undefined ? manualOpenId : evidenceParam
 
   useEffect(() => {
+    syncFromSearchParams(params)
+  }, [params, syncFromSearchParams])
+
+  useEffect(() => {
+    let active = true
     Promise.all([
-      api.get<DemandFinding[]>('/demand/findings'),
-      api.get<CategoriesResponse>('/demand/categories'),
+      api.get<DemandFinding[]>('/demand/findings', {
+        params: { department_id: effectiveDept },
+      }),
+      api.get<CategoriesResponse>('/demand/categories', {
+        params: { department_id: effectiveDept },
+      }),
       api.get<EvidenceItem[]>('/evidence'),
     ])
       .then(([f, c, e]) => {
+        if (!active) return
         setFinding(f.data[0] ?? null)
         setCats(c.data)
         setEvidence(e.data)
+        setError(null)
       })
-      .catch(() =>
-        setError('The demand data could not be loaded. Is the backend running?')
-      )
-      .finally(() => setLoading(false))
-  }, [])
-
-  // Keep the open evidence row in sync if the address changes
-  useEffect(() => {
-    if (evidenceParam) setOpenId(evidenceParam)
-  }, [evidenceParam])
+      .catch(() => {
+        if (active) {
+          setError('The demand data could not be loaded. Is the backend running?')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [effectiveDept])
 
   // Scroll to the requested evidence row once the data has loaded
   useEffect(() => {
@@ -106,7 +131,11 @@ export default function DemandPage() {
     )
   }
 
-  if (error || !finding || !cats) {
+  const invalidFindingRequested =
+    Boolean(requestedFinding) &&
+    !['F001', 'F002', 'F003'].includes(effectiveFinding)
+
+  if (error || !cats) {
     return (
       <div>
         <PageHeader
@@ -116,37 +145,71 @@ export default function DemandPage() {
         <Card>
           <p role="alert" className="text-sm text-danger">
             {error ??
-              'No findings are available yet. There is not enough evidence to report.'}
+              'No demand categories are available yet for this selection.'}
           </p>
         </Card>
       </div>
     )
   }
 
+  // Honest explanation when an unsupported department or invalid finding ID is requested
+  if (!finding || invalidFindingRequested) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Invisible Demand Intelligence"
+          description="Separating what is confirmed, what is possible, what students told us, and what we cannot know."
+        />
+        <Card role="status" className="space-y-2 border-amber-300 bg-amber-50">
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="warning">Honest Limitation</Badge>
+            <Badge variant="neutral">Context: {effectiveDept}</Badge>
+          </div>
+          <h2 className="text-base font-semibold">
+            {invalidFindingRequested
+              ? `Finding ${effectiveFinding} does not exist in validated institutional records.`
+              : `No validated demand-intelligence finding exists for ${effectiveDept}.`}
+          </h2>
+          <p className="text-sm text-muted">
+            Detailed demand records (booking attempts, referrals, and anonymous barrier reports) are currently available for Counselling Services (D001) only. Any available departmental survey aggregates are shown below without substituting D001 records.
+          </p>
+          <div className="pt-1">
+            <ActionLink to={buildContextLink('/human-effort', { department_id: effectiveDept })} variant="button">
+              Inspect Operational Effort ({effectiveDept})
+            </ActionLink>
+          </div>
+        </Card>
+
+        <FeedbackSummarySection departmentId={effectiveDept} />
+        <AccessMetricsSection departmentId={effectiveDept} />
+      </div>
+    )
+  }
+
   const c = cats.categories
   const self = c.self_reported_needs
-  const findingMismatch =
-    requestedFinding !== null && requestedFinding !== finding.finding_id
-  const deptMismatch =
-    requestedDept !== null && requestedDept !== finding.department_id
+  const deptEvidence = evidence.filter(
+    (item) => item.department_id === effectiveDept || finding.evidence_ids.includes(item.evidence_id)
+  )
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Invisible Demand Intelligence"
         description="Separating what is confirmed, what is possible, what students told us, and what we cannot know."
+        actions={
+          <ActionLink
+            to={buildContextLink('/human-effort', {
+              finding_id: effectiveFinding,
+              department_id: finding.department_id,
+              evidence_ids: finding.evidence_ids.join(','),
+            })}
+            variant="button"
+          >
+            Continue to Understand (Human Effort)
+          </ActionLink>
+        }
       />
-
-      {(findingMismatch || deptMismatch) && (
-        <Card role="status" className="border-amber-300 bg-amber-50 text-sm">
-          {findingMismatch &&
-            `No finding with ID ${requestedFinding} exists yet. `}
-          {deptMismatch &&
-            `There is no demand analysis for ${requestedDept} yet. `}
-          Showing the available finding {finding.finding_id} for{' '}
-          {finding.department_id} instead.
-        </Card>
-      )}
 
       <Card
         className={`space-y-3 ${
@@ -154,7 +217,7 @@ export default function DemandPage() {
         }`}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="neutral">{finding.finding_id}</Badge>
+          <Badge variant="neutral">{effectiveFinding}</Badge>
           <Badge variant="neutral">{finding.department_id}</Badge>
           <Badge variant="neutral">Synthetic demo data</Badge>
           <Badge variant={CONFIDENCE_VARIANT[finding.confidence]}>
@@ -240,9 +303,9 @@ export default function DemandPage() {
         </p>
       </Card>
 
-      <FeedbackSummarySection />
+      <FeedbackSummarySection departmentId={effectiveDept} />
 
-      <AccessMetricsSection />
+      <AccessMetricsSection departmentId={effectiveDept} />
 
       <section>
         <h2 className="mb-1 text-sm font-semibold">Evidence behind this finding</h2>
@@ -250,7 +313,7 @@ export default function DemandPage() {
           Select a row to see its source, reliability, assumptions and limitations.
         </p>
         <div className="space-y-2">
-          {evidence.map((item) => {
+          {deptEvidence.map((item) => {
             const open = openId === item.evidence_id
             const used = finding.evidence_ids.includes(item.evidence_id)
             return (
@@ -262,7 +325,7 @@ export default function DemandPage() {
                 <button
                   type="button"
                   aria-expanded={open}
-                  onClick={() => setOpenId(open ? null : item.evidence_id)}
+                  onClick={() => setManualOpenId(open ? null : item.evidence_id)}
                   className="flex w-full flex-wrap items-center gap-2 px-5 py-3 text-left"
                 >
                   <span className="text-sm font-medium">{item.evidence_id}</span>

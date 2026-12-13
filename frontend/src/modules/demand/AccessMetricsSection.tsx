@@ -28,10 +28,11 @@ interface AccessMetrics {
   abandoned_by_barrier: Record<string, number>
   survey: {
     invited: number
-    responses: number
+    responses: number | null
     response_rate_pct: number | null
-    reported_unmet_need: number
+    reported_unmet_need: number | null
     unmet_share_of_respondents_pct: number | null
+    suppressed?: boolean
   } | null
   coverage: Coverage | null
   not_available: { metric: string; reason: string }[]
@@ -49,16 +50,33 @@ function fmt(value: number | null) {
   return value === null ? 'N/A' : `${value}%`
 }
 
-export default function AccessMetricsSection() {
+export default function AccessMetricsSection({
+  departmentId = 'D001',
+}: {
+  departmentId?: string
+}) {
   const [data, setData] = useState<AccessMetrics | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    let active = true
     api
-      .get<AccessMetrics>('/demand/access-metrics')
-      .then((res) => setData(res.data))
-      .catch(() => setFailed(true))
-  }, [])
+      .get<AccessMetrics>('/demand/access-metrics', {
+        params: { department_id: departmentId },
+      })
+      .then((res) => {
+        if (active) {
+          setData(res.data)
+          setFailed(false)
+        }
+      })
+      .catch(() => {
+        if (active) setFailed(true)
+      })
+    return () => {
+      active = false
+    }
+  }, [departmentId])
 
   if (failed) {
     return (
@@ -122,9 +140,9 @@ export default function AccessMetricsSection() {
                 {fmt(data.survey.response_rate_pct)}
               </p>
               <p className="text-xs text-muted">
-                {data.survey.responses} of {data.survey.invited} invited students
-                responded. The {data.survey.invited - data.survey.responses} who
-                did not respond are unknown, not assumed to need help.
+                {data.survey.responses !== null
+                  ? `${data.survey.responses} of ${data.survey.invited} invited students responded. The ${data.survey.invited - data.survey.responses} who did not respond are unknown, not assumed to need help.`
+                  : 'Response count suppressed (<10 privacy threshold). Non-respondents remain unknown.'}
               </p>
             </>
           ) : (

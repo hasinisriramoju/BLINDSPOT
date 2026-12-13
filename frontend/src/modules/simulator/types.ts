@@ -31,3 +31,41 @@ export interface SimulationResult {
   assumptions: string[];
   synthetic: boolean;
 }
+
+export interface PersistedSimulation {
+  simulation_id: string;
+  finding_id: string;
+  department_id: string;
+  strategy: Strategy | string;
+  projected_weekly_capacity: number;
+  projected_wait_days: number | null;
+  estimated_cost: "low" | "medium" | "high" | string;
+  feasible: boolean;
+  assumptions: string[];
+  scenario: string | null;
+  projected_backlog: number | null;
+  operationally_verified: boolean;
+  within_budget?: boolean | null;
+  recovery_cost_unknown?: boolean;
+  operational_review?: {
+    verified?: boolean;
+    reviewed_by?: string;
+    reviewer_name?: string;
+    reviewer_role?: string;
+    reviewed_at?: string;
+    verification_notes?: string;
+    checks_passed?: string[];
+  } | null;
+  is_fixture?: boolean;
+  synthetic: boolean;
+}
+
+export interface VerifySimulationInput {
+  confirm_prerequisites: boolean;
+  confirm_assumptions: boolean;
+  verification_notes: string;
+  expected_strategy?: string | null;
+  expected_scenario?: string | null;
+  expected_weekly_capacity?: number | null;
+  expected_projected_backlog?: number | null;
+}

@@ -341,8 +341,12 @@ def update_task(
     if not task:
         raise HTTPException(status_code=404, detail=f"Task '{task_id}' not found.")
 
+    prev_status = task.status
     task.status = payload.status
-    task.updated_at = workflow_engine.utc_now()
+    if payload.status != prev_status and not (
+        prev_status == "completed" and payload.status == "completed"
+    ):
+        task.updated_at = workflow_engine.utc_now()
     if payload.due_date:
         task.due_date = payload.due_date
     db.commit()

@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
+import { useDecisionContext } from '@/hooks/useDecisionContext'
 import { cn } from '@/lib/utils'
 
 interface NavItem {
@@ -58,8 +59,12 @@ export default function Sidebar({
   onCloseMobile,
 }: SidebarProps) {
   const { user, signOut } = useAuth()
+  const { buildContextLink } = useDecisionContext()
   const navigate = useNavigate()
   const [showAllTools, setShowAllTools] = useState(false)
+
+  const resolveNavTarget = (path: string) =>
+    path === '/' ? '/' : buildContextLink(path)
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -131,7 +136,7 @@ export default function Sidebar({
             {PRIMARY_DESTINATIONS.map(({ name, path, icon: Icon }) => (
               <NavLink
                 key={path}
-                to={path}
+                to={resolveNavTarget(path)}
                 end={path === '/'}
                 onClick={isMobile ? onCloseMobile : undefined}
                 title={isCompact ? name : undefined}
@@ -176,7 +181,7 @@ export default function Sidebar({
                   {ALL_SEVEN_MODULES.map(({ name, path, icon: Icon }) => (
                     <NavLink
                       key={`all-${path}`}
-                      to={path}
+                      to={resolveNavTarget(path)}
                       end={path === '/'}
                       onClick={isMobile ? onCloseMobile : undefined}
                       className={({ isActive }) =>

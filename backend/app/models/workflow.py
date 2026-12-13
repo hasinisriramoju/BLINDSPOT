@@ -52,7 +52,7 @@ class InstitutionalTask(Base):
     scenario_id: Mapped[str | None] = mapped_column(String(30), nullable=True)
     synthetic: Mapped[bool] = mapped_column(Boolean, default=True)
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=_utcnow, onupdate=_utcnow
+        DateTime(timezone=True), default=_utcnow
     )
 
 

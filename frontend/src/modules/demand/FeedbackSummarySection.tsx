@@ -29,16 +29,33 @@ const LABEL: Record<string, string> = {
   privacy: 'Privacy or confidentiality concern',
 }
 
-export default function FeedbackSummarySection() {
+export default function FeedbackSummarySection({
+  departmentId = 'D001',
+}: {
+  departmentId?: string
+}) {
   const [data, setData] = useState<Summary | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    let active = true
     api
-      .get<Summary>('/demand/feedback-summary')
-      .then((res) => setData(res.data))
-      .catch(() => setFailed(true))
-  }, [])
+      .get<Summary>('/demand/feedback-summary', {
+        params: { department_id: departmentId },
+      })
+      .then((res) => {
+        if (active) {
+          setData(res.data)
+          setFailed(false)
+        }
+      })
+      .catch(() => {
+        if (active) setFailed(true)
+      })
+    return () => {
+      active = false
+    }
+  }, [departmentId])
 
   if (failed) {
     return (
