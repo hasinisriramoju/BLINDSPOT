@@ -72,17 +72,39 @@ def access_metrics(department_id="D001"):
     )
     survey_out = None
     if survey:
+        small_unmet = (
+            survey["reported_unmet_need"] is not None
+            and 0 < survey["reported_unmet_need"] < 10
+        )
+        small_resp = survey["responses"] < 10
+        suppress_survey = small_resp or small_unmet
         survey_out = {
             "invited": survey["invited"],
-            "responses": survey["responses"],
-            "response_rate_pct": pct(survey["responses"], survey["invited"]),
-            "reported_unmet_need": survey["reported_unmet_need"],
-            "unmet_share_of_respondents_pct": pct(
-                survey["reported_unmet_need"], survey["responses"]
+            "responses": None if small_resp else survey["responses"],
+            "response_rate_pct": None if small_resp else pct(survey["responses"], survey["invited"]),
+            "reported_unmet_need": None if suppress_survey else survey["reported_unmet_need"],
+            "unmet_share_of_respondents_pct": (
+                None
+                if suppress_survey
+                else pct(survey["reported_unmet_need"], survey["responses"])
             ),
+            "suppressed": suppress_survey,
         }
 
     coverage, not_available = coverage_metrics(survey)
+    if survey and any(
+        0 < survey[k] < 10
+        for k in ("needed_support", "requested_support", "received_support", "reported_unmet_need")
+        if survey.get(k) is not None
+    ):
+        coverage = None
+        not_available = [
+            {
+                "metric": m,
+                "reason": "Suppressed: cohort includes subgroup counts below 10 responses to prevent reconstruction.",
+            }
+            for m in ("True Service Coverage", "Unreported Demand Rate", "Unmet Demand Metric")
+        ]
 
     return {
         "department_id": department_id,

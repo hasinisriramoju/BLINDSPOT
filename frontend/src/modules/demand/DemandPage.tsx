@@ -227,12 +227,14 @@ export default function DemandPage() {
           New responses since the reporting window
         </h3>
         <p className="text-3xl font-semibold tracking-tight">
-          {cats.live_submissions.total}
+          {cats.live_submissions.total !== null
+            ? cats.live_submissions.total
+            : 'Hidden (<10 privacy safeguard)'}
         </p>
         <p className="text-xs text-muted">
           {cats.live_submissions.total === 0
             ? 'No new responses yet. Submit one on the Anonymous Listening page and refresh this page.'
-            : 'The category breakdown is hidden until a group has at least 10 responses.'}
+            : 'The category breakdown (and small totals when groups are hidden) is suppressed until groups reach at least 10 responses.'}
           {' '}These are voluntary, are not included in the figures above, and
           are never added to the booking counts.
         </p>

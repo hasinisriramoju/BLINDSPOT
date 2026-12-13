@@ -1,12 +1,16 @@
-from app.core.auth import get_leadership_user, enforce_university_scope, LeadershipUser
-from fastapi import Depends as AuthDepends
+from typing import Annotated
+
+from fastapi import APIRouter, Depends as AuthDepends, HTTPException, Query
+
+from app.core.auth import LeadershipUser, enforce_university_scope, get_leadership_user
 
 
-def require_simulator_leadership(user: LeadershipUser = AuthDepends(get_leadership_user)):
-    enforce_university_scope(user, "UNI001")
+def require_simulator_leadership(
+    university_id: Annotated[str | None, Query()] = None,
+    user: LeadershipUser = AuthDepends(get_leadership_user),
+):
+    enforce_university_scope(user, university_id or "UNI001")
     return user
-
-from fastapi import APIRouter, HTTPException
 
 from .schemas import (
     DepartmentCapacity,

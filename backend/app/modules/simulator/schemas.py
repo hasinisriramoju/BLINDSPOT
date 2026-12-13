@@ -32,7 +32,25 @@ class SimulationResponse(BaseModel):
     scenario: str | None = None
     projected_backlog: int | None = None
     operationally_verified: bool = False
+    within_budget: bool | None = None
+    recovery_cost_unknown: bool = False
+    operational_review: dict | None = None
+    is_fixture: bool = False
     synthetic: bool = True
+
+
+class VerifySimulationRequest(BaseModel):
+    confirm_prerequisites: bool = Field(
+        description="Authorized user confirms staffing/operational prerequisites were reviewed."
+    )
+    confirm_assumptions: bool = Field(
+        description="Authorized user confirms documented model assumptions and limitations were reviewed."
+    )
+    verification_notes: str = Field(min_length=5, max_length=1000)
+    expected_strategy: str | None = None
+    expected_scenario: str | None = None
+    expected_weekly_capacity: int | None = None
+    expected_projected_backlog: int | None = None
 
 
 class ScenarioComparisonRequest(BaseModel):

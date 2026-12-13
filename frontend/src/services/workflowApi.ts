@@ -5,10 +5,15 @@ export interface SimulationCandidate {
   finding_id: string
   department_id: string
   strategy: string
+  scenario?: string | null
   projected_weekly_capacity: number
   projected_wait_days: number
+  projected_backlog?: number | null
   estimated_cost: string
   feasible: boolean
+  operationally_verified?: boolean
+  within_budget?: boolean | null
+  recovery_cost_unknown?: boolean
   assumptions: string[]
   inputs?: Record<string, unknown> | null
   outputs?: Record<string, unknown> | null

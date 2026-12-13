@@ -1,5 +1,5 @@
 export interface CategoriesResponse {
-  finding_id: string
+  finding_id: string | null
   department_id: string
   categories: {
     confirmed_unmet_requests: number
@@ -13,7 +13,8 @@ export interface CategoriesResponse {
     report_count: number
   }
   live_submissions: {
-    total: number
+    total: number | null
+    total_suppressed?: boolean
     by_category: Record<string, number>
   }
   confidence: 'low' | 'moderate' | 'high'

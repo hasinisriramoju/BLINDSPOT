@@ -9,12 +9,14 @@ interface Summary {
   period_end: string
   min_group_size: number
   window: {
-    total: number
+    total: number | null
+    total_suppressed?: boolean
     categories: { category: string; count: number; share_pct: number | null }[]
     hidden_groups: number
   }
   live: {
-    total: number
+    total: number | null
+    total_suppressed?: boolean
     categories: { category: string; count: number }[]
     hidden_groups: number
   }
@@ -78,7 +80,9 @@ export default function FeedbackSummarySection() {
         ) : (
           <>
             <p className="text-sm">
-              <span className="text-2xl font-semibold">{data.window.total}</span>{' '}
+              <span className="text-2xl font-semibold">
+                {data.window.total !== null ? data.window.total : 'Hidden'}
+              </span>{' '}
               reports in the reporting window
             </p>
             <ul className="space-y-3">
@@ -110,8 +114,9 @@ export default function FeedbackSummarySection() {
         )}
 
         <div className="border-t border-border pt-3 text-xs text-muted">
-          New responses from the live form: {data.live.total}.{' '}
-          {data.live.total > 0 && data.live.categories.length === 0
+          New responses from the live form:{' '}
+          {data.live.total !== null ? data.live.total : 'Hidden (<10 privacy safeguard)'}.{' '}
+          {data.live.total !== 0 && data.live.categories.length === 0
             ? `Their breakdown is hidden until a group reaches ${data.min_group_size} responses.`
             : ''}
         </div>
