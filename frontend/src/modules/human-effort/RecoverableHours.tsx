@@ -188,7 +188,7 @@ export default function RecoverableHours({
             onClick={onOpenSimulator}
             className="mt-5 w-full rounded-lg bg-accent px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
-            Test Solution in Capacity Simulator
+            Test a solution
           </button>
 
         </>

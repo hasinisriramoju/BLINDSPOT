@@ -21,12 +21,15 @@ export default function SimulationControls({
     <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-6">
 
       <div>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
+          Step 1
+        </p>
         <h2 className="text-lg font-semibold text-slate-900">
-          Simulation Controls
+          Select an intervention
         </h2>
 
         <p className="text-sm text-slate-500">
-          Explore hypothetical demand and capacity scenarios.
+          Choose a strategy and workload assumptions, then run the model.
         </p>
       </div>
 

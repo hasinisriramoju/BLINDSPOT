@@ -124,8 +124,8 @@ export default function DemandPage() {
     return (
       <div>
         <PageHeader
-          title="Invisible Demand Intelligence"
-          description="Discover overlooked student needs."
+          title="Hidden Student Needs"
+          description="Compare confirmed unmet requests, access friction, voluntary survey feedback, and unknown demand."
         />
         <p className="text-sm text-muted">Loading evidence…</p>
       </div>
@@ -140,8 +140,8 @@ export default function DemandPage() {
     return (
       <div>
         <PageHeader
-          title="Invisible Demand Intelligence"
-          description="Discover overlooked student needs."
+          title="Hidden Student Needs"
+          description="Compare confirmed unmet requests, access friction, voluntary survey feedback, and unknown demand."
         />
         <Card>
           <p role="alert" className="text-sm text-danger">
@@ -158,8 +158,8 @@ export default function DemandPage() {
     return (
       <div className="space-y-6">
         <PageHeader
-          title="Invisible Demand Intelligence"
-          description="Separating what is confirmed, what is possible, what students told us, and what we cannot know."
+          title="Hidden Student Needs"
+          description="Compare confirmed unmet requests, access friction, voluntary survey feedback, and unknown demand."
         />
         <Card role="status" className="space-y-2 border-amber-300 bg-amber-50">
           <div className="flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ export default function DemandPage() {
           </p>
           <div className="pt-1">
             <ActionLink to={buildContextLink('/human-effort', { department_id: effectiveDept })} variant="button">
-              Inspect Operational Effort ({effectiveDept})
+              Investigate staff workload
             </ActionLink>
           </div>
         </Card>
@@ -197,7 +197,7 @@ export default function DemandPage() {
     <div className="space-y-6">
       <PageHeader
         title="Hidden Student Needs"
-        description="Distinguishes confirmed barriers, possible friction, voluntary feedback, and unknown demand."
+        description="Compare confirmed unmet requests, access friction, voluntary survey feedback, and unknown demand."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <ActionLink
@@ -208,7 +208,7 @@ export default function DemandPage() {
             })}
             variant="button"
           >
-            Continue to Staff Workload
+            Investigate staff workload
           </ActionLink>
         }
       />

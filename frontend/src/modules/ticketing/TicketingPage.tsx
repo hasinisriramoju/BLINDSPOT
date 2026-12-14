@@ -223,14 +223,14 @@ export default function TicketingPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Assign an Action"
-        description="Authorize verified solutions and assign accountable department owners."
+        description="Approve operationally verified solutions and assign accountable institutional owners."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <Link
             to={buildContextLink('/recovery')}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-foreground hover:bg-background"
           >
-            <span>Track Results</span>
+            <span>Track intervention results</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         }
@@ -266,18 +266,27 @@ export default function TicketingPage() {
                 ? 'This strategy exceeds the approved departmental budget.'
                 : activeContextSimDetail.recovery_cost_unknown
                 ? 'Demand-recovery costs are unknown/unbudgeted.'
-                : 'Complete explicit operational verification in the Simulator before approving.'}
+                : 'Complete explicit operational verification in Test a Solution before approving.'}
             </div>
-            <Link
-              to={buildContextLink('/simulator', {
-                finding_id: activeContextSimDetail.finding_id,
-                department_id: activeContextSimDetail.department_id,
-                simulation_id: activeContextSimDetail.simulation_id,
-              })}
-              className="rounded-md bg-amber-800 px-3 py-1.5 font-medium text-white hover:bg-amber-900"
-            >
-              Return to Simulator Verification
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled
+                className="cursor-not-allowed rounded-md border border-amber-300 bg-amber-100 px-3 py-1.5 font-medium text-amber-800 opacity-75"
+              >
+                Approve Task (Blocked)
+              </button>
+              <Link
+                to={buildContextLink('/simulator', {
+                  finding_id: activeContextSimDetail.finding_id,
+                  department_id: activeContextSimDetail.department_id,
+                  simulation_id: activeContextSimDetail.simulation_id,
+                })}
+                className="rounded-md bg-amber-800 px-3 py-1.5 font-medium text-white hover:bg-amber-900"
+              >
+                Resolve in Test a Solution
+              </Link>
+            </div>
           </div>
         )}
 
@@ -310,7 +319,7 @@ export default function TicketingPage() {
             })}
             className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3.5 py-1.5 font-semibold text-white hover:bg-teal-800"
           >
-            <span>Continue to Verify Outcome</span>
+            <span>Track intervention results</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -474,7 +483,14 @@ export default function TicketingPage() {
                         <span className="capitalize">{sim.estimated_cost}</span> cost
                       </p>
                     </div>
-                    <div className="mt-3 flex justify-end">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        disabled
+                        className="cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-500"
+                      >
+                        Approve Task (Blocked)
+                      </button>
                       {!sim.operationally_verified &&
                       sim.within_budget !== false &&
                       !sim.recovery_cost_unknown ? (
@@ -486,11 +502,15 @@ export default function TicketingPage() {
                           })}
                           className="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium text-foreground hover:bg-background"
                         >
-                          Verify in Simulator First
+                          Verify in Test a Solution
                         </Link>
                       ) : (
                         <span className="font-medium text-danger">
-                          Infeasible · Cannot Approve
+                          {sim.within_budget === false
+                            ? 'Over budget · Choose lower-cost strategy'
+                            : sim.recovery_cost_unknown
+                            ? 'Unknown cost · Use Increase capacity only'
+                            : 'Infeasible · Cannot Approve'}
                         </span>
                       )}
                     </div>

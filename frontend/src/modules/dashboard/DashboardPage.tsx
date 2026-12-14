@@ -90,8 +90,8 @@ export default function DashboardPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
-        title="Leadership Command Center"
-        description="See beyond the visible · Institutional wellbeing overview."
+        title="Command Center"
+        description="Monitor mental-health referrals, cross-department bottlenecks, and appointment wait times."
         badge={<DataModeLabel mode={data?.data_mode ?? 'synthetic'} />}
         actions={
           <button
@@ -262,7 +262,6 @@ export default function DashboardPage() {
 
           <GuidedAttentionCard
             findings={data.priority_findings}
-            hasSavedJourney={Boolean(savedInvestigation)}
             onStartDecisionMode={(id) => openDecisionMode(id, 'discover')}
             onInspectFinding={(id) => setSelectedFindingId(id)}
             onViewAllFindings={() => setView('findings')}
@@ -308,7 +307,7 @@ export default function DashboardPage() {
               className="w-fit"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to Today
+              Back to Command Center
             </Button>
 
             {(view === 'demand' || view === 'coordination' || view === 'access') && (

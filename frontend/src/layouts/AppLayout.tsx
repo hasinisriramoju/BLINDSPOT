@@ -6,19 +6,19 @@ import { Badge } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 
 const ROUTE_LABELS: Record<string, string> = {
-  '/': "Today's Overview · Command Center",
-  '/dashboard': "Today's Overview · Command Center",
-  '/listening': 'Student Feedback · Anonymous Listening',
-  '/demand': 'Overlooked Demand · Invisible Demand',
-  '/intelligence/demand': 'Overlooked Demand · Invisible Demand',
-  '/human-effort': 'Department Workload · Human Effort',
-  '/intelligence/barriers': 'Department Workload · Human Effort',
-  '/simulator': 'Compare Solutions · Intervention Simulator',
-  '/interventions/simulator': 'Compare Solutions · Intervention Simulator',
-  '/ticketing': 'Institutional Actions · Reverse Ticketing',
-  '/actions': 'Institutional Actions · Reverse Ticketing',
-  '/recovery': 'Access Recovery · Demand Recovery',
-  '/impact': 'Access Recovery · Demand Recovery',
+  '/': 'Overview · Command Center',
+  '/dashboard': 'Overview · Command Center',
+  '/listening': 'Understand · Anonymous Listening',
+  '/demand': 'Understand · Hidden Student Needs',
+  '/intelligence/demand': 'Understand · Hidden Student Needs',
+  '/human-effort': 'Understand · Staff Workload',
+  '/intelligence/barriers': 'Understand · Staff Workload',
+  '/simulator': 'Take Action · Test a Solution',
+  '/interventions/simulator': 'Take Action · Test a Solution',
+  '/ticketing': 'Take Action · Assign an Action',
+  '/actions': 'Take Action · Assign an Action',
+  '/recovery': 'Take Action · Track Results',
+  '/impact': 'Take Action · Track Results',
   '/governance': 'Evidence & Data Governance',
 }
 
