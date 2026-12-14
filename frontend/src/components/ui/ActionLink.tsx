@@ -8,6 +8,7 @@ interface ActionLinkProps {
   children: ReactNode
   variant?: 'inline' | 'button'
   className?: string
+  onClick?: () => void
 }
 
 export function ActionLink({
@@ -15,10 +16,12 @@ export function ActionLink({
   children,
   variant = 'inline',
   className,
+  onClick,
 }: ActionLinkProps) {
   return (
     <Link
       to={to}
+      onClick={onClick}
       className={cn(
         'inline-flex items-center gap-1.5 text-xs font-medium transition-colors',
         variant === 'inline' && 'text-accent hover:underline',

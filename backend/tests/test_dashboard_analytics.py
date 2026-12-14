@@ -17,6 +17,7 @@ from app.modules.dashboard.analytics import (  # noqa: E402
     calculate_first_appointment_wait,
     calculate_referral_growth,
     count_deduplicated_waiting_list,
+    rank_priority_findings,
 )
 from app.modules.dashboard.router import (  # noqa: E402
     get_dashboard,
@@ -168,6 +169,19 @@ class DashboardAnalyticsTests(unittest.TestCase):
                     user=DEMO_DIRECTOR,
                 )
             self.assertEqual(not_found.exception.status_code, 404)
+
+    def test_deterministic_priority_finding_ranking(self) -> None:
+        sample = [
+            {"id": "F003", "priority": "medium", "evidence_status": "possible"},
+            {"id": "F002", "priority": "high", "evidence_status": "estimated"},
+            {"id": "F001", "priority": "high", "evidence_status": "observed"},
+        ]
+        ranked_default = rank_priority_findings(sample)
+        self.assertEqual([f["id"] for f in ranked_default], ["F001", "F002", "F003"])
+
+        # Once F001 has a verified improved outcome, unresolved F002 ranks first
+        ranked_after_f001 = rank_priority_findings(sample, completed_finding_ids={"F001"})
+        self.assertEqual([f["id"] for f in ranked_after_f001], ["F002", "F003", "F001"])
 
 
 if __name__ == "__main__":

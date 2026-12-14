@@ -1,5 +1,14 @@
 import { useState } from 'react'
-import { AlertTriangle, ArrowLeft, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  History,
+  RefreshCw,
+  X,
+} from 'lucide-react'
 import {
   Button,
   DataFreshnessIndicator,
@@ -26,14 +35,15 @@ import { PriorityFindingsPanel } from '@/modules/dashboard/components/PriorityFi
 import { ActionJourneyPanel } from '@/modules/dashboard/components/ActionJourneyPanel'
 import { OutcomeOverviewPanel } from '@/modules/dashboard/components/OutcomeOverviewPanel'
 import { FindingEvidenceDrawer } from '@/modules/dashboard/components/FindingEvidenceDrawer'
+import { DecisionModeWorkspace } from '@/modules/dashboard/components/DecisionModeWorkspace'
 
-const WORKSPACE_NAV: { id: Exclude<DashboardView, 'overview'>; label: string }[] = [
+const LENS_SWITCHES: {
+  id: Extract<DashboardView, 'demand' | 'coordination' | 'access'>
+  label: string
+}[] = [
   { id: 'demand', label: 'Demand' },
   { id: 'coordination', label: 'Coordination' },
   { id: 'access', label: 'Access Delay' },
-  { id: 'findings', label: 'All Findings' },
-  { id: 'actions', label: 'Interventions' },
-  { id: 'outcomes', label: 'Outcomes' },
 ]
 
 export default function DashboardPage() {
@@ -44,6 +54,10 @@ export default function DashboardPage() {
     reload,
     view,
     setView,
+    decisionStage,
+    decisionFindingId,
+    openDecisionMode,
+    setDecisionStage,
     demandTab,
     setDemandTab,
     coordinationTab,
@@ -55,28 +69,55 @@ export default function DashboardPage() {
     setDateRange,
     selectedFindingId,
     setSelectedFindingId,
+    savedInvestigation,
+    resumeSavedInvestigation,
+    dismissResume,
   } = useDashboardData()
 
+  const [showPeriodControls, setShowPeriodControls] = useState(false)
   const [showGovernanceDetails, setShowGovernanceDetails] = useState(false)
 
   const activeFinding =
     data?.priority_findings.find((f) => f.id === selectedFindingId) ?? null
 
+  const activePreset = REPORTING_PERIOD_PRESETS.find(
+    (p) => p.startDate === startDate && p.endDate === endDate
+  )
+  const periodSummaryLabel = activePreset
+    ? activePreset.label
+    : `${startDate} to ${endDate}`
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Leadership Command Center"
-        description="See beyond the visible · Institutional wellbeing decision cockpit."
+        description="See beyond the visible · Institutional wellbeing overview."
         badge={<DataModeLabel mode={data?.data_mode ?? 'synthetic'} />}
         actions={
+          <button
+            type="button"
+            aria-expanded={showPeriodControls}
+            onClick={() => setShowPeriodControls((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-foreground hover:bg-background"
+          >
+            <Calendar className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span>{periodSummaryLabel}</span>
+            {showPeriodControls ? (
+              <ChevronUp className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+            )}
+          </button>
+        }
+      />
+
+      {/* Consolidated expandable reporting-period & refresh controls */}
+      {showPeriodControls && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3">
           <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Select reporting period preset"
-              value={
-                REPORTING_PERIOD_PRESETS.find(
-                  (p) => p.startDate === startDate && p.endDate === endDate
-                )?.id || 'custom'
-              }
+              value={activePreset?.id || 'custom'}
               onChange={(e) => {
                 const preset = REPORTING_PERIOD_PRESETS.find(
                   (p) => p.id === e.target.value
@@ -88,7 +129,7 @@ export default function DashboardPage() {
                   })
                 }
               }}
-              className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-foreground"
+              className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground"
             >
               {REPORTING_PERIOD_PRESETS.map((preset) => (
                 <option key={preset.id} value={preset.id}>
@@ -103,19 +144,19 @@ export default function DashboardPage() {
               endDate={endDate}
               onChange={setDateRange}
             />
-
-            <Button variant="secondary" onClick={reload} disabled={isLoading}>
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${
-                  isLoading ? 'animate-spin motion-reduce:animate-none' : ''
-                }`}
-                aria-hidden="true"
-              />
-              Refresh
-            </Button>
           </div>
-        }
-      />
+
+          <Button variant="secondary" onClick={reload} disabled={isLoading}>
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${
+                isLoading ? 'animate-spin motion-reduce:animate-none' : ''
+              }`}
+              aria-hidden="true"
+            />
+            Refresh data
+          </Button>
+        </div>
+      )}
 
       {data && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -133,9 +174,7 @@ export default function DashboardPage() {
             {data.warnings.length > 0 && (
               <AlertTriangle className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
             )}
-            <span>
-              Data notices ({data.warnings.length})
-            </span>
+            <span>Data notices ({data.warnings.length})</span>
             {showGovernanceDetails ? (
               <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
@@ -177,73 +216,126 @@ export default function DashboardPage() {
         />
       ) : view === 'overview' ? (
         <div className="space-y-6">
-          {/* Calm contextual welcome */}
-          <div className="rounded-xl border border-border bg-surface px-5 py-4">
-            <p className="text-xs font-medium text-muted">
-              {data.university.name} · Director of Student Wellbeing
-            </p>
-            <p className="mt-1 text-sm text-foreground">
-              Welcome. {data.effort_summary.department_id} counselling demand is outpacing weekly appointment slots while fragmented administrative intake absorbs staff time. Select a priority area below to investigate.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm">
+            <span className="text-foreground">
+              <strong>
+                {data.priority_findings.length > 0
+                  ? `${data.priority_findings.length} evidence-supported findings`
+                  : 'No urgent findings'}
+              </strong>{' '}
+              in this window — start with the top priority below.
+            </span>
+            <span className="text-xs text-muted">{data.university.name}</span>
           </div>
 
-          {/* 3 Interactive Institutional Problem Panels */}
+          {savedInvestigation && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-xs">
+              <div className="flex items-center gap-2.5">
+                <History className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <div>
+                  <span className="font-semibold text-foreground">
+                    Resume saved investigation:{' '}
+                  </span>
+                  <span className="text-foreground">
+                    {savedInvestigation.findingId} · {savedInvestigation.findingTitle}
+                  </span>
+                  <span className="ml-2 text-muted">
+                    (Stage: {savedInvestigation.stage} · {savedInvestigation.simulationId ? `Sim ${savedInvestigation.simulationId}` : 'in progress'})
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="secondary" onClick={resumeSavedInvestigation}>
+                  Resume saved journey
+                </Button>
+                <button
+                  type="button"
+                  onClick={dismissResume}
+                  aria-label="Dismiss saved investigation"
+                  className="rounded p-1 text-muted hover:bg-surface hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          <GuidedAttentionCard
+            findings={data.priority_findings}
+            hasSavedJourney={Boolean(savedInvestigation)}
+            onStartDecisionMode={(id) => openDecisionMode(id, 'discover')}
+            onInspectFinding={(id) => setSelectedFindingId(id)}
+            onViewAllFindings={() => setView('findings')}
+          />
+
           <InstitutionalPulse
             data={data}
             activeView={view}
             onOpenView={(nextView) => setView(nextView)}
           />
 
-          {/* 1 Primary Attention-Worthy Finding */}
-          <GuidedAttentionCard
-            findings={data.priority_findings}
-            onInspectFinding={(id) => setSelectedFindingId(id)}
-            onViewAllFindings={() => setView('findings')}
-          />
-
-          {/* 1 Compact Action & Outcome Summary */}
           <CompactActionOutcomeStrip
             data={data}
             onOpenActions={() => setView('actions')}
             onOpenOutcomes={() => setView('outcomes')}
           />
         </div>
+      ) : view === 'decision' ? (
+        /* Decision Mode renders cleanly without redundant multi-tab WORKSPACE_NAV */
+        <DecisionModeWorkspace
+          data={data}
+          finding={
+            data.priority_findings.find((f) => f.id === decisionFindingId) ??
+            data.priority_findings[0] ??
+            null
+          }
+          stage={decisionStage}
+          departmentId={departmentId}
+          onSelectDepartment={setDepartmentId}
+          onSelectStage={(nextStage) => setDecisionStage(nextStage)}
+          onSelectFinding={(nextFindingId) =>
+            setDecisionStage(decisionStage, nextFindingId)
+          }
+          onInspectEvidence={(id) => setSelectedFindingId(id)}
+          onExit={() => setView('overview')}
+        />
       ) : (
         <div className="space-y-6">
-          {/* Contextual Investigation Header & Back Navigation */}
-          <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3">
             <Button
               variant="secondary"
               onClick={() => setView('overview')}
               className="w-fit"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to Overview
+              Back to Today
             </Button>
 
-            <nav
-              aria-label="Investigation workspace switcher"
-              className="flex flex-wrap gap-1.5"
-            >
-              {WORKSPACE_NAV.map((item) => {
-                const active = view === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => setView(item.id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors motion-reduce:transition-none ${
-                      active
-                        ? 'bg-accent text-white'
-                        : 'text-muted hover:bg-background hover:text-foreground'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                )
-              })}
-            </nav>
+            {(view === 'demand' || view === 'coordination' || view === 'access') && (
+              <nav
+                aria-label="Switch problem area"
+                className="flex flex-wrap gap-1.5"
+              >
+                {LENS_SWITCHES.map((item) => {
+                  const active = view === item.id
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setView(item.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors motion-reduce:transition-none ${
+                        active
+                          ? 'bg-accent text-white'
+                          : 'text-muted hover:bg-background hover:text-foreground'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  )
+                })}
+              </nav>
+            )}
           </div>
 
           {view === 'demand' && (

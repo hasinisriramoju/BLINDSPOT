@@ -101,3 +101,28 @@ def calculate_capacity_pressure(
         "pressure_percent": percent,
         "pressure_ratio": ratio,
     }
+
+
+PRIORITY_WEIGHT = {"high": 3, "medium": 2, "low": 1}
+EVIDENCE_WEIGHT = {"observed": 4, "estimated": 3, "possible": 2, "unknown": 1}
+
+
+def rank_priority_findings(
+    findings: list[dict[str, Any]],
+    completed_finding_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Deterministically rank findings by unresolved state, priority, and evidence strength.
+
+    Uses transparent, explainable operational rules rather than clinical risk scoring or AI.
+    """
+    resolved_ids = completed_finding_ids or set()
+    return sorted(
+        findings,
+        key=lambda f: (
+            0 if f.get("id") not in resolved_ids else 1,
+            -PRIORITY_WEIGHT.get(str(f.get("priority", "low")), 0),
+            -EVIDENCE_WEIGHT.get(str(f.get("evidence_status", "unknown")), 0),
+            str(f.get("id", "")),
+        ),
+    )
+

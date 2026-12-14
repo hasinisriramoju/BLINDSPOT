@@ -85,7 +85,7 @@ export function DepartmentSummarySection({
         <span className="text-xs text-muted tabular-nums">
           {row.handoff_count !== null && row.handoff_count !== undefined
             ? row.handoff_count
-            : 'Pending M04'}
+            : 'Awaiting data'}
         </span>
       ),
     },
@@ -213,12 +213,12 @@ export function DepartmentSummarySection({
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {viewMode === 'both' && (
           <Card className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-foreground">
-                12-Department Network Hub
+                Conceptual 12-Department Overview
               </h3>
               <span className="text-[11px] text-muted">
-                {effortModuleReady ? 'Live pathways' : 'Hub view (no random edges)'}
+                {effortModuleReady ? 'Observed handoffs' : 'Conceptual hub (handoffs not yet connected)'}
               </span>
             </div>
 
@@ -296,14 +296,19 @@ export function DepartmentSummarySection({
             </svg>
 
             {selectedDept && (
-              <div className="rounded-lg border border-border bg-background/60 p-3 text-xs">
+              <div className="space-y-1.5 rounded-lg border border-border bg-background/60 p-3 text-xs">
                 <p className="font-semibold text-foreground">
                   {selectedDept.department_id} · {selectedDept.department_name}
                 </p>
-                <p className="mt-1 text-muted">
+                <p className="text-muted">
                   Capacity: {formatMetricValue(selectedDept.weekly_capacity, ' slots/wk')} · Wait:{' '}
                   {formatMetricValue(selectedDept.current_wait_days, 'd')} · Backlog:{' '}
                   {formatMetricValue(selectedDept.backlog_requests)}
+                </p>
+                <p className="text-[11px] text-muted">
+                  {selectedDept.department_id === 'D001'
+                    ? 'Observed referral volume: 700 current / 500 previous. Cross-department handoffs await workload tracking.'
+                    : 'Capacity and survey context available; cross-department handoffs await workload tracking.'}
                 </p>
               </div>
             )}

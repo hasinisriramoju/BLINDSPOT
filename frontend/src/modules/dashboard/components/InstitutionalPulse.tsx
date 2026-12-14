@@ -28,7 +28,7 @@ export function InstitutionalPulse({
         primary_metrics.referral_growth.value !== null
           ? `${effort_summary.department_id} Counselling: ${demand_summary.visible_referrals_previous} → ${demand_summary.visible_referrals_current} (${data.reporting_period.days}d)`
           : `${effort_summary.department_id} referral growth is Unknown (D001-only dataset)`,
-      cta: 'Explore demand',
+      cta: 'Understand student demand',
       evidenceStatus: primary_metrics.referral_growth.evidence_status,
       Icon: TrendingUp,
       toneClass: 'text-danger',
@@ -46,7 +46,7 @@ export function InstitutionalPulse({
         effort_summary.administrative_hours_per_week !== null
           ? `${effort_summary.administrative_hours_per_week} hrs/wk admin workload in ${effort_summary.department_id}`
           : '12 support departments across university',
-      cta: 'Investigate departments',
+      cta: 'Find where staff time is lost',
       evidenceStatus: primary_metrics.fragmented_departments.evidence_status,
       Icon: Network,
       toneClass: 'text-warning',
@@ -61,7 +61,7 @@ export function InstitutionalPulse({
         'Unknown'
       ),
       context: `${formatMetricValue(primary_metrics.active_waiting_list.value)} in active queue · ${formatMetricValue(primary_metrics.weekly_appointment_capacity.value)} slots/wk`,
-      cta: 'Understand waiting times',
+      cta: 'Explore appointment delays',
       evidenceStatus: primary_metrics.typical_first_appointment_wait.evidence_status,
       Icon: Clock,
       toneClass: 'text-primary',
@@ -96,11 +96,11 @@ export function InstitutionalPulse({
                   <EvidenceStatus status={panel.evidenceStatus} />
                 </div>
 
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className={cn('text-3xl font-semibold tabular-nums', panel.toneClass)}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className={cn('whitespace-nowrap text-2xl font-semibold tabular-nums xl:text-3xl', panel.toneClass)}>
                     {panel.value}
                   </p>
-                  <span className="rounded bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
+                  <span className="shrink-0 rounded bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
                     {panel.officialFact}
                   </span>
                 </div>
