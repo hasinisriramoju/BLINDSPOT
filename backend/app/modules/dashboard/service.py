@@ -24,6 +24,7 @@ from app.modules.dashboard.analytics import (
     calculate_first_appointment_wait,
     calculate_referral_growth,
     count_deduplicated_waiting_list,
+    rank_priority_findings,
 )
 from app.modules.dashboard.schemas import (
     ActionSummariesSchema,
@@ -232,7 +233,9 @@ def get_department_summary(
             if d_resp is not None and d_inv and d_inv > 0
             else None
         )
-        suppressed = d_resp is not None and d_resp < SMALL_COHORT_THRESHOLD
+        small_unmet = d_unmet is not None and 0 < d_unmet < SMALL_COHORT_THRESHOLD
+        suppressed = (d_resp is not None and d_resp < SMALL_COHORT_THRESHOLD) or small_unmet
+        hide_cohort_total = d_resp is not None and d_resp < SMALL_COHORT_THRESHOLD
 
         summaries.append(
             DepartmentSummarySchema(
@@ -245,9 +248,9 @@ def get_department_summary(
                 administrative_hours=float(d_cap_latest["administrative_hours"]) if d_cap_latest else None,
                 current_wait_days=int(d_cap_latest["current_wait_days"]) if d_cap_latest else None,
                 backlog_requests=int(d_cap_latest["backlog_requests"]) if d_cap_latest else None,
-                survey_responses=None if suppressed else d_resp,
+                survey_responses=None if hide_cohort_total else d_resp,
                 survey_invited=d_inv,
-                survey_response_rate=None if suppressed else d_rate,
+                survey_response_rate=None if hide_cohort_total else d_rate,
                 reported_unmet_need=None if suppressed else d_unmet,
                 privacy_suppressed=suppressed,
                 evidence_status="observed" if d_cap_latest else "unknown",
@@ -256,10 +259,42 @@ def get_department_summary(
     return summaries
 
 
+def get_simulation_summaries(db: Session) -> list[dict[str, Any]]:
+    """Consume non-fixture persisted simulations from Module 05 if table exists."""
+    if not _table_exists(db, "simulations"):
+        return []
+    from app.modules.workflow.engine import FIXTURE_SIMULATION_IDS
+
+    rows = db.execute(text("SELECT * FROM simulations")).mappings().all()
+    results: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        raw_inputs = item.get("inputs")
+        if isinstance(raw_inputs, str):
+            try:
+                raw_inputs = json.loads(raw_inputs)
+            except ValueError:
+                raw_inputs = {}
+        inputs = raw_inputs if isinstance(raw_inputs, dict) else {}
+        if (
+            item.get("simulation_id") in FIXTURE_SIMULATION_IDS
+            or inputs.get("is_fixture")
+            or inputs.get("scenario_fixture")
+        ):
+            continue
+        results.append(item)
+    return results
+
+
 def get_intervention_summary(db: Session) -> ActionSummariesSchema:
-    """Consume persisted action tickets from Module 06 if table exists."""
+    """Consume non-fixture institutional action tasks from Module 06."""
     tasks_list: list[dict[str, Any]] = []
-    if _table_exists(db, "action_tickets"):
+    if _table_exists(db, "institutional_tasks"):
+        rows = db.execute(
+            text("SELECT * FROM institutional_tasks WHERE scenario_id IS NULL")
+        ).mappings().all()
+        tasks_list = [dict(r) for r in rows]
+    elif _table_exists(db, "action_tickets"):
         rows = db.execute(text("SELECT * FROM action_tickets")).mappings().all()
         tasks_list = [dict(r) for r in rows]
 
@@ -273,9 +308,62 @@ def get_intervention_summary(db: Session) -> ActionSummariesSchema:
 
 
 def get_outcome_summary(db: Session) -> OutcomeSummariesSchema:
-    """Consume post-intervention evaluations from Module 07 if table exists."""
+    """Consume non-fixture post-intervention recovery outcomes from Module 07."""
     outcomes_list: list[dict[str, Any]] = []
-    if _table_exists(db, "outcome_evaluations"):
+    if _table_exists(db, "recovery_outcomes"):
+        from app.models.workflow import InstitutionalTask, Intervention, RecoveryOutcome
+        from app.modules.workflow.engine import calculate_verification_status, utc_now
+
+        rows = db.scalars(
+            select(RecoveryOutcome)
+            .where(RecoveryOutcome.scenario_id.is_(None))
+            .order_by(RecoveryOutcome.outcome_id)
+        ).all()
+        tasks = (
+            {
+                t.task_id: t
+                for t in db.scalars(select(InstitutionalTask)).all()
+            }
+            if _table_exists(db, "institutional_tasks")
+            else {}
+        )
+        interventions = (
+            {
+                i.intervention_id: i
+                for i in db.scalars(select(Intervention)).all()
+            }
+            if _table_exists(db, "interventions")
+            else {}
+        )
+        today = utc_now().date()
+        for o in rows:
+            task = tasks.get(o.task_id)
+            intervention = interventions.get(o.intervention_id)
+            status = calculate_verification_status(
+                o,
+                task.status if task else "pending",
+                reference_date=today,
+                intervention=intervention,
+                task=task,
+            )
+            outcomes_list.append(
+                {
+                    "outcome_id": o.outcome_id,
+                    "intervention_id": o.intervention_id,
+                    "finding_id": o.finding_id,
+                    "simulation_id": o.simulation_id,
+                    "task_id": o.task_id,
+                    "department_id": o.department_id,
+                    "before_wait_days": o.before_wait_days,
+                    "after_wait_days": o.after_wait_days,
+                    "projected_wait_days": o.projected_wait_days,
+                    "verification_status": status,
+                    "reassessment_required": o.reassessment_required
+                    or status in {"no_improvement", "worsened", "review_required"},
+                    "synthetic": o.synthetic,
+                }
+            )
+    elif _table_exists(db, "outcome_evaluations"):
         rows = db.execute(text("SELECT * FROM outcome_evaluations")).mappings().all()
         outcomes_list = [dict(r) for r in rows]
 
@@ -312,8 +400,14 @@ def get_priority_findings(
     admin_hours_val: float | None,
     recoverable_hours: float | None,
     updated_iso: str,
+    completed_finding_ids: set[str] | None = None,
 ) -> list[FindingSchema]:
-    """Assemble evidence-linked priority findings from computed indicators."""
+    """Assemble and deterministically rank evidence-linked priority findings."""
+    if target_dept != "D001":
+        # Never fabricate or copy D001 evidence-linked findings onto departments
+        # that lack booking, referral, feedback, and intervention-option records.
+        return []
+
     curr_ref_count = referral_stats["current_count"]
     prev_ref_count = referral_stats["previous_count"]
     median_wait = booking_stats["median_days"]
@@ -321,7 +415,7 @@ def get_priority_findings(
     pending_count = booking_stats["pending_count"]
     dept_bookings = booking_stats["dept_bookings"]
 
-    return [
+    raw_findings = [
         FindingSchema(
             id="F001",
             university_id=university_id,
@@ -345,6 +439,12 @@ def get_priority_findings(
             target_route="/simulator",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Unresolved high-priority bottleneck backed by observed records: {target_dept} has "
+                f"{backlog_val if backlog_val is not None else 'Unknown'} backlog requests, "
+                f"{weekly_capacity_val if weekly_capacity_val is not None else 'Unknown'} weekly slots, "
+                f"and a {median_wait if median_wait is not None else 'Unknown'}-day median wait with no verified outcome yet."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"{curr_ref_count} referrals in {start_str} to {end_str} (vs. {prev_ref_count} previous).",
@@ -392,6 +492,11 @@ def get_priority_findings(
             target_route="/human-effort",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Estimated operational friction in {target_dept}: "
+                f"{admin_hours_val if admin_hours_val is not None else 'Unknown'} admin hrs/week vs. "
+                f"{prod_hours_val if prod_hours_val is not None else 'Unknown'} productive hrs/week."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"5 staff x 8 admin hours/week = {admin_hours_val if admin_hours_val is not None else 'Unknown'} admin hours/week in {target_dept}.",
@@ -434,6 +539,10 @@ def get_priority_findings(
             target_route="/demand",
             created_at=updated_iso,
             synthetic=True,
+            why_attention_needed=(
+                f"Possible access friction and voluntary barrier signals ({abandoned_count} abandoned attempts, "
+                f"{feedback_count} anonymous submissions) with evidence conflict E004 requiring review."
+            ),
             investigation=FindingInvestigationDetail(
                 what_is_known=[
                     f"{abandoned_count} abandoned and {pending_count} pending booking attempts in {start_str} to {end_str}.",
@@ -457,6 +566,11 @@ def get_priority_findings(
             ),
         ),
     ]
+    ranked = rank_priority_findings(
+        [f.model_dump() for f in raw_findings],
+        completed_finding_ids=completed_finding_ids,
+    )
+    return [FindingSchema(**item) for item in ranked]
 
 
 def get_dashboard_data(
@@ -495,13 +609,18 @@ def get_dashboard_data(
                     }
                     for r in db_refs
                 ]
+        simulations_list = get_simulation_summaries(db)
         action_summaries = get_intervention_summary(db)
         outcome_summaries = get_outcome_summary(db)
         has_demand = _table_exists(db, "findings")
         has_effort = _table_exists(db, "process_events")
         has_sim = _table_exists(db, "simulations")
-        has_tickets = _table_exists(db, "action_tickets")
-        has_outcomes = _table_exists(db, "outcome_evaluations")
+        has_tickets = _table_exists(db, "institutional_tasks") or _table_exists(
+            db, "action_tickets"
+        )
+        has_outcomes = _table_exists(db, "recovery_outcomes") or _table_exists(
+            db, "outcome_evaluations"
+        )
     except SQLAlchemyError as exc:
         logger.error("Database failure in get_dashboard_data: %s", type(exc).__name__)
         raise HTTPException(
@@ -514,6 +633,7 @@ def get_dashboard_data(
     feedback_raw: list[dict[str, Any]] = _load_json("student_feedback.json")
     surveys_raw: list[dict[str, Any]] = _load_json("survey_aggregates.json")
     capacity_raw: list[dict[str, Any]] = _load_json("service_capacity.json")
+    has_effort = has_effort or bool(capacity_raw)
     evidence_raw: list[dict[str, Any]] = _load_json("evidence_inputs.json")
     interventions_raw: list[dict[str, Any]] = _load_json("intervention_options.json")
 
@@ -665,6 +785,11 @@ def get_dashboard_data(
         departments, capacity_raw, referrals_source, surveys_raw, start_dt, end_dt
     )
 
+    improved_finding_ids = {
+        str(o["finding_id"])
+        for o in outcome_summaries.latest_outcomes
+        if o.get("verification_status") == "improved" and o.get("finding_id")
+    }
     updated_iso = "2026-12-09T23:59:59Z"
     priority_findings = get_priority_findings(
         university_id=university_id,
@@ -681,6 +806,7 @@ def get_dashboard_data(
         admin_hours_val=admin_hours_val,
         recoverable_hours=recoverable_hours,
         updated_iso=updated_iso,
+        completed_finding_ids=improved_finding_ids,
     )
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -844,6 +970,7 @@ def get_dashboard_data(
         priority_findings=priority_findings,
         evidence_metadata=evidence_metadata,
         department_summaries=dept_summaries,
+        simulations=simulations_list,
         action_summaries=action_summaries,
         outcome_summaries=outcome_summaries,
         warnings=warnings,
@@ -861,14 +988,31 @@ def get_finding_detail(
     db: Session,
     university_id: str,
     finding_id: str,
+    department_id: str | None = None,
+    start_date: str | None = None,
+    end_date: str | None = None,
 ) -> dict[str, Any]:
     """Retrieve a single validated finding and its authorized supporting evidence."""
-    dashboard = get_dashboard_data(db=db, university_id=university_id)
+    dashboard = get_dashboard_data(
+        db=db,
+        university_id=university_id,
+        department_id=department_id,
+        start_date=start_date,
+        end_date=end_date,
+    )
     finding = next(
         (f for f in dashboard.priority_findings if f.id == finding_id),
         None,
     )
     if finding is None:
+        if department_id and department_id != "D001":
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Finding '{finding_id}' is not supported for department '{department_id}'; "
+                    "validated demand findings currently exist for D001 only."
+                ),
+            )
         raise HTTPException(
             status_code=404,
             detail=f"Finding '{finding_id}' was not found for university '{university_id}'.",

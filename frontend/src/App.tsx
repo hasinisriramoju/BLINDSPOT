@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
+import { DecisionProvider } from '@/context/DecisionContext'
 import { useAuth } from '@/hooks/useAuth'
 import AppLayout from '@/layouts/AppLayout'
 import { LoadingSkeleton } from '@/components/ui'
@@ -44,7 +45,8 @@ function LeadershipGuard({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <DecisionProvider>
+        <BrowserRouter>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             {/* Public & Authentication Routes (outside leadership shell) */}
@@ -77,7 +79,8 @@ export default function App() {
             </Route>
           </Routes>
         </Suspense>
-      </BrowserRouter>
+        </BrowserRouter>
+      </DecisionProvider>
     </AuthProvider>
   )
 }

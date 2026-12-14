@@ -62,16 +62,25 @@ def get_dashboard(
 def list_dashboard_findings(
     department_id: Annotated[str | None, Query()] = None,
     university_id: Annotated[str | None, Query()] = None,
+    start_date: Annotated[str | None, Query()] = None,
+    end_date: Annotated[str | None, Query()] = None,
+    from_date: Annotated[str | None, Query(alias="from")] = None,
+    to_date: Annotated[str | None, Query(alias="to")] = None,
     db: Session = Depends(get_db),
     user: LeadershipUser = Depends(get_leadership_user),
 ) -> list[FindingSchema]:
     """Return aggregated priority findings for the Evidence Drawer without raw student rows."""
     authorized_uni = enforce_university_scope(user, university_id)
     validated_dept = validate_department_id(department_id)
+    resolved_start = _resolve_date_param(start_date, from_date, "start date")
+    resolved_end = _resolve_date_param(end_date, to_date, "end date")
+    validate_date_range(resolved_start, resolved_end)
     dashboard = get_dashboard_data(
         db=db,
         university_id=authorized_uni,
         department_id=validated_dept,
+        start_date=resolved_start,
+        end_date=resolved_end,
     )
     return dashboard.priority_findings
 
@@ -79,14 +88,26 @@ def list_dashboard_findings(
 @router.get("/findings/{finding_id}")
 def get_dashboard_finding_detail(
     finding_id: str,
+    department_id: Annotated[str | None, Query()] = None,
     university_id: Annotated[str | None, Query()] = None,
+    start_date: Annotated[str | None, Query()] = None,
+    end_date: Annotated[str | None, Query()] = None,
+    from_date: Annotated[str | None, Query(alias="from")] = None,
+    to_date: Annotated[str | None, Query(alias="to")] = None,
     db: Session = Depends(get_db),
     user: LeadershipUser = Depends(get_leadership_user),
 ) -> dict:
     """Return a single finding and its deduplicated supporting evidence summaries."""
     authorized_uni = enforce_university_scope(user, university_id)
+    validated_dept = validate_department_id(department_id)
+    resolved_start = _resolve_date_param(start_date, from_date, "start date")
+    resolved_end = _resolve_date_param(end_date, to_date, "end date")
+    validate_date_range(resolved_start, resolved_end)
     return get_finding_detail(
         db=db,
         university_id=authorized_uni,
         finding_id=finding_id,
+        department_id=validated_dept,
+        start_date=resolved_start,
+        end_date=resolved_end,
     )

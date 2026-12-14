@@ -97,39 +97,39 @@ export function ServiceCoveragePanel({ data }: ServiceCoveragePanelProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 rounded-xl border border-border bg-background/60 p-3 text-center text-xs">
+          <div className="grid grid-cols-1 gap-2 rounded-xl border border-border bg-background/60 p-3 text-xs sm:grid-cols-3">
             <div>
-              <p className="text-[11px] text-muted">TSC</p>
+              <p className="text-[11px] text-muted">True Service Coverage</p>
               <p className="mt-0.5 font-semibold tabular-nums">
                 {demand_summary.survey_tsc_percent !== null
                   ? `${demand_summary.survey_tsc_percent}%`
-                  : 'Pending M03'}
+                  : 'Awaiting data'}
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-muted">UDR</p>
+              <p className="text-[11px] text-muted">Unreported Demand Rate</p>
               <p className="mt-0.5 font-semibold tabular-nums">
                 {demand_summary.survey_udr_percent !== null
                   ? `${demand_summary.survey_udr_percent}%`
-                  : 'Pending M03'}
+                  : 'Awaiting data'}
               </p>
             </div>
             <div>
-              <p className="text-[11px] text-muted">UDM</p>
+              <p className="text-[11px] text-muted">Unmet Demand Rate</p>
               <p className="mt-0.5 font-semibold tabular-nums">
                 {demand_summary.survey_udm_percent !== null
                   ? `${demand_summary.survey_udm_percent}%`
-                  : 'Pending M03'}
+                  : 'Awaiting data'}
               </p>
             </div>
           </div>
 
           <MetricExplanation
-            title="Survey sample limitations"
+            title="How survey coverage is interpreted"
             explanation={
               module_availability.demand_module
-                ? 'TSC, UDR, and UDM reflect Module 03 calculations for the sampled cohort only.'
-                : 'TSC, UDR, and UDM are computed by Module 03 (Invisible Demand Intelligence) and are not duplicated here. Nonrespondents remain Unknown.'
+                ? 'True Service Coverage measures the share of students reporting a support need who received adequate support within this surveyed cohort.'
+                : 'Detailed cohort coverage metrics will appear once the Student Demand service is connected. Nonrespondents remain Unknown.'
             }
           />
         </div>

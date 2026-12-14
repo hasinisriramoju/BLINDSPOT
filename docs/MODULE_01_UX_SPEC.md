@@ -26,9 +26,9 @@ Dynamically switches view based on the selected Area B lens:
 - **Fragmentation Lens**: Compact 12-department relationship/capacity view, duplicate admin workload (`40 hrs/wk` in `D001`, `20 hrs/wk` recoverable in `intervention_options.json`), HEI summary (from Member 3 when integrated, or `Pending Module 04` state), and `ActionLink` to `/human-effort`.
 - **Access Lens**: `21`-day median wait, `300` active backlog, `100` weekly slots (`50` productive hrs @ `30 min`), capacity pressure ratio, intervention capacity context (`+40` slots if `20` admin hrs recovered), and `ActionLink` to `/simulator`.
 
-### Area D — Priority Intelligence Findings
-- Investigation cards (e.g., *Demand exceeds weekly appointment capacity*, *High administrative intake workload (`40 hrs/wk`)*, *Unfulfilled booking attempts & evidence conflict (`E004`)*).
-- Each displays: `EvidenceStatus`, `PriorityIndicator`, problem alignment tag (`+40%` / `12 depts` / `21-day wait`), affected departments, and `"Inspect evidence"` button opening `EvidenceDrawer`.
+### Area D — Guided Attention & Decision Mode Entry (`?view=overview` vs. `?view=decision`)
+- **Default Overview**: Displays only the single highest-priority finding (`GuidedAttentionCard`) with `"Why this needs your attention"`, `"Explore and resolve this issue"` (opens **Decision Mode** at `?view=decision&df=F001&stage=discover`), `"View supporting evidence"` (`FindingEvidenceDrawer`), and `"See all findings"` (`?view=findings`).
+- **Decision Mode**: 6-stage horizontal stepper (`Discover` -> `Validate` -> `Understand` -> `Simulate` -> `Approve` -> `Verify`) answering one primary question per stage while reusing existing Module 01 components and preserving context via URL parameters. See `docs/DECISION_MODE.md`.
 
 ### Area E — Demand Iceberg (Conceptual SVG)
 Interactive 4-layer SVG diagram explicitly labelled **"Conceptual illustration — not drawn to scale"**:

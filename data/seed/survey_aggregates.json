@@ -6,6 +6,9 @@
     "period_end": "2026-12-09",
     "invited": 400,
     "responses": 72,
+    "needed_support": 60,
+    "requested_support": 20,
+    "received_support": 11,
     "reported_unmet_need": 49,
     "synthetic": true
   },
@@ -16,6 +19,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 55,
+    "needed_support": 12,
+    "requested_support": 11,
+    "received_support": 10,
     "reported_unmet_need": 2,
     "synthetic": true
   },
@@ -26,6 +32,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 80,
+    "needed_support": 40,
+    "requested_support": 22,
+    "received_support": 15,
     "reported_unmet_need": 25,
     "synthetic": true
   },
@@ -36,6 +45,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 91,
+    "needed_support": 36,
+    "requested_support": 20,
+    "received_support": 15,
     "reported_unmet_need": 21,
     "synthetic": true
   },
@@ -46,6 +58,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 80,
+    "needed_support": 48,
+    "requested_support": 24,
+    "received_support": 15,
     "reported_unmet_need": 33,
     "synthetic": true
   },
@@ -56,6 +71,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 84,
+    "needed_support": 20,
+    "requested_support": 17,
+    "received_support": 15,
     "reported_unmet_need": 5,
     "synthetic": true
   },
@@ -66,6 +84,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 39,
+    "needed_support": 10,
+    "requested_support": 10,
+    "received_support": 10,
     "reported_unmet_need": 0,
     "synthetic": true
   },
@@ -76,6 +97,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 38,
+    "needed_support": 14,
+    "requested_support": 12,
+    "received_support": 10,
     "reported_unmet_need": 4,
     "synthetic": true
   },
@@ -86,6 +110,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 10,
+    "needed_support": 4,
+    "requested_support": 3,
+    "received_support": 3,
     "reported_unmet_need": 1,
     "synthetic": true
   },
@@ -96,6 +123,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 40,
+    "needed_support": 28,
+    "requested_support": 14,
+    "received_support": 9,
     "reported_unmet_need": 19,
     "synthetic": true
   },
@@ -106,6 +136,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 44,
+    "needed_support": 27,
+    "requested_support": 15,
+    "received_support": 10,
     "reported_unmet_need": 17,
     "synthetic": true
   },
@@ -116,6 +149,9 @@
     "period_end": "2026-12-09",
     "invited": 200,
     "responses": 46,
+    "needed_support": 29,
+    "requested_support": 15,
+    "received_support": 10,
     "reported_unmet_need": 19,
     "synthetic": true
   }

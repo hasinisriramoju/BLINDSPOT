@@ -6,19 +6,19 @@ import { Badge } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 
 const ROUTE_LABELS: Record<string, string> = {
-  '/': 'Leadership Command Center',
-  '/dashboard': 'Leadership Command Center',
-  '/listening': 'Anonymous Listening Engine',
-  '/demand': 'Invisible Demand Intelligence',
-  '/intelligence/demand': 'Invisible Demand Intelligence',
-  '/human-effort': 'Human Effort Intelligence',
-  '/intelligence/barriers': 'Human Effort Intelligence',
-  '/simulator': 'Capacity-Aware Intervention Simulator',
-  '/interventions/simulator': 'Capacity-Aware Intervention Simulator',
-  '/ticketing': 'Reverse Ticketing Engine',
-  '/actions': 'Reverse Ticketing Engine',
-  '/recovery': 'Demand Recovery Engine',
-  '/impact': 'Demand Recovery Engine',
+  '/': "Today's Overview · Command Center",
+  '/dashboard': "Today's Overview · Command Center",
+  '/listening': 'Student Feedback · Anonymous Listening',
+  '/demand': 'Overlooked Demand · Invisible Demand',
+  '/intelligence/demand': 'Overlooked Demand · Invisible Demand',
+  '/human-effort': 'Department Workload · Human Effort',
+  '/intelligence/barriers': 'Department Workload · Human Effort',
+  '/simulator': 'Compare Solutions · Intervention Simulator',
+  '/interventions/simulator': 'Compare Solutions · Intervention Simulator',
+  '/ticketing': 'Institutional Actions · Reverse Ticketing',
+  '/actions': 'Institutional Actions · Reverse Ticketing',
+  '/recovery': 'Access Recovery · Demand Recovery',
+  '/impact': 'Access Recovery · Demand Recovery',
   '/governance': 'Evidence & Data Governance',
 }
 
