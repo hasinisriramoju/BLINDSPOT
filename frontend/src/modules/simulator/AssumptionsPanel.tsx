@@ -2,17 +2,21 @@ import { Info } from "lucide-react";
 
 interface Props {
   assumptions: string[];
+  stepLabel?: string;
 }
 
 export default function AssumptionsPanel({
-  assumptions
+  assumptions,
+  stepLabel
 }: Props) {
 
   return (
-    <details className="rounded-xl border border-border bg-surface p-5">
+    <details open className="rounded-xl border border-border bg-surface p-5">
       <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-foreground">
         <Info size={16} className="text-accent" aria-hidden="true" />
-        <span>Assumptions and Limitations ({assumptions.length})</span>
+        <span>
+          {stepLabel ? `${stepLabel} · ` : ""}Assumptions &amp; Modeling Limits ({assumptions.length})
+        </span>
       </summary>
 
       <ul className="mt-4 space-y-2.5">

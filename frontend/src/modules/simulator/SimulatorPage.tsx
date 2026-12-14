@@ -254,11 +254,57 @@ export default function SimulatorPage() {
     }
   }
 
+  const step1Done = Boolean((result && !resultsStale) || (savedSim && !resultsStale));
+  const step4Done = Boolean(savedSim);
+  const step5Verified = Boolean(savedSim?.operationally_verified && savedSim?.feasible);
+  const step5Blocked = Boolean(
+    savedSim && (savedSim.within_budget === false || savedSim.recovery_cost_unknown)
+  );
+
+  const simulatorSteps = [
+    {
+      num: 1,
+      label: "Select intervention",
+      status: step1Done ? "done" : "current",
+    },
+    {
+      num: 2,
+      label: "Review assumptions",
+      status: step1Done ? "done" : "pending",
+    },
+    {
+      num: 3,
+      label: "Compare outcomes",
+      status: step1Done ? "done" : "pending",
+    },
+    {
+      num: 4,
+      label: "Save simulation",
+      status: step4Done ? "done" : resultsStale ? "blocked" : step1Done ? "current" : "pending",
+    },
+    {
+      num: 5,
+      label: "Verify feasibility",
+      status: step5Verified
+        ? "done"
+        : step5Blocked
+        ? "blocked"
+        : step4Done
+        ? "current"
+        : "pending",
+    },
+    {
+      num: 6,
+      label: "Proceed to approval",
+      status: step5Verified ? "current" : "pending",
+    },
+  ] as const;
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Test a Solution"
-        description="Compare four scenarios before committing capacity. Adding demand without slots increases delays."
+        description="Compare intervention options, verify operational feasibility, and prepare an accountable action."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <span className="rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted">
@@ -266,6 +312,36 @@ export default function SimulatorPage() {
           </span>
         }
       />
+
+      <nav
+        aria-label="Simulation workflow steps"
+        className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface p-3 sm:grid-cols-3 lg:grid-cols-6"
+      >
+        {simulatorSteps.map((s) => (
+          <div
+            key={s.num}
+            className={`rounded-lg border px-2.5 py-2 text-xs ${
+              s.status === "done"
+                ? "border-emerald-200 bg-emerald-50/70 text-emerald-900"
+                : s.status === "blocked"
+                ? "border-rose-200 bg-rose-50/70 text-rose-900"
+                : s.status === "current"
+                ? "border-accent bg-accent/10 font-semibold text-foreground"
+                : "border-border bg-background/40 text-muted"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-mono text-[11px] font-semibold">Step {s.num}</span>
+              {s.status === "done" ? (
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+              ) : s.status === "blocked" ? (
+                <AlertTriangle className="h-3.5 w-3.5 text-rose-700" aria-hidden="true" />
+              ) : null}
+            </div>
+            <p className="mt-0.5 truncate">{s.label}</p>
+          </div>
+        ))}
+      </nav>
 
       {findingsLoaded && (!departmentSupported || !findingValid) && (
         <div
@@ -323,9 +399,21 @@ export default function SimulatorPage() {
 
           {result && (
             <>
-              <ScenarioComparison scenarios={result.scenarios} selectedScenario={scenario} />
-              <BacklogChart scenarios={result.scenarios} />
-              <FeasibilityPanel result={result} />
+              <AssumptionsPanel stepLabel="Step 2" assumptions={result.assumptions} />
+
+              <section className="space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Step 3 · Compare projected outcomes
+                  </h2>
+                  <span className="text-[11px] text-muted">
+                    Conditional estimates only — never measured institutional outcomes
+                  </span>
+                </div>
+                <ScenarioComparison scenarios={result.scenarios} selectedScenario={scenario} />
+                <BacklogChart scenarios={result.scenarios} />
+                <FeasibilityPanel result={result} />
+              </section>
 
               <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -333,10 +421,10 @@ export default function SimulatorPage() {
                     htmlFor="selected-scenario"
                     className="font-semibold text-foreground text-sm"
                   >
-                    Select scenario to save &amp; verify
+                    Step 4 · Save the simulation
                   </label>
                   <span className="text-[11px] text-muted">
-                    Projections are conditional estimates, never measured outcomes
+                    Select one scenario below to persist
                   </span>
                 </div>
                 <select
@@ -359,7 +447,13 @@ export default function SimulatorPage() {
                 {(scenario === "combined" ||
                   scenario === "recover_demand_only") && (
                   <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                    <strong>Unknown recovery cost:</strong> Outreach/recovery costs are unbudgeted and blocked from approval. Use <em>increase capacity only</em> with a within-budget strategy.
+                    <strong>Blocked in Step 5 unless costed:</strong> Outreach/recovery costs are unknown/unbudgeted. Select <em>increase capacity only</em> with a within-budget strategy (e.g., Redistribute workload) to clear approval.
+                  </p>
+                )}
+
+                {!result.intervention_within_budget && (
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
+                    <strong>Blocked by budget ceiling:</strong> Select a within-budget strategy in Step 1 (such as <em>Redistribute workload</em>) before saving for approval.
                   </p>
                 )}
 
@@ -374,14 +468,18 @@ export default function SimulatorPage() {
                   {saving ? "Saving simulation..." : "Save simulation"}
                 </button>
 
+                {resultsStale && (
+                  <p className="text-xs text-amber-800">
+                    Save disabled because Step 1 inputs changed. Click <strong>Run Simulation</strong> first.
+                  </p>
+                )}
+
                 {saveMessage && (
                   <p role="status" className="break-all text-sm text-slate-700">
                     {saveMessage}
                   </p>
                 )}
               </div>
-
-              <AssumptionsPanel assumptions={result.assumptions} />
             </>
           )}
 
@@ -390,7 +488,7 @@ export default function SimulatorPage() {
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
                 <div>
                   <h3 className="text-base font-semibold capitalize text-foreground">
-                    Operational Verification Review · {(savedSim.scenario || "").replace(/_/g, " ")}
+                    Step 5 · Verify operational feasibility · {(savedSim.scenario || "").replace(/_/g, " ")}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
                     <span className="rounded bg-background px-2 py-0.5 font-mono">
@@ -468,6 +566,15 @@ export default function SimulatorPage() {
 
               {!(savedSim.operationally_verified && savedSim.feasible) ? (
                 <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  {(savedSim.within_budget === false || savedSim.recovery_cost_unknown) && (
+                    <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-900">
+                      <strong>Why Step 6 is blocked:</strong>{' '}
+                      {savedSim.within_budget === false
+                        ? 'Strategy exceeds departmental budget. Pick Redistribute workload in Step 1, re-run, and save again.'
+                        : 'Recovery/outreach cost is unbudgeted. Pick Increase capacity only in Step 4 and save again.'}
+                    </div>
+                  )}
+
                   <label className="flex items-start gap-2 text-xs text-slate-700">
                     <input
                       type="checkbox"
@@ -512,30 +619,40 @@ export default function SimulatorPage() {
                     />
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={
-                      verifying ||
-                      !confirmPrereq ||
-                      !confirmAssumptions ||
-                      verificationNotes.trim().length < 5
-                    }
-                    onClick={handleVerifySimulation}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 disabled:opacity-50"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    <span>
-                      {verifying
-                        ? "Verifying on server..."
-                        : "Verify Operationally"}
-                    </span>
-                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      disabled={
+                        verifying ||
+                        !confirmPrereq ||
+                        !confirmAssumptions ||
+                        verificationNotes.trim().length < 5
+                      }
+                      onClick={handleVerifySimulation}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 disabled:opacity-50"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      <span>
+                        {verifying
+                          ? "Verifying on server..."
+                          : "Verify Operationally"}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-200 px-3.5 py-2 text-xs font-medium text-slate-500"
+                    >
+                      <span>Step 6 · Review and approve intervention</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs">
                   <div>
                     <p className="font-semibold text-emerald-900">
-                      Operational verification recorded
+                      Step 6 Ready · Operational verification recorded
                       {savedSim.operational_review?.reviewer_name
                         ? ` by ${savedSim.operational_review.reviewer_name}`
                         : ""}
@@ -555,7 +672,7 @@ export default function SimulatorPage() {
                     })}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
                   >
-                    <span>Proceed to Approval</span>
+                    <span>Review and approve intervention</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>

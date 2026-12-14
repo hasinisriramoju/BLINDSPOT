@@ -106,7 +106,7 @@ const PHASE_GROUPS: {
       {
         id: 'verify',
         label: '6. Verify',
-        nextActionLabel: 'Return to Today',
+        nextActionLabel: 'Return to Command Center',
       },
     ],
   },
@@ -288,7 +288,7 @@ export function DecisionModeWorkspace({
           <div className="flex flex-wrap items-center gap-2.5">
             <Button variant="secondary" onClick={onExit}>
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to Today
+              Back to Command Center
             </Button>
 
             {data.priority_findings.length > 0 && (
@@ -478,17 +478,16 @@ export function DecisionModeWorkspace({
                 <div className="flex flex-wrap gap-2">
                   <ActionLink
                     to={buildModuleContextLink('/listening', ctxParams)}
-                    variant="button"
                     onClick={() => markStageReviewed('validate')}
                   >
-                    Student Feedback
+                    Anonymous Listening
                   </ActionLink>
                   <ActionLink
                     to={buildModuleContextLink('/demand', ctxParams)}
                     variant="button"
                     onClick={() => markStageReviewed('validate')}
                   >
-                    Open Hidden Student Needs
+                    Understand hidden demand
                   </ActionLink>
                 </div>
               </div>
@@ -576,7 +575,7 @@ export function DecisionModeWorkspace({
                 <InsufficientEvidenceState
                   compact
                   title="Detailed student demand analysis not yet loaded"
-                  description="Showing verified summaries currently available in the Command Center. Full supporting records remain accessible in Explore Overlooked Demand."
+                  description="Showing verified summaries currently available in the Command Center. Full supporting records remain accessible in Hidden Student Needs."
                 />
               )}
             </Card>
@@ -611,7 +610,7 @@ export function DecisionModeWorkspace({
                     variant="button"
                     onClick={() => markStageReviewed('understand')}
                   >
-                    Open Staff Workload ({activeDept})
+                    Investigate staff workload ({activeDept})
                   </ActionLink>
                 </div>
               </Card>
@@ -654,7 +653,7 @@ export function DecisionModeWorkspace({
                   </p>
                 </div>
                 <ActionLink to={buildModuleContextLink('/simulator', ctxParams)} variant="button">
-                  Test a Solution
+                  Test a solution
                 </ActionLink>
               </div>
 
@@ -780,7 +779,7 @@ export function DecisionModeWorkspace({
                   </h2>
                 </div>
                 <ActionLink to={buildModuleContextLink('/ticketing', ctxParams)} variant="button">
-                  Assign an Action
+                  Review and approve intervention
                 </ActionLink>
               </div>
 
@@ -841,7 +840,7 @@ export function DecisionModeWorkspace({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <ActionLink to={buildModuleContextLink('/recovery', ctxParams)} variant="button">
-                    Track Results
+                    Track intervention results
                   </ActionLink>
                 </div>
               </Card>
@@ -895,7 +894,7 @@ export function DecisionModeWorkspace({
           ) : (
             <Button variant="secondary" onClick={onExit}>
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to Today
+              Back to Command Center
             </Button>
           )}
         </div>

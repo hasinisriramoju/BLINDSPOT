@@ -6,7 +6,6 @@ import { formatProblemLabel } from '@/modules/dashboard/utils/formatters'
 
 interface GuidedAttentionCardProps {
   findings: Finding[]
-  hasSavedJourney?: boolean
   onStartDecisionMode: (findingId: string) => void
   onInspectFinding: (findingId: string) => void
   onViewAllFindings: () => void
@@ -23,7 +22,6 @@ function selectPrimaryFinding(findings: Finding[]): Finding | null {
 
 export function GuidedAttentionCard({
   findings,
-  hasSavedJourney = false,
   onStartDecisionMode,
   onInspectFinding,
   onViewAllFindings,
@@ -107,7 +105,7 @@ export function GuidedAttentionCard({
         <div className="flex flex-wrap items-center gap-2.5">
           <Button onClick={() => onStartDecisionMode(primary.id)}>
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            {hasSavedJourney ? 'Start new investigation' : 'Investigate this issue'}
+            Investigate student needs
           </Button>
 
           <button
