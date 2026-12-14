@@ -96,54 +96,70 @@ export default function AccessMetricsSection({
 
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-sm font-semibold">Access metrics</h2>
-        <p className="text-xs text-muted">
-          Calculated from raw booking records and survey totals for{' '}
-          {data.department_id}, {data.period_start} to {data.period_end}.
-          Synthetic data.
-        </p>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-sm font-semibold">Access &amp; Survey Coverage</h2>
+        <span className="text-xs text-muted">
+          {data.department_id} · {data.period_start} to {data.period_end}
+        </span>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
         <Card className="space-y-2">
-          <Badge variant="success">Observed</Badge>
+          <div className="flex items-center justify-between">
+            <Badge variant="success">Observed</Badge>
+            <span className="text-xs text-muted tabular-nums">
+              {data.booked}/{data.booking_attempts} ({data.pending} pending)
+            </span>
+          </div>
           <h3 className="text-sm font-medium">Booking completion</h3>
-          <p className="text-3xl font-semibold tracking-tight">
+          <p className="text-3xl font-semibold tracking-tight tabular-nums">
             {fmt(data.booking_completion_rate_pct)}
           </p>
-          <p className="text-xs text-muted">
-            {data.booked} of {data.booking_attempts} attempts ended in a booking.{' '}
-            {data.pending} are still pending and counted as neither success nor
-            failure.
-          </p>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full bg-accent"
+              style={{ width: `${data.booking_completion_rate_pct ?? 0}%` }}
+            />
+          </div>
         </Card>
 
         <Card className="space-y-2">
-          <Badge variant="warning">Observed</Badge>
+          <div className="flex items-center justify-between">
+            <Badge variant="warning">Observed</Badge>
+            <span className="text-xs text-muted tabular-nums">
+              {data.abandoned}/{data.booking_attempts} attempts
+            </span>
+          </div>
           <h3 className="text-sm font-medium">Abandonment</h3>
-          <p className="text-3xl font-semibold tracking-tight">
+          <p className="text-3xl font-semibold tracking-tight tabular-nums">
             {fmt(data.abandonment_rate_pct)}
           </p>
-          <p className="text-xs text-muted">
-            {data.abandoned} of {data.booking_attempts} attempts were abandoned.
-            Attempts, not unique students.
-          </p>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full bg-warning"
+              style={{ width: `${data.abandonment_rate_pct ?? 0}%` }}
+            />
+          </div>
         </Card>
 
         <Card className="space-y-2">
-          <Badge variant="neutral">Self-reported</Badge>
+          <div className="flex items-center justify-between">
+            <Badge variant="neutral">Self-reported</Badge>
+            {data.survey && (
+              <span className="text-xs text-muted tabular-nums">
+                {data.survey.responses !== null
+                  ? `${data.survey.responses}/${data.survey.invited} invited`
+                  : 'Suppressed (<10)'}
+              </span>
+            )}
+          </div>
           <h3 className="text-sm font-medium">Survey reach</h3>
           {data.survey ? (
             <>
-              <p className="text-3xl font-semibold tracking-tight">
+              <p className="text-3xl font-semibold tracking-tight tabular-nums">
                 {fmt(data.survey.response_rate_pct)}
               </p>
-              <p className="text-xs text-muted">
-                {data.survey.responses !== null
-                  ? `${data.survey.responses} of ${data.survey.invited} invited students responded. The ${data.survey.invited - data.survey.responses} who did not respond are unknown, not assumed to need help.`
-                  : 'Response count suppressed (<10 privacy threshold). Non-respondents remain unknown.'}
-              </p>
+              <p className="text-xs text-muted">Non-respondents remain Unknown.</p>
             </>
           ) : (
             <p className="text-sm text-muted">No survey data.</p>
@@ -151,69 +167,79 @@ export default function AccessMetricsSection({
         </Card>
       </div>
 
-      <Card className="space-y-3">
-        <details className="text-xs text-muted">
-          <summary className="cursor-pointer font-medium text-foreground">
-            See breakdown of reasons why attempts were abandoned ({data.abandoned})
-          </summary>
-          <ul className="mt-2.5 space-y-1 text-sm text-foreground">
-            {Object.entries(data.abandoned_by_barrier).map(([key, count]) => (
-              <li key={key} className="flex justify-between">
-                <span>{BARRIER_LABEL[key] ?? key}</span>
-                <span className="font-medium tabular-nums">{count}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs text-muted">
-            Only some abandoned attempts have a recorded reason. The rest stay visible as &ldquo;Reason not recorded&rdquo; instead of being guessed.
-          </p>
-        </details>
-      </Card>
-
-      <div>
-        <h3 className="text-sm font-semibold">Voluntary Survey Access Breakdown (n={cov ? cov.cohort_reporting_need : 'N/A'})</h3>
-        {cov && (
-          <p className="text-xs text-muted">
-            Among the {cov.cohort_reporting_need} respondents who reported needing support. Voluntary sample only—never generalized to non-respondents.
-          </p>
-        )}
-      </div>
-
       {cov ? (
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="space-y-2">
+        <Card className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold">
+                Voluntary Survey Cohort (n={cov.cohort_reporting_need} needing support)
+              </h3>
+              <p className="text-xs text-muted">
+                Respondents only—never extrapolated to non-respondents.
+              </p>
+            </div>
             <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">Share Receiving Support</h3>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">
-              {fmt(cov.tsc_pct)}
-            </p>
-            <p className="text-xs text-muted">
-              True Service Coverage (TSC): {cov.received_support} of {cov.cohort_reporting_need} respondents who needed help say they received it.
-            </p>
-          </Card>
+          </div>
 
-          <Card className="space-y-2">
-            <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">Did Not Formally Request Help</h3>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">
-              {fmt(cov.udr_pct)}
-            </p>
-            <p className="text-xs text-muted">
-              Unreported Demand Rate (UDR): {cov.did_not_request} of {cov.cohort_reporting_need} needing help did not submit a request ({cov.requested_support} did).
-            </p>
-          </Card>
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3.5">
+              <div className="flex items-baseline justify-between text-xs">
+                <span className="font-medium text-foreground">Received support (TSC)</span>
+                <span className="font-semibold text-accent tabular-nums">
+                  {cov.received_support}/{cov.cohort_reporting_need} ({fmt(cov.tsc_pct)})
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="h-full bg-accent" style={{ width: `${cov.tsc_pct ?? 0}%` }} />
+              </div>
+            </div>
 
-          <Card className="space-y-2">
-            <Badge variant="neutral">Self-reported</Badge>
-            <h3 className="text-sm font-medium">Reported Unmet Need</h3>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">
-              {fmt(cov.udm_pct)}
-            </p>
-            <p className="text-xs text-muted">
-              Unmet Demand Metric (UDM): {cov.reported_unmet_need} of {cov.cohort_reporting_need} report their need was not adequately met.
-            </p>
-          </Card>
-        </div>
+            <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3.5">
+              <div className="flex items-baseline justify-between text-xs">
+                <span className="font-medium text-foreground">Did not request (UDR)</span>
+                <span className="font-semibold text-warning tabular-nums">
+                  {cov.did_not_request}/{cov.cohort_reporting_need} ({fmt(cov.udr_pct)})
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="h-full bg-warning" style={{ width: `${cov.udr_pct ?? 0}%` }} />
+              </div>
+            </div>
+
+            <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3.5">
+              <div className="flex items-baseline justify-between text-xs">
+                <span className="font-medium text-foreground">Reported unmet need (UDM)</span>
+                <span className="font-semibold text-danger tabular-nums">
+                  {cov.reported_unmet_need}/{cov.cohort_reporting_need} ({fmt(cov.udm_pct)})
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="h-full bg-danger" style={{ width: `${cov.udm_pct ?? 0}%` }} />
+              </div>
+            </div>
+          </div>
+
+          <details className="border-t border-border pt-3 text-xs text-muted">
+            <summary className="cursor-pointer font-medium text-foreground">
+              Abandonment barrier breakdown ({data.abandoned}) &amp; coverage formulas
+            </summary>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              <ul className="space-y-1 text-foreground">
+                {Object.entries(data.abandoned_by_barrier).map(([key, count]) => (
+                  <li key={key} className="flex justify-between">
+                    <span>{BARRIER_LABEL[key] ?? key}</span>
+                    <span className="font-medium tabular-nums">{count}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="list-disc space-y-1 pl-4">
+                <li><strong>TSC:</strong> received ÷ cohort reporting need ({cov.received_support}/{cov.cohort_reporting_need}).</li>
+                <li><strong>UDR:</strong> did not formally request ÷ cohort reporting need ({cov.requested_support} requested).</li>
+                <li><strong>UDM:</strong> unmet need ÷ cohort reporting need. Attempts count events, not unique students.</li>
+              </ul>
+            </div>
+          </details>
+        </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">
           {data.not_available.map((item) => (

@@ -144,7 +144,7 @@ export default function HumanEffortPage() {
 
       <PageHeader
         title="Staff Workload"
-        description="Inspect where staff time goes, separate administrative overhead from clinical capacity, and test recovery assumptions."
+        description="Compare clinical vs. administrative time and recoverable capacity."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           departments.length > 0 && (
@@ -179,28 +179,51 @@ export default function HumanEffortPage() {
 
             <>
 
-              <Card className="space-y-2">
+              <Card className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={selectedEffort.department_id === "D001" ? "success" : "warning"}>
                       {selectedEffort.department_id === "D001"
-                        ? "Detailed operational evidence"
-                        : "Synthetic baseline estimate"}
+                        ? "Detailed evidence"
+                        : "Baseline estimate"}
                     </Badge>
                     <Badge variant="neutral">{departmentName} ({selectedEffort.department_id})</Badge>
                   </div>
                   <span className="text-xs text-muted">
-                    Ref finding: {activeFinding}
+                    Finding {activeFinding}
                   </span>
                 </div>
                 <p className="text-sm text-foreground">
-                  <strong>{departmentName}</strong> logs{" "}
-                  <strong>{selectedEffort.administrative_hours} administrative hrs/wk</strong> alongside{" "}
-                  <strong>{selectedEffort.weekly_capacity} weekly appointment slots</strong>.
+                  <strong>{selectedEffort.administrative_hours}h/wk</strong> in admin vs.{" "}
+                  <strong>{selectedEffort.weekly_capacity} weekly slots</strong>
                   {selectedEffort.recoverable_hours !== null
-                    ? ` Up to ${selectedEffort.recoverable_hours} hrs/wk are flagged as potentially recoverable, requiring explicit review before adding clinical capacity.`
-                    : ""}
+                    ? ` · Up to ${selectedEffort.recoverable_hours}h/wk recoverable (requires clinical review).`
+                    : "."}
                 </p>
+                {selectedEffort.scheduled_hours > 0 && (
+                  <div className="space-y-1 text-xs">
+                    <div className="flex justify-between text-muted">
+                      <span>Productive ({selectedEffort.productive_hours}h) vs. Admin ({selectedEffort.administrative_hours}h)</span>
+                      <span className="tabular-nums">
+                        {Math.round((selectedEffort.administrative_hours / selectedEffort.scheduled_hours) * 100)}% admin
+                      </span>
+                    </div>
+                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="bg-accent"
+                        style={{
+                          width: `${Math.round((selectedEffort.productive_hours / selectedEffort.scheduled_hours) * 100)}%`,
+                        }}
+                      />
+                      <div
+                        className="bg-warning"
+                        style={{
+                          width: `${Math.round((selectedEffort.administrative_hours / selectedEffort.scheduled_hours) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
               </Card>
 
               <DepartmentDetails
@@ -225,9 +248,9 @@ export default function HumanEffortPage() {
                 }
               />
 
-              <details className="rounded-xl border border-border bg-surface p-5">
+              <details className="rounded-xl border border-border bg-surface p-4">
                 <summary className="cursor-pointer text-sm font-semibold text-foreground">
-                  Compare all 12 departments (expand to switch or review baseline estimates)
+                  Compare all 12 departments
                 </summary>
                 <div className="mt-4">
                   <DepartmentNetwork
@@ -239,9 +262,9 @@ export default function HumanEffortPage() {
                 </div>
               </details>
 
-              <details className="rounded-xl border border-border bg-surface p-5">
+              <details className="rounded-xl border border-border bg-surface p-4">
                 <summary className="cursor-pointer text-sm font-semibold text-foreground">
-                  Departmental handoffs, pathways &amp; methodology limitations ({selectedEffort.assumptions.length})
+                  Handoffs, pathways &amp; assumptions ({selectedEffort.assumptions.length})
                 </summary>
                 <div className="mt-4 space-y-5">
                   <ReferralPathway

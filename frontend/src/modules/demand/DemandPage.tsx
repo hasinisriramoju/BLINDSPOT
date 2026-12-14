@@ -197,7 +197,7 @@ export default function DemandPage() {
     <div className="space-y-6">
       <PageHeader
         title="Hidden Student Needs"
-        description="Separating confirmed access barriers, possible friction, voluntary feedback, and what remains unknown."
+        description="Distinguishes confirmed barriers, possible friction, voluntary feedback, and unknown demand."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <ActionLink
@@ -214,7 +214,7 @@ export default function DemandPage() {
       />
 
       <Card
-        className={`space-y-3 ${
+        className={`space-y-2.5 ${
           requestedFinding === finding.finding_id ? 'ring-2 ring-accent' : ''
         }`}
       >
@@ -228,15 +228,15 @@ export default function DemandPage() {
           </Badge>
         </div>
         <h2 className="text-lg font-semibold text-foreground">
-          {c.confirmed_unmet_requests} booking attempts failed due to zero slots, alongside {c.possible_access_friction} other abandoned attempts and {finding.anonymous_reports} voluntary barrier reports.
+          {c.confirmed_unmet_requests} booking failures due to zero slots, {c.possible_access_friction} other abandoned attempts, and {finding.anonymous_reports} voluntary reports.
         </h2>
-        <p className="text-sm text-muted">
-          Based on {finding.visible_referrals} referral events (10 Nov – 9 Dec 2026). Operational attempts and voluntary reports measure different signals and are never combined into a single headcount.
+        <p className="text-xs text-muted">
+          10 Nov – 9 Dec 2026 ({finding.visible_referrals} referrals). Separate signals—never summed as unique students.
         </p>
         {cats.confidence_reasons.length > 0 && (
           <details className="text-xs text-muted">
             <summary className="cursor-pointer font-medium text-foreground">
-              Why confidence is {finding.confidence} ({cats.confidence_reasons.length} note{cats.confidence_reasons.length === 1 ? '' : 's'})
+              Confidence details ({cats.confidence_reasons.length})
             </summary>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {cats.confidence_reasons.map((r) => (
@@ -251,65 +251,58 @@ export default function DemandPage() {
         <h2 className="mb-3 text-sm font-semibold">Four kinds of demand</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <CategoryCard
-            title="Confirmed unmet requests"
+            title="Confirmed unmet"
             tag="Observed"
             tagVariant="danger"
             value={String(c.confirmed_unmet_requests)}
-            detail="Booking attempts that were abandoned because no slot was available (our rule: barrier = no_slots)."
+            detail="Abandoned with zero slots available."
           />
           <CategoryCard
-            title="Possible access friction"
+            title="Possible friction"
             tag="Possible"
             tagVariant="warning"
             value={String(c.possible_access_friction)}
-            detail="Other abandoned attempts. A signal worth investigating, not proof that someone needs support."
+            detail="Other abandoned attempts."
           />
           <CategoryCard
-            title="Anonymous self-reported needs"
+            title="Voluntary reports"
             tag="Self-reported"
             tagVariant="neutral"
             value={String(self.anonymous_reports_with_unmet_need)}
-            detail={`Voluntary reports. Survey: ${self.survey_reported_unmet_need ?? 'n/a'} of ${self.survey_responses ?? 'n/a'} respondents reported an unmet need. Self-selected, not a population rate.`}
+            detail={`Survey: ${self.survey_reported_unmet_need ?? 'n/a'}/${self.survey_responses ?? 'n/a'} unmet need (respondents only).`}
           />
           <CategoryCard
-            title="Completely unknown demand"
+            title="Unobserved need"
             tag="Unknown"
             tagVariant="neutral"
             value="Unknown"
-            detail="Not estimated. People who never appear in any record or survey cannot be counted, and silence is not evidence of need."
+            detail="Silence is never estimated or counted as zero."
           />
         </div>
-        <p className="mt-3 text-xs text-muted">
-          {c.confirmed_unmet_requests} + {c.possible_access_friction} ={' '}
-          {finding.abandoned_attempts} abandoned attempts, split by a proposed
-          rule. The self-reported figures come from a separate voluntary sample
-          and are never added to the booking counts.
+        <p className="mt-2.5 text-xs text-muted">
+          Booking attempts ({c.confirmed_unmet_requests} + {c.possible_access_friction} = {finding.abandoned_attempts}) stay separate from voluntary survey counts.
         </p>
       </section>
 
       {cats.live_submissions.total === 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs text-muted">
           <span>
-            <strong className="text-foreground">Live feedback form:</strong> 0 new submissions since the reporting window.
+            <strong className="text-foreground">Live form:</strong> 0 new submissions since reporting window.
           </span>
-          <ActionLink to="/listening">Open Anonymous Listening</ActionLink>
+          <ActionLink to="/listening">Anonymous Listening</ActionLink>
         </div>
       ) : (
-        <Card className="space-y-2">
+        <Card className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="neutral">Self-reported</Badge>
-            <Badge variant="neutral">Live from the feedback form</Badge>
+            <Badge variant="neutral">Self-reported · Live form</Badge>
+            <span className="text-sm font-semibold tabular-nums">
+              {cats.live_submissions.total !== null
+                ? `${cats.live_submissions.total} new response(s)`
+                : 'Hidden (<10 privacy safeguard)'}
+            </span>
           </div>
-          <h3 className="text-sm font-medium">
-            New responses since the reporting window
-          </h3>
-          <p className="text-2xl font-semibold tracking-tight tabular-nums">
-            {cats.live_submissions.total !== null
-              ? cats.live_submissions.total
-              : 'Hidden (<10 privacy safeguard)'}
-          </p>
           <p className="text-xs text-muted">
-            The category breakdown (and small totals when groups are hidden) is suppressed until groups reach at least 10 responses. These are voluntary and are never added to booking counts.
+            Breakdowns stay suppressed under 10 responses and never merge into booking totals.
           </p>
         </Card>
       )}

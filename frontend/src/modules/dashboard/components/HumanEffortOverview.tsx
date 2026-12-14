@@ -9,9 +9,10 @@ import { formatMetricValue } from '@/modules/dashboard/utils/formatters'
 
 interface HumanEffortOverviewProps {
   data: DashboardResponse
+  hideLink?: boolean
 }
 
-export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
+export function HumanEffortOverview({ data, hideLink = false }: HumanEffortOverviewProps) {
   const { effort_summary, module_availability } = data
   const prod = effort_summary.productive_hours_per_week
   const admin = effort_summary.administrative_hours_per_week
@@ -25,18 +26,15 @@ export function HumanEffortOverview({ data }: HumanEffortOverviewProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-foreground">
-              Department Workload &amp; Coordination Overview
+              Department Staff Workload ({effort_summary.department_id})
             </h3>
             <EvidenceStatus status={effort_summary.evidence_status} />
             <span className="rounded-md border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
-              Operational friction (non-clinical)
+              Operational time (non-clinical)
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-muted">
-            Staff time consumed by administrative processes in {effort_summary.department_id} — never a student health score.
-          </p>
         </div>
-        <ActionLink to="/human-effort">Explore Department Workload</ActionLink>
+        {!hideLink && <ActionLink to="/human-effort">Explore Department Workload</ActionLink>}
       </div>
 
       <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">

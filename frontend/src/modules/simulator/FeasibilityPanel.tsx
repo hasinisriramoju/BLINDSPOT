@@ -51,31 +51,28 @@ export default function FeasibilityPanel({
 
         </div>
 
-        <p className="text-sm mt-2">
+        <p className="text-xs mt-1.5 text-muted">
           {result.intervention_within_budget
-            ? "The strategy satisfies the example budget. Staff availability and operational approval still require verification."
-            : "The selected strategy exceeds the available budget and requires additional funding."}
+            ? "Meets budget ceiling. Requires leadership operational review before approval."
+            : "Exceeds approved departmental budget; requires additional funding."}
         </p>
 
       </div>
 
       {additionalBacklog > 0 && (
 
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-5">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
 
           <div className="flex items-center gap-2">
-            <AlertTriangle className="text-amber-700" />
+            <AlertTriangle className="h-4 w-4 text-amber-700" />
 
-            <h3 className="font-semibold">
-              Demand Recovery Risk
+            <h3 className="text-sm font-semibold text-amber-900">
+              Demand Recovery Risk (+{additionalBacklog} backlog vs. baseline)
             </h3>
           </div>
 
-          <p className="text-sm mt-2">
-            Recovering demand without increasing capacity
-            results in {additionalBacklog} additional
-            outstanding requests compared with doing nothing.
-            This creates a risk of longer appointment delays.
+          <p className="text-xs mt-1 text-amber-900">
+            Recovering demand without added slots lengthens queues (+{additionalBacklog} requests).
           </p>
 
         </div>

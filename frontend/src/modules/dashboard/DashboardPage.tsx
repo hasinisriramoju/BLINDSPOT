@@ -216,19 +216,16 @@ export default function DashboardPage() {
         />
       ) : view === 'overview' ? (
         <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-surface px-5 py-4">
-            <p className="text-xs font-medium text-muted">
-              {data.university.name} · Director of Student Wellbeing
-            </p>
-            <p className="mt-1 text-sm text-foreground">
-              Welcome. You have{' '}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm">
+            <span className="text-foreground">
               <strong>
                 {data.priority_findings.length > 0
                   ? `${data.priority_findings.length} evidence-supported findings`
-                  : 'no urgent findings'}
+                  : 'No urgent findings'}
               </strong>{' '}
-              for this period. Start with the priority issue below, or explore demand, coordination, and waiting times directly.
-            </p>
+              in this window — start with the top priority below.
+            </span>
+            <span className="text-xs text-muted">{data.university.name}</span>
           </div>
 
           {savedInvestigation && (

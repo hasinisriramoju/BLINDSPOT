@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity,
   BarChart3,
@@ -61,7 +61,14 @@ export default function Sidebar({
   const { user, signOut } = useAuth()
   const { buildContextLink } = useDecisionContext()
   const navigate = useNavigate()
-  const [showAllTools, setShowAllTools] = useState(false)
+  const location = useLocation()
+  const isSecondaryToolRoute = ['/listening', '/human-effort', '/simulator'].includes(
+    location.pathname
+  )
+  const [manualToggleAllTools, setManualToggleAllTools] = useState<boolean | null>(
+    null
+  )
+  const showAllTools = manualToggleAllTools ?? isSecondaryToolRoute
 
   const resolveNavTarget = (path: string) =>
     path === '/' ? '/' : buildContextLink(path)
@@ -162,7 +169,7 @@ export default function Sidebar({
               <button
                 type="button"
                 aria-expanded={showAllTools}
-                onClick={() => setShowAllTools((prev) => !prev)}
+                onClick={() => setManualToggleAllTools((prev) => !(prev ?? showAllTools))}
                 className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white"
               >
                 <span className="inline-flex items-center gap-2">

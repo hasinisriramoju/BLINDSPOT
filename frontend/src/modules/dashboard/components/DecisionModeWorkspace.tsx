@@ -406,11 +406,8 @@ export function DecisionModeWorkspace({
                     What is happening? · Discover
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-foreground">
-                    What is the institutional problem and why does it matter?
+                    What is the core institutional bottleneck?
                   </h2>
-                  <p className="mt-1 text-xs text-muted">
-                    <strong>Why this matters:</strong> Confirm the scope and urgency of the bottleneck before reviewing records or committing staff time.
-                  </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <EvidenceStatus
@@ -421,26 +418,19 @@ export function DecisionModeWorkspace({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-border bg-background/50 p-4 space-y-2">
+              <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
                 <p className="text-base font-semibold text-foreground">
                   {activeFinding.title}
                 </p>
-                <p className="text-sm leading-relaxed text-muted">
+                <p className="text-sm text-muted">
                   {activeFinding.description}
                 </p>
-                <p className="text-xs text-foreground">
-                  <strong>Institutional concern:</strong>{' '}
-                  {formatProblemLabel(activeFinding.problem_type)} ·{' '}
-                  <strong>Affected scope:</strong>{' '}
-                  {activeFinding.affected_department_ids.join(', ')} (not automatically
-                  university-wide across all 12 departments).
+                <p className="text-xs text-muted">
+                  <strong className="text-foreground">Scope:</strong>{' '}
+                  {activeFinding.affected_department_ids.join(', ')} only ·{' '}
+                  <strong className="text-foreground">Concern:</strong>{' '}
+                  {formatProblemLabel(activeFinding.problem_type)}
                 </p>
-                {activeFinding.why_attention_needed && (
-                  <p className="text-xs text-muted">
-                    <strong>Why you are seeing this:</strong>{' '}
-                    {activeFinding.why_attention_needed}
-                  </p>
-                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -459,7 +449,7 @@ export function DecisionModeWorkspace({
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                 <span className="text-muted">
-                  Confirm scope review or inspect supporting evidence before moving to validation.
+                  Confirm scope before validating evidence.
                 </span>
                 <Button
                   variant="secondary"
@@ -482,11 +472,8 @@ export function DecisionModeWorkspace({
                     What is happening? · Validate
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-foreground">
-                    What does the available evidence actually support?
+                    What does the available evidence support?
                   </h2>
-                  <p className="mt-1 text-xs text-muted">
-                    <strong>Why this matters:</strong> Separates verified records from possible access friction and unknown demand so decisions rest on solid ground.
-                  </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <ActionLink
@@ -494,7 +481,7 @@ export function DecisionModeWorkspace({
                     variant="button"
                     onClick={() => markStageReviewed('validate')}
                   >
-                    Review Student Feedback
+                    Student Feedback
                   </ActionLink>
                   <ActionLink
                     to={buildModuleContextLink('/demand', ctxParams)}
@@ -506,60 +493,60 @@ export function DecisionModeWorkspace({
                 </div>
               </div>
 
-              <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                <strong>Important distinction:</strong> Booking attempts and anonymous reports are measured in different units and may reflect repeat contacts—never treat them as unique student headcounts.
+              <p className="text-xs text-muted">
+                <strong>Unit safeguard:</strong> Operational attempts and anonymous reports are distinct signals—never treat counts as unique students.
               </p>
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2 text-xs">
-                <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
+                <div className="rounded-xl border border-border bg-background/50 p-3.5 space-y-1">
                   <EvidenceStatus status="observed" confidence="high" />
-                  <p className="pt-1 font-semibold text-foreground">Observed operational records</p>
-                  <p className="text-muted">
+                  <p className="pt-1 font-semibold text-foreground">Observed operational records ({activeDept})</p>
+                  <p className="text-muted tabular-nums">
                     {data.demand_summary.visible_referrals_previous} →{' '}
-                    {data.demand_summary.visible_referrals_current} referrals in {activeDept};{' '}
-                    {formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')};{' '}
-                    {formatMetricValue(data.primary_metrics.typical_first_appointment_wait.value, '-day')} median wait.
+                    {data.demand_summary.visible_referrals_current} referrals ·{' '}
+                    {formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')} ·{' '}
+                    {formatMetricValue(data.primary_metrics.typical_first_appointment_wait.value, '-day')} wait.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
+                <div className="rounded-xl border border-border bg-background/50 p-3.5 space-y-1">
                   <EvidenceStatus status="possible" confidence="moderate" />
                   <p className="pt-1 font-semibold text-foreground">
-                    Possible access friction &amp; separate voluntary reports
+                    Possible friction &amp; voluntary reports
                   </p>
-                  <p className="text-muted">
-                    {data.demand_summary.abandoned_booking_attempts} abandoned attempts (possible access friction, not confirmed unmet demand) and{' '}
-                    {data.demand_summary.anonymous_reports} anonymous reports (never summed with bookings).
+                  <p className="text-muted tabular-nums">
+                    {data.demand_summary.abandoned_booking_attempts} abandoned attempts (not confirmed need) ·{' '}
+                    {data.demand_summary.anonymous_reports} reports (unlinked).
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-1.5">
+                <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 space-y-1">
                   <EvidenceStatus status="estimated" confidence="low" />
-                  <p className="pt-1 font-semibold text-foreground">Conflicts &amp; sample limitations</p>
+                  <p className="pt-1 font-semibold text-foreground">Data conflicts &amp; low-sample flags</p>
                   <p className="text-muted">
-                    Duplicate booking exports are excluded from totals; a conflicting manual summary (190 vs. 240) is flagged rather than averaged; International Student Support survey response rate is 5% (10 of 200).
+                    Duplicates excluded; 190 vs. 240 conflict flagged (not averaged); ISS survey response 5% (10/200).
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-background/50 p-4 space-y-1.5">
+                <div className="rounded-xl border border-border bg-background/50 p-3.5 space-y-1">
                   <EvidenceStatus status="unknown" />
                   <p className="pt-1 font-semibold text-foreground">
-                    Completely unknown student demand
+                    Unobserved demand
                   </p>
                   <p className="text-muted">
-                    <strong>Unknown.</strong> Students who never book, report feedback, or answer surveys cannot be measured. Silence is never estimated or treated as zero demand.
+                    <strong>Unknown.</strong> Silent need is never estimated or treated as zero.
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-border bg-surface p-4 text-xs space-y-2">
+              <div className="rounded-xl border border-border bg-surface p-3.5 text-xs space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
                       Self-reported voluntary survey
                     </span>
                     <span className="font-semibold text-foreground">
-                      Survey Cohort Access Breakdown
+                      Survey Cohort (n={accessMetrics?.coverage?.cohort_reporting_need ?? 'N/A'})
                     </span>
                   </div>
                   <Button
@@ -573,15 +560,14 @@ export function DecisionModeWorkspace({
                   </Button>
                 </div>
                 {accessMetrics?.coverage ? (
-                  <p className="text-muted">
-                    Among the <strong>{accessMetrics.coverage.cohort_reporting_need}</strong> respondents who reported needing support:{' '}
-                    <strong>{accessMetrics.coverage.tsc_pct ?? 'N/A'}% received support</strong> (True Service Coverage),{' '}
-                    <strong>{accessMetrics.coverage.udr_pct ?? 'N/A'}% did not formally request it</strong> (Unreported Demand Rate), and{' '}
-                    <strong>{accessMetrics.coverage.udm_pct ?? 'N/A'}% reported unmet need</strong> (Unmet Demand Metric). Voluntary survey percentages describe respondents only, not the wider university.
+                  <p className="text-muted tabular-nums">
+                    <strong>{accessMetrics.coverage.tsc_pct ?? 'N/A'}%</strong> received support (TSC) ·{' '}
+                    <strong>{accessMetrics.coverage.udr_pct ?? 'N/A'}%</strong> unreported (UDR) ·{' '}
+                    <strong>{accessMetrics.coverage.udm_pct ?? 'N/A'}%</strong> unmet need (UDM). Respondents only.
                   </p>
                 ) : (
                   <p className="text-muted">
-                    Voluntary survey cohort coverage metrics are not available or are suppressed (&lt; 10 privacy safeguard) for this selection.
+                    Survey cohort coverage metrics unavailable or suppressed (&lt; 10 safeguard).
                   </p>
                 )}
               </div>
@@ -598,53 +584,58 @@ export function DecisionModeWorkspace({
 
           {stage === 'understand' && (
             <div className="space-y-4">
-              <Card className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-                  Why is this happening? · Understand
-                </p>
-                <h2 className="text-xl font-semibold text-foreground">
-                  Where are departmental processes slowing access down?
-                </h2>
-                <p className="text-xs text-muted">
-                  <strong>Why this matters:</strong> Identifies where administrative tasks and coordination delays consume staff time that could support students.
-                </p>
-                <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                  <strong>Staff workload &amp; friction:</strong> Time consumed by administrative processes and service coordination (an operational measure, never a student health score).
-                </p>
+              <Card className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                    Why is this happening? · Understand
+                  </p>
+                  <h2 className="mt-1 text-xl font-semibold text-foreground">
+                    Where is staff time consumed?
+                  </h2>
+                  <p className="mt-0.5 text-xs text-muted">
+                    Operational workload analysis (never a clinical or student risk metric).
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={() => markStageReviewed('understand')}
+                    disabled={Boolean(context.reviewed_stages?.understand)}
+                  >
+                    {context.reviewed_stages?.understand
+                      ? 'Causes confirmed'
+                      : 'Confirm causes reviewed'}
+                  </Button>
+                  <ActionLink
+                    to={buildModuleContextLink('/human-effort', ctxParams)}
+                    variant="button"
+                    onClick={() => markStageReviewed('understand')}
+                  >
+                    Open Staff Workload ({activeDept})
+                  </ActionLink>
+                </div>
               </Card>
 
-              <LensInvestigationPanel
-                data={data}
-                lens="fragmentation"
-                selectedDepartmentId={departmentId}
-                findingId={activeFindingId}
-                hideModuleLink
-                onSelectDepartment={(dept) => {
-                  markStageReviewed('understand')
-                  onSelectDepartment(dept)
-                }}
-              />
+              <HumanEffortOverview data={data} hideLink />
 
-              <HumanEffortOverview data={data} />
-
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button
-                  variant="secondary"
-                  onClick={() => markStageReviewed('understand')}
-                  disabled={Boolean(context.reviewed_stages?.understand)}
-                >
-                  {context.reviewed_stages?.understand
-                    ? 'Operational causes confirmed'
-                    : 'Confirm operational causes reviewed'}
-                </Button>
-                <ActionLink
-                  to={buildModuleContextLink('/human-effort', ctxParams)}
-                  variant="button"
-                  onClick={() => markStageReviewed('understand')}
-                >
-                  Open Staff Workload ({activeDept})
-                </ActionLink>
-              </div>
+              <details className="rounded-xl border border-border bg-surface p-4">
+                <summary className="cursor-pointer text-xs font-semibold text-foreground">
+                  Compare all 12 university departments &amp; cross-department limits
+                </summary>
+                <div className="mt-4">
+                  <LensInvestigationPanel
+                    data={data}
+                    lens="fragmentation"
+                    selectedDepartmentId={departmentId}
+                    findingId={activeFindingId}
+                    hideModuleLink
+                    onSelectDepartment={(dept) => {
+                      markStageReviewed('understand')
+                      onSelectDepartment(dept)
+                    }}
+                  />
+                </div>
+              </details>
             </div>
           )}
 
@@ -656,20 +647,16 @@ export function DecisionModeWorkspace({
                     What can we do about it? · Simulate
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-foreground">
-                    What are the capacity consequences of different decisions?
+                    Compare capacity options before acting
                   </h2>
-                  <p className="mt-1 text-xs text-muted">
-                    <strong>Why this matters:</strong> Encouraging more students to book without checking appointment capacity can lengthen waiting lists.
+                  <p className="mt-0.5 text-xs text-muted">
+                    Conditional projections based on stated assumptions — not measured improvements.
                   </p>
                 </div>
                 <ActionLink to={buildModuleContextLink('/simulator', ctxParams)} variant="button">
                   Test a Solution
                 </ActionLink>
               </div>
-
-              <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                <strong>Projected outcome:</strong> An estimated result of a proposed change based on stated assumptions, not a measured improvement.
-              </p>
 
               {selectedSim ? (
                 <div className="rounded-xl border border-accent/40 bg-accent/5 p-4 text-xs space-y-2">
@@ -718,12 +705,12 @@ export function DecisionModeWorkspace({
                   <InsufficientEvidenceState
                     compact
                     title={`No simulation tested in this journey yet`}
-                    description={`Open Test a Solution for ${activeDept} (${formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')}, ${formatMetricValue(data.primary_metrics.active_waiting_list.value)} active queue) to compare four scenarios, save a candidate, and complete operational review.`}
+                    description={`Open Test a Solution for ${activeDept} (${formatMetricValue(data.primary_metrics.weekly_appointment_capacity.value, ' slots/wk')}, ${formatMetricValue(data.primary_metrics.active_waiting_list.value)} queue) to save & verify an option.`}
                   />
                   {linkedSimulations.length > 0 && (
                     <details className="rounded-xl border border-border bg-surface p-3 text-xs">
                       <summary className="cursor-pointer font-medium text-foreground">
-                        Previously saved scenarios for {activeFindingId} ({linkedSimulations.length})
+                        Saved scenarios for {activeFindingId} ({linkedSimulations.length})
                       </summary>
                       <div className="mt-2.5 space-y-2">
                         {linkedSimulations.map((sim, i) => (
@@ -751,29 +738,29 @@ export function DecisionModeWorkspace({
                                 })
                               }
                             >
-                              Use in this journey
+                              Use in journey
                             </Button>
                           </div>
                         ))}
                       </div>
                     </details>
                   )}
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
-                    <div className="rounded-lg border border-border p-3">
-                      <strong className="text-foreground">1. Continue existing operations</strong>
-                      <p className="mt-0.5 text-muted">Baseline trajectory without capacity or process change.</p>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 text-xs">
+                    <div className="rounded-lg border border-border p-2.5">
+                      <strong className="text-foreground">1. Baseline</strong>
+                      <p className="mt-0.5 text-muted">Current trajectory</p>
                     </div>
-                    <div className="rounded-lg border border-border p-3">
-                      <strong className="text-foreground">2. Recover overlooked demand alone</strong>
-                      <p className="mt-0.5 text-muted">Tests whether adding demand without extra slots worsens backlog.</p>
+                    <div className="rounded-lg border border-border p-2.5">
+                      <strong className="text-foreground">2. Recover only</strong>
+                      <p className="mt-0.5 text-muted">Adds queue risk</p>
                     </div>
-                    <div className="rounded-lg border border-border p-3">
-                      <strong className="text-foreground">3. Improve capacity without recovery</strong>
-                      <p className="mt-0.5 text-muted">Evaluates admin-hour or staffing additions on current queue.</p>
+                    <div className="rounded-lg border border-border p-2.5">
+                      <strong className="text-foreground">3. Add capacity</strong>
+                      <p className="mt-0.5 text-muted">Relieves wait</p>
                     </div>
-                    <div className="rounded-lg border border-border p-3">
-                      <strong className="text-foreground">4. Capacity + responsible demand recovery</strong>
-                      <p className="mt-0.5 text-muted">Balances extra appointment slots with phased unmet-demand intake.</p>
+                    <div className="rounded-lg border border-border p-2.5">
+                      <strong className="text-foreground">4. Combined</strong>
+                      <p className="mt-0.5 text-muted">Balanced recovery</p>
                     </div>
                   </div>
                 </div>
@@ -789,26 +776,19 @@ export function DecisionModeWorkspace({
                     What can we do about it? · Approve
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-foreground">
-                    Should leadership convert this into an accountable institutional action?
+                    Authorize accountable institutional action
                   </h2>
-                  <p className="mt-1 text-xs text-muted">
-                    <strong>Why this matters:</strong> Ensures every operational or staffing change has explicit human authorization and an accountable department owner.
-                  </p>
                 </div>
                 <ActionLink to={buildModuleContextLink('/ticketing', ctxParams)} variant="button">
                   Assign an Action
                 </ActionLink>
               </div>
 
-              <p className="rounded-lg border border-border bg-background/40 px-3.5 py-2 text-xs text-muted">
-                <strong>Accountable action tracking:</strong> Turning an operationally verified plan into an assigned department task after leadership approval.
-              </p>
-
-              <div className="flex items-start gap-2.5 rounded-xl border border-border bg-background/60 p-3.5 text-xs text-muted">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <p>
-                  <strong>Human approval guardrail:</strong> Viewing this stage never auto-approves an intervention or creates an institutional task. Explicit Director approval is required after a feasible option is saved.
-                </p>
+              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-background/60 px-3.5 py-2.5 text-xs text-muted">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>
+                  <strong className="text-foreground">Human approval required:</strong> Viewing this step never auto-creates institutional tickets.
+                </span>
               </div>
 
               {selectedTask ? (
@@ -836,11 +816,11 @@ export function DecisionModeWorkspace({
                   </div>
                 </div>
               ) : (
-                <InsufficientEvidenceState
-                  compact
-                  title="Awaiting saved simulation & leadership approval"
-                  description="No institutional task is assigned for this journey yet. Once a capacity option is simulated, verified, and approved by leadership, the assigned department, deadline, and ticket status appear here."
-                />
+                  <InsufficientEvidenceState
+                    compact
+                    title="Awaiting verified simulation &amp; leadership sign-off"
+                    description="Approve a verified simulation in Assign an Action to assign an owner and track delivery."
+                  />
               )}
             </Card>
           )}
@@ -853,15 +833,15 @@ export function DecisionModeWorkspace({
                     What can we do about it? · Verify
                   </p>
                   <h2 className="mt-1 text-xl font-semibold text-foreground">
-                    Did the implemented action improve student access?
+                    Did student access actually improve?
                   </h2>
-                  <p className="mt-1 text-xs text-muted">
-                    <strong>Why this matters:</strong> Completing an administrative task does not guarantee waiting times fell. Comparable before-and-after records verify real impact.
+                  <p className="mt-0.5 text-xs text-muted">
+                    Task completion alone never certifies recovery—comparable post-action metrics are required.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <ActionLink to={buildModuleContextLink('/recovery', ctxParams)} variant="button">
-                    See What Has Improved
+                    Track Results
                   </ActionLink>
                 </div>
               </Card>

@@ -35,9 +35,8 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
   return (
     <Card className="space-y-4">
       <SectionHeader
-        title="Demand Recovery &amp; Outcome Overview"
-        description="Strictly separates baseline measurements, simulated projections, and observed post-intervention outcomes."
-        action={<ActionLink to={recoveryUrl}>Open Access Recovery</ActionLink>}
+        title="Baseline vs. Projected vs. Observed"
+        action={<ActionLink to={recoveryUrl}>Track Results</ActionLink>}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background/60 px-4 py-3">
@@ -72,26 +71,26 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
         </div>
 
         <div className="rounded-xl border border-border p-4 space-y-2">
-          <p className="font-semibold text-foreground">Projected (Simulated Option)</p>
+          <p className="font-semibold text-foreground">Projected (Simulated)</p>
           <p className="text-muted">
-            Recoverable admin time:{' '}
+            Recoverable admin:{' '}
             <strong className="text-foreground tabular-nums">
               {formatMetricValue(recoverable_staff_hours.value, ' hrs/wk')}
             </strong>
           </p>
           <p className="text-muted">
-            Simulation status:{' '}
+            Model:{' '}
             <strong className="text-foreground">
-              {data.module_availability.simulator_module ? 'Available in Simulator' : 'Run in Solution Simulator'}
+              {data.module_availability.simulator_module ? 'Saved in Test a Solution' : 'Run Test a Solution'}
             </strong>
           </p>
           <p className="text-[11px] text-warning">
-            Projected outcomes are estimates based on stated assumptions, never measured improvements.
+            Estimates only — never measured outcomes.
           </p>
         </div>
 
         <div className="rounded-xl border border-border p-4 space-y-2">
-          <p className="font-semibold text-foreground">Observed (Post-Intervention)</p>
+          <p className="font-semibold text-foreground">Observed (Post-Action)</p>
           {latestOutcome ? (
             <>
               <p className="text-muted">
@@ -101,7 +100,7 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
                 </strong>
               </p>
               <p className="text-muted">
-                After abandoned attempts:{' '}
+                Abandoned:{' '}
                 <strong className="text-foreground tabular-nums">
                   {formatMetricValue(latestOutcome.after_abandoned_attempts)}
                 </strong>
@@ -109,7 +108,7 @@ export function OutcomeOverviewPanel({ data }: OutcomeOverviewPanelProps) {
             </>
           ) : (
             <p className="text-muted">
-              Awaiting outcome measurement. Post-intervention records appear only after approved tasks complete and comparable post-action periods are evaluated.
+              Awaiting completed post-action measurement window.
             </p>
           )}
         </div>

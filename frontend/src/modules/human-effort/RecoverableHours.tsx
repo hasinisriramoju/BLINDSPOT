@@ -56,9 +56,8 @@ export default function RecoverableHours({
 
       </div>
 
-      <p className="text-sm text-slate-500 mt-2 mb-5">
-        Investigate the potential impact of recovering
-        administrative hours.
+      <p className="text-xs text-muted mt-1 mb-4">
+        Test what happens if usable administrative hours are reassigned.
       </p>
 
       {maximumHours === null ? (
@@ -179,9 +178,7 @@ export default function RecoverableHours({
             />
 
             <p className="text-xs text-amber-800">
-              Administrative time is not automatically wasted.
-              Capacity recovery assumes the selected hours can
-              safely be reassigned to appointments.
+              Admin hours do not automatically become appointment slots—safe clinical reassignment requires leadership verification.
             </p>
 
           </div>

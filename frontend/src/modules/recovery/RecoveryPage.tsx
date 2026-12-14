@@ -426,7 +426,7 @@ export default function RecoveryPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Track Results"
-        description="Compare pre-intervention baselines, conditional simulator projections, and verified post-implementation observations."
+        description="Compare baselines, simulated projections, and observed outcomes."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <Link
@@ -450,14 +450,9 @@ export default function RecoveryPage() {
 
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-800">
-              Live Approved Outcomes vs. Independent Historical Demonstrations
-            </h2>
-            <p className="text-xs text-slate-500">
-              Newly approved interventions start as Pending Measurement; CASE01–CASE04 remain isolated historical synthetic examples.
-            </p>
-          </div>
+          <h2 className="text-sm font-semibold text-foreground">
+            Live Outcomes vs. Historical Demos
+          </h2>
 
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             {SCENARIO_FILTERS.map((f) => (
@@ -519,27 +514,21 @@ export default function RecoveryPage() {
           <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-600">
-                  <span>Outcome {activeOutcome.outcome_id}</span>
-                  <span>·</span>
-                  <span>Finding {activeOutcome.finding_id}</span>
-                  <span>·</span>
-                  <span>Sim {activeOutcome.simulation_id}</span>
-                  <span>·</span>
-                  <span>
-                    Task {activeOutcome.task_id} ({activeOutcome.task_status})
-                  </span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
                   {activeOutcome.is_fixture ? (
                     <span className="rounded bg-purple-100 px-1.5 py-0.5 text-[10px] font-semibold text-purple-800">
-                      Historical Fixture ({activeOutcome.scenario_id})
+                      Historical Demo ({activeOutcome.scenario_id})
                     </span>
                   ) : (
                     <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
-                      Live Approved Intervention
+                      Live Approved
                     </span>
                   )}
+                  <span className="font-mono text-[11px]">
+                    {activeOutcome.outcome_id} · {activeOutcome.finding_id} · {activeOutcome.task_id}
+                  </span>
                 </div>
-                <h3 className="mt-1 text-lg font-semibold text-slate-900">
+                <h3 className="mt-1 text-lg font-semibold text-foreground">
                   {activeOutcome.scenario_id
                     ? `${FIXTURE_READABLE_TITLE[activeOutcome.scenario_id] || activeOutcome.scenario_id} — `
                     : `${activeOutcome.department_name || activeOutcome.department_id} — `}
@@ -547,7 +536,7 @@ export default function RecoveryPage() {
                     {activeOutcome.strategy.replace(/_/g, ' ')}
                   </span>
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-muted">
                   {VERIFICATION_META[activeOutcome.verification_status].description}
                 </p>
               </div>
@@ -595,19 +584,42 @@ export default function RecoveryPage() {
               </div>
             )}
 
+            {/* Visual Baseline -> Projected -> Observed Milestone Strip */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
+              <div className="rounded-xl border border-border bg-background/60 p-3">
+                <p className="text-muted">Baseline ({activeOutcome.before_period})</p>
+                <p className="mt-1 text-xl font-semibold text-foreground tabular-nums">
+                  {activeOutcome.before_wait_days ?? '—'}d wait
+                </p>
+                <p className="text-[11px] text-muted tabular-nums">
+                  {activeOutcome.before_abandoned_attempts ?? '—'} abandoned
+                </p>
+              </div>
+              <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-3">
+                <p className="text-blue-900">Projected Target (Estimate)</p>
+                <p className="mt-1 text-xl font-semibold text-blue-900 tabular-nums">
+                  {activeOutcome.projected_wait_days ?? '—'}d wait
+                </p>
+                <p className="text-[11px] text-blue-800">
+                  Model proxy, not observed
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface p-3">
+                <p className="text-muted">Observed ({activeOutcome.after_period})</p>
+                <p className="mt-1 text-xl font-semibold text-foreground tabular-nums">
+                  {activeOutcome.after_wait_days !== null
+                    ? `${activeOutcome.after_wait_days}d wait`
+                    : 'Pending'}
+                </p>
+                <p className="text-[11px] text-muted tabular-nums">
+                  {activeOutcome.after_abandoned_attempts !== null
+                    ? `${activeOutcome.after_abandoned_attempts} abandoned`
+                    : 'Awaiting window'}
+                </p>
+              </div>
+            </div>
+
             <div className="flex flex-wrap gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700">
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
-                Baseline ({activeOutcome.before_period})
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2.5 py-1 font-medium text-blue-800">
-                <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
-                Projected ({activeOutcome.projected_wait_days ?? '—'}d wait)
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 font-medium text-emerald-800">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
-                Observed ({activeOutcome.after_period})
-              </span>
               {activeOutcome.verification_status === 'pending' &&
               !activeOutcome.observation_complete ? (
                 <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 font-medium text-muted">

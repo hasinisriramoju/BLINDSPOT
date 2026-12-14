@@ -223,7 +223,7 @@ export default function TicketingPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Assign an Action"
-        description="Convert operationally verified solutions into accountable department tasks with full finding and outcome traceability."
+        description="Authorize verified solutions and assign accountable department owners."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <Link
@@ -237,18 +237,16 @@ export default function TicketingPage() {
       />
 
       {integrationStatus && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-xs text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs text-muted">
           <div className="flex flex-wrap items-center gap-2">
             <DataModeLabel mode="mock" />
             <span>
-              <strong className="text-foreground">Adapter:</strong>{' '}
-              <span className="font-mono">{integrationStatus.integration_mode}</span> ·{' '}
-              {integrationStatus.status_note}
+              <span className="font-mono font-medium text-foreground">
+                {integrationStatus.integration_mode}
+              </span>{' '}
+              (fallback · server-side credentials only)
             </span>
           </div>
-          <span className="rounded bg-background px-2 py-0.5 font-mono text-[11px] text-muted">
-            Credentials server-side only
-          </span>
         </div>
       )}
 
@@ -328,25 +326,25 @@ export default function TicketingPage() {
       )}
 
       <section className="space-y-4 rounded-xl border border-border bg-surface p-5">
-        <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold text-foreground">
-            Verified Solutions Ready for Human Approval ({readyToApproveSims.length})
+            Verified Solutions Ready for Approval ({readyToApproveSims.length})
           </h2>
-          <p className="text-xs text-muted">
-            Explicit leadership sign-off is required before dispatching any departmental task. Infeasible, unverified, and fixture simulations are blocked.
-          </p>
+          <span className="text-xs text-muted">
+            Human approval required before ticket creation
+          </span>
         </div>
 
         {readyToApproveSims.length === 0 ? (
           <p className="rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-muted">
-            No operationally verified simulations are awaiting approval right now. Run and verify a feasible scenario in{' '}
+            No verified simulations waiting. Run and verify a solution in{' '}
             <Link
               to={buildContextLink('/simulator')}
               className="font-medium text-accent underline"
             >
               Test a Solution
-            </Link>{' '}
-            to queue an institutional action.
+            </Link>
+            .
           </p>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
@@ -364,7 +362,7 @@ export default function TicketingPage() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-success">
-                        Operationally Verified
+                        Verified
                       </span>
                       {isContextMatch && (
                         <span className="rounded bg-accent px-2 py-0.5 text-xs font-medium text-white">
@@ -377,11 +375,6 @@ export default function TicketingPage() {
                       {sim.strategy.replace(/_/g, ' ')}
                       {sim.scenario ? ` · ${sim.scenario.replace(/_/g, ' ')}` : ''}
                     </h3>
-                    <p className="mt-1 text-xs text-muted">
-                      Department: <strong className="text-foreground">{sim.department_id}</strong> · Target finding:{' '}
-                      <strong className="text-foreground">{sim.finding_id}</strong> · Ref:{' '}
-                      <span className="font-mono">{sim.simulation_id}</span>
-                    </p>
 
                     <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-border bg-surface p-2.5 text-xs">
                       <div>
@@ -397,12 +390,16 @@ export default function TicketingPage() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-muted">Cost tier</p>
-                        <p className="font-semibold capitalize text-foreground">
-                          {sim.estimated_cost}
+                        <p className="text-muted">Department</p>
+                        <p className="font-semibold text-foreground">
+                          {sim.department_id} · <span className="capitalize">{sim.estimated_cost}</span>
                         </p>
                       </div>
                     </div>
+
+                    <p className="mt-2 font-mono text-[11px] text-muted">
+                      Finding {sim.finding_id} · Ref {sim.simulation_id}
+                    </p>
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
@@ -595,10 +592,10 @@ export default function TicketingPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-foreground">
-              Dispatched Institutional Tasks ({filteredTasks.length})
+              Institutional Tasks ({filteredTasks.length})
             </h2>
             <p className="text-xs text-muted">
-              Marking a task completed records execution only—observed wellbeing recovery must be verified separately in Track Results.
+              Task execution updates separately from outcome verification in Track Results.
             </p>
           </div>
 

@@ -8,7 +8,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Card } from "@/components/ui/Card";
 import { DataModeLabel } from "@/components/ui/DataModeLabel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { extractApiError } from "@/services/api";
@@ -259,7 +258,7 @@ export default function SimulatorPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader
         title="Test a Solution"
-        description="Compare how capacity changes and demand recovery affect waiting lists before making institutional commitments."
+        description="Compare four scenarios before committing capacity. Adding demand without slots increases delays."
         badge={<DataModeLabel mode="synthetic" />}
         actions={
           <span className="rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted">
@@ -279,18 +278,10 @@ export default function SimulatorPage() {
               : `Finding ${activeFindingId} is not valid for department ${activeDept}.`}
           </p>
           <p className="mt-1 text-xs">
-            Scenario comparison remains available for capacity exploration, but
-            persisting a simulation for institutional approval requires a
-            validated department finding (Counselling Services D001 · F001–F003).
+            Exploration stays available, but saving for approval requires a validated finding (D001 · F001–F003).
           </p>
         </div>
       )}
-
-      <Card className="border-l-4 border-l-accent py-3.5">
-        <p className="text-sm text-foreground">
-          <strong>Key planning principle:</strong> Increasing referrals or recovering overlooked demand without expanding service capacity lengthens waiting lists. Compare all four options below, then complete operational verification before approval.
-        </p>
-      </Card>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div>
@@ -332,17 +323,22 @@ export default function SimulatorPage() {
 
           {result && (
             <>
-              <ScenarioComparison scenarios={result.scenarios} />
+              <ScenarioComparison scenarios={result.scenarios} selectedScenario={scenario} />
               <BacklogChart scenarios={result.scenarios} />
               <FeasibilityPanel result={result} />
 
-              <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
-                <label
-                  htmlFor="selected-scenario"
-                  className="block font-semibold text-slate-900"
-                >
-                  Select scenario to persist
-                </label>
+              <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="selected-scenario"
+                    className="font-semibold text-foreground text-sm"
+                  >
+                    Select scenario to save &amp; verify
+                  </label>
+                  <span className="text-[11px] text-muted">
+                    Projections are conditional estimates, never measured outcomes
+                  </span>
+                </div>
                 <select
                   id="selected-scenario"
                   value={scenario}
@@ -351,7 +347,7 @@ export default function SimulatorPage() {
                     setScenario(e.target.value);
                     setSaveMessage("");
                   }}
-                  className="w-full rounded-lg border border-slate-300 p-2 text-sm"
+                  className="w-full rounded-lg border border-border bg-surface p-2 text-sm"
                 >
                   {result.scenarios.map((s) => (
                     <option key={s.scenario} value={s.scenario}>
@@ -363,21 +359,9 @@ export default function SimulatorPage() {
                 {(scenario === "combined" ||
                   scenario === "recover_demand_only") && (
                   <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                    <strong>Unknown recovery cost notice:</strong> Scenarios with
-                    recovered outreach demand carry unbudgeted outreach/recovery
-                    costs and cannot pass operational verification for approval.
-                    Choose <em>increase capacity only</em> with a within-budget
-                    strategy (e.g., <em>redistribute workload</em> or{" "}
-                    <em>reduce paperwork</em>) for approvable capacity expansion.
+                    <strong>Unknown recovery cost:</strong> Outreach/recovery costs are unbudgeted and blocked from approval. Use <em>increase capacity only</em> with a within-budget strategy.
                   </p>
                 )}
-
-                <p className="text-xs text-slate-600">
-                  Projected outcomes are conditional estimates, never measured
-                  clinical improvements. Administrative hours recovered do not
-                  automatically convert to clinical slots without operational
-                  review.
-                </p>
 
                 <button
                   type="button"
@@ -385,7 +369,7 @@ export default function SimulatorPage() {
                     resultsStale || loading || saving || !findingValid
                   }
                   onClick={persistScenario}
-                  className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50"
+                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent/90 disabled:opacity-50"
                 >
                   {saving ? "Saving simulation..." : "Save simulation"}
                 </button>
